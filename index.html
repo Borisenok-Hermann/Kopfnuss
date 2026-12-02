@@ -304,6 +304,8 @@ h1{margin:4px 0 0;font:700 clamp(42px,12vw,56px)/1.05 Fredoka,Nunito,sans-serif;
 .helpbox small{font-weight:700;color:var(--sun);font-size:12px}
 .helpbox .warn{background:rgba(255,122,89,.16);border-color:rgba(255,122,89,.5)}.helpbox .warn small{color:var(--coral)}
 .kb button.tip{display:grid;place-items:center}
+.bonhint{margin:14px 0 0;font-size:13px;font-weight:800;color:var(--sun);opacity:.8;text-align:center}
+.wl.bon{margin-top:8px}.wl.bon span{--fc:#ffd23f;animation:pop .35s backwards;text-decoration:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.rays,.shell,.glow,.weed{animation:none}*{transition-duration:.01s!important}}
 </style>
 </head>
@@ -558,7 +560,7 @@ const GAMES=[
  start(){startCross()}},
 {id:'suche',name:'Wörtersuche',desc:'Finde die versteckten Wörter',col:'#9fb4ff',stars:[250,420,560],timed:false,
  icon:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 8h10" stroke-width="4.5" opacity=".45"/><circle cx="19.5" cy="19.5" r="4.5" fill="#9fb4ff"/><path d="M23 23l3.5 3.5"/></svg>',
- how:'Im Buchstabensalat verstecken sich Wörter zu einem Thema. Wisch mit dem Finger vom ersten bis zum letzten Buchstaben – oder tippe Anfang und Ende nacheinander an.',
+ how:'Im Buchstabensalat verstecken sich Wörter zu einem Thema. Wisch mit dem Finger vom ersten bis zum letzten Buchstaben – oder tippe Anfang und Ende nacheinander an. Findest du ein Wort, das nicht auf der Liste steht, gibt es Bonuspunkte!',
  modes:[{label:'8 × 8 · leicht',v:8},{label:'10 × 10 · schwer',v:10}],
  start(n){startSearch(n)}},
 {id:'sudoku',name:'Sudoku',desc:'Der Zahlen-Klassiker in 3 Größen',col:'#a7f3d0',stars:[250,500,750],timed:false,
@@ -921,14 +923,22 @@ function startSearch(n){
   for(const w of list){if(placed.length>=want)break;for(let t=0;t<300;t++){const[dr,dc]=pick(dirs),r=ri(0,n-1),c=ri(0,n-1),er=r+dr*(w.length-1),ec=c+dc*(w.length-1);
     if(er<0||er>=n||ec<0||ec>=n)continue;let ok=true;for(let i=0;i<w.length;i++){const v=g[(r+dr*i)*n+c+dc*i];if(v&&v!=w[i]){ok=false;break}}if(!ok)continue;
     for(let i=0;i<w.length;i++)g[(r+dr*i)*n+c+dc*i]=w[i];placed.push({w,r,c,er,ec});break}}
+
+  const EXTRA=LANG=='ru'?'НОС РОТ ГЛАЗ РУКА НОГА ГОЛОВА УХО ЗУБ ЧАЙ СОК СЫР ТОРТ РИС МЯСО РЫБА САД ПАРК ГОРОД СЕЛО МОСТ ПУТЬ ДОРОГА ДЕНЬ НОЧЬ ГОД ВРЕМЯ ИМЯ МЯЧ ИГРА СЫН ДОЧЬ МАМА ПАПА ДЯДЯ ПЕСНЯ НОТА ТОН СТЕНА ПОЛ ГАЗ ВОДА МОЛОКО ТЕСТО МУКА ПЕЧЬ ПЛИТА ТАРЕЛКА НОЖ ЛОЖКА ЧАШКА МЫЛО ПЛАТЬЕ ШАПКА КОЛЬЦО СОН СЕТЬ КАНАТ ЛОДКА КОРАБЛЬ ЗЕМЛЯ ЗОЛОТО СЕРЕБРО КОТ ОСА ЛОСЬ ОЛЕНЬ КОНЬ КОЗА КОРОВА СВИНЬЯ КУРИЦА ГУСЬ РАК СОМ ЩУКА КАРП ОКУНЬ ТРАВА ЛИСТ КОРЕНЬ ПОЛЕ ОЗЕРО ПРУД МОРЕ ВОСК НОРА СТО ДВА ТРИ ПЯТЬ ШЕСТЬ СЕМЬ ВОСЕМЬ ДЕВЯТЬ ДЕСЯТЬ ОДИН СИЛА ВЕРА ЛЮБОВЬ МИР ДРУГ ГЕРОЙ ФЕЯ ТАНЕЦ ЦИРК КИНО ТЕАТР РАДИО СЛОВО ТЕКСТ ТЕСТ СТИХ РОМАН СКАЗКА ОСЕНЬ ЗИМА ВЕСНА ЛЕТО АРКА НИТЬ ИГЛА ТКАНЬ СОРТ СЕНО ОВЕС ЛЕНТА АИСТ НАСОС ТЕНТ ЛАК ЛЕН ЛИНИЯ НОТЫ ОРЕХ ПИР ПОЕЗД РОСТ САНИ СОВА СТОН СУД ТАЗ ТЕНЬ ТИР ТОРГ ТРОС УЗОР ХОР ЦЕНА ЧАС ШАР ШУМ АРБА ВАЗА ВЕНОК ВИНО ГРОЗА ДЫМ ЖАР ЗАЛ ИВА ИКРА КЕДР КЛЕН КОСА КРАН КУСТ ЛЕНЬ ЛИПА МЕЛ МОХ НЕБО ОСЕТР ПАР ПЕНА ПЛОД РОСА РУДА СОЛОД ТАЙНА ТЕЛО УТРО ЭХО':'OHR ARM BEIN NASE MUND HAND FUSS KOPF AUGE HAAR ZAHN TEE SEE TOR RAD RAT NEST ESSEN REIS SAND LAND HUT TAG NACHT JAHR ZEIT NAME BALL SPIEL KIND MANN FRAU OMA OPA ONKEL TANTE LIED TON NOTE DORF STADT PARK BANK POST ARZT WEG TAL MEER DACH WAND BODEN GAS ÖL SAFT MILCH KÄSE WURST TORTE KEKS OBST TIER FISCH VOGEL KUH HUHN RABE REH HIRSCH LAMM NETZ SEIL BOOT SCHIFF ERDE STEIN GOLD SILBER EISEN ROT GELB BLAU GRÜN ROSA LILA GRAU WEISS EINS ZWEI DREI VIER FÜNF SECHS SIEBEN ACHT NEUN ZEHN ELF ENDE ASTER NIL RHEIN ELBE WESER ODER TEST TEXT NADEL NAGEL SEITE SATZ WORT TANZ KUNST RITTER HELD DRACHE RIESE ZWERG FEE HEXE ENGEL TEIG MEHL HERD OFEN TOPF TASSE TELLER GABEL MESSER LÖFFEL SEIFE TUCH HEMD HOSE ROCK SCHUH SOCKE MÜTZE RING KETTE TRAUM REISE FERIEN URLAUB ROSE STAR TIGER ASS ESSIG SENF NUSS NUDEL RIND HASE IGEL EULE ENTE AAL ADER ALTER ANTRAG ARENA BAD BAHN BERG BIER BILD BRUST DUFT EIMER ENKEL FEST FILM FLUG GAST GRAS HAFEN HEU HIRN HOF HONIG HUND KANAL KERZE KINO LEDER LICHT LUFT MAUS MOOS NEBEL OASE OSTEN WESTEN NORDEN SÜDEN PILZ RASEN REGEN SALAT SCHAL SEGEN SONNE TANNE TINTE TURM UFER WIND WOLLE ZELT ZUCKER';
+  const BONUS=new Set([...EXTRA.split(' '),...Object.values(TH()).flat().map(x=>x[0])].filter(w=>w.length>=3));
+  placed.forEach(p=>BONUS.delete(p.w));
+  const others=shuffle(Object.entries(TH()).filter(([k])=>k!=th).flatMap(([,v])=>v.map(x=>x[0])).filter(w=>w.length>=4&&w.length<=n-1&&!placed.some(p=>p.w==w)));let planted=0;
+  for(const w of others){if(planted>=(n==8?2:3))break;for(let t=0;t<200;t++){const[dr,dc]=pick(dirs),r=ri(0,n-1),c=ri(0,n-1),er=r+dr*(w.length-1),ec=c+dc*(w.length-1);
+    if(er<0||er>=n||ec<0||ec>=n)continue;let ok=true;for(let i=0;i<w.length;i++){const v=g[(r+dr*i)*n+c+dc*i];if(v&&v!=w[i]){ok=false;break}}if(!ok)continue;
+    for(let i=0;i<w.length;i++)g[(r+dr*i)*n+c+dc*i]=w[i];planted++;break}}
   const F=LANG=='ru'?'ООООООЕЕЕЕЕААААИИИИННННТТТТСССРРРВВЛЛЛККММДДППУУЯЫЬГЗБЧЙХЖШЮЦЭФ':'EEEEEENNNNIIIISSSSRRRAAAATTTDDHHUULLCCGGMMOOBWFKZPVÜÄÖ';for(let i=0;i<g.length;i++)if(!g[i])g[i]=pick(F);
   const COL=['#5fe0d0','#ffd23f','#ff9ecb','#9fb4ff','#ffb36b','#b9f28c','#c9a8ff','#ff7a59','#7cc8ff','#fff08a'];
-  const found=new Set();let done=false,pend=null;const t0=performance.now();
+  const found=new Set(),bonus=new Set();let done=false,pend=null,bpts=0;const t0=performance.now();
   placed.sort((a,b)=>a.w.localeCompare(b.w,LANG));
   const secs=()=>Math.floor((performance.now()-t0)/1000);
-  const hud=()=>{const s=secs();aux.innerHTML=`<span class="pill">${th}</span><span class="pill">${found.size}/${placed.length}</span><span class="pill">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`};
+  const hud=()=>{const s=secs();aux.innerHTML=`<span class="pill">${th}</span><span class="pill">${found.size}/${placed.length}</span>${bonus.size?`<span class="pill" style="border-color:var(--sun);color:var(--sun)">★ ${bonus.size}</span>`:''}<span class="pill">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`};
   stage.innerHTML=`<div class="wrapq"><div class="ws" style="--n:${n}"><svg viewBox="0 0 ${n} ${n}" preserveAspectRatio="none"><g id="fl"></g><line id="sel" stroke="#ffd23f" stroke-opacity=".7" x1="0" y1="0" x2="0" y2="0" style="display:none"/></svg><div class="g">${g.map(ch=>`<span>${ch}</span>`).join('')}</div></div>
-   <div class="wl">${placed.map((p,i)=>`<span data-i="${i}">${p.w}</span>`).join('')}</div></div>`;
+   <div class="wl">${placed.map((p,i)=>`<span data-i="${i}">${p.w}</span>`).join('')}</div><p class="bonhint">${tx('★ Andere Wörter entdeckt? Gibt Bonuspunkte!','★ Нашёл другое слово? Получи бонус!')}</p><div class="wl bon" id="bon"></div></div>`;
   const ws=stage.querySelector('.ws'),gEl=ws.querySelector('.g'),sel=ws.querySelector('#sel'),letters=[...gEl.children];
   const cellAt=e=>{const r=gEl.getBoundingClientRect();return[Math.min(n-1,Math.max(0,Math.floor((e.clientY-r.top)/r.height*n))),Math.min(n-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*n)))]};
   const snap=(s,e)=>{const dr=e[0]-s[0],dc=e[1]-s[1],L=Math.max(Math.abs(dr),Math.abs(dc));if(!L)return[s,s];
@@ -938,11 +948,16 @@ function startSearch(n){
   const mark=c=>letters.forEach((l,i)=>l.classList.toggle('p',!!c&&i==c[0]*n+c[1]));
   function tryWord(a,b){const dr=Math.sign(b[0]-a[0]),dc=Math.sign(b[1]-a[1]),L=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))+1;let s='';for(let i=0;i<L;i++)s+=g[(a[0]+dr*i)*n+a[1]+dc*i];
     const rv=[...s].reverse().join(''),i=placed.findIndex((p,j)=>!found.has(j)&&(p.w==s||p.w==rv));
-    if(i<0){if(L>1){sfx.bad();shake(ws)}return}
+    if(i<0){const bw=BONUS.has(s)?s:BONUS.has(rv)?rv:null;
+      if(bw&&L>=3&&!bonus.has(bw)){bonus.add(bw);const pts=bw.length*10;bpts+=pts;setScore(found.size*40+bpts);
+        const ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('stroke','#ffd23f');ln.setAttribute('stroke-opacity','.32');ln.classList.add('n');line(ln,a,b);ws.querySelector('#fl').appendChild(ln);
+        const chip=document.createElement('span');chip.textContent='★ '+bw;chip.className='f';$('#bon').appendChild(chip);
+        const rr=gEl.getBoundingClientRect(),x=rr.left+((a[1]+b[1])/2+.5)/n*rr.width,y=rr.top+((a[0]+b[0])/2+.5)/n*rr.height;burst(x,y,26,['#ffd23f','#fff','#ff9ecb']);floatText(`★ +${pts}`,x,y,'#ffd23f');sfx.shimmer();sfx.ok();hud();return}
+      if(L>1){sfx.bad();shake(ws)}return}
     found.add(i);const col=COL[i%COL.length],p=placed[i],ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('stroke',col);ln.setAttribute('stroke-opacity','.6');ln.classList.add('n');line(ln,[p.r,p.c],[p.er,p.ec]);ws.querySelector('#fl').appendChild(ln);
     const chip=stage.querySelector(`.wl [data-i="${i}"]`);chip.style.setProperty('--fc',col);chip.classList.add('f');
-    const rr=gEl.getBoundingClientRect(),x=rr.left+((p.c+p.ec)/2+.5)/n*rr.width,y=rr.top+((p.r+p.er)/2+.5)/n*rr.height;burst(x,y,18,[col,'#fff']);floatText('+40',x,y,col);sfx.ok();hud();
-    if(found.size==placed.length){done=true;const s=placed.length*40+Math.max(0,(n==10?560:360)-secs()*2);setScore(s);later(()=>{const[cx,cy]=center(ws);burst(cx,cy,60);sfx.win()},300);later(()=>finish(s),1800)}}
+    const rr=gEl.getBoundingClientRect(),x=rr.left+((p.c+p.ec)/2+.5)/n*rr.width,y=rr.top+((p.r+p.er)/2+.5)/n*rr.height;burst(x,y,18,[col,'#fff']);floatText('+40',x,y,col);sfx.ok();setScore(found.size*40+bpts);hud();
+    if(found.size==placed.length){done=true;const s=placed.length*40+bpts+Math.max(0,(n==10?560:360)-secs()*2);setScore(s);later(()=>{const[cx,cy]=center(ws);burst(cx,cy,60);sfx.win()},300);later(()=>finish(s),1800)}}
   let start=null,endC=null;
   ws.onpointerdown=e=>{if(done)return;e.preventDefault();try{ws.setPointerCapture(e.pointerId)}catch(_){}start=cellAt(e);endC=start;sel.style.display='';line(sel,start,start);sfx.bubble(true)};
   ws.onpointermove=e=>{if(!start)return;const[a,b]=snap(start,cellAt(e));endC=b;line(sel,a,b)};
@@ -1103,7 +1118,7 @@ anders:{n:'Найди отличие',d:'Найди особенную жемч�
 melodie:{n:'Мелодия ракушек',d:'Повтори световую цепочку',h:'Ракушки загораются по очереди (со звуком). Повтори их в том же порядке. Каждый раунд добавляется ещё одна — одна ошибка, и игра окончена.'},
 licht:{n:'Огоньки медуз',d:'Погаси все огоньки',h:'Нажатие переключает медузу и её соседей сверху, снизу, слева и справа. Погаси все огни! Реши за 2 минуты как можно больше полей.'},
 kreuz:{n:'Кроссворд',d:'Всё новые кроссворды на 6 тем',h:'Нажми на клетку и печатай на клавиатуре внизу. Повторное нажатие на ту же клетку меняет направление: по горизонтали или по вертикали. Если застрял, нажми на спасательный круг: открыть букву или слово, найти ошибки или показать ответ (стоит очков).'},
-suche:{n:'Поиск слов',d:'Найди спрятанные слова',h:'В таблице букв спрятаны слова на одну тему. Проведи пальцем от первой до последней буквы слова — или нажми начало и конец по очереди.',m:['8 × 8 · легко','10 × 10 · сложно']},
+suche:{n:'Поиск слов',d:'Найди спрятанные слова',h:'В таблице букв спрятаны слова на одну тему. Проведи пальцем от первой до последней буквы слова — или нажми начало и конец по очереди. Найдёшь слово, которого нет в списке, — получишь бонусные очки!',m:['8 × 8 · легко','10 × 10 · сложно']},
 sudoku:{n:'Судоку',d:'Числовая классика в 3 размерах',h:'Заполни поле так, чтобы каждое число встречалось ровно один раз в каждой строке, каждом столбце и каждом блоке с жирной рамкой. Неверные числа краснеют и стоят очков.',m:['4 × 4 · мини','6 × 6 · средне','9 × 9 · классика']},
 p2048:{n:'Жемчужные 2048',d:'Сдвигай, соединяй, расти',h:'Проведи пальцем вверх, вниз, влево или вправо — все плитки сдвинутся. Две одинаковые сливаются в одну, вдвое больше. Сможешь собрать 2048?'},
 nono:{n:'Японский кроссворд',d:'Нарисуй спрятанную картинку',h:'Числа по краям показывают, сколько клеток подряд закрашено. Например, «2 1» — две клетки, пробел, одна клетка. Проведи пальцем, чтобы закрасить сразу несколько. Знаком ✕ отмечай клетки, которые точно пустые.',m:['5 × 5 · легко','8 × 8 · средне','10 × 10 · сложно']},
