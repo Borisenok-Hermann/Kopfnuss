@@ -1,6 +1,6 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-Ein Denkspiel im Browser mit 9 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
+Ein Denkspiel im Browser mit 11 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 ## Spiele
 
@@ -15,6 +15,8 @@ Ein Denkspiel im Browser mit 9 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocke
 | Wer ist anders? | Die eine Perle mit dem leicht anderen Farbton finden |
 | Muschel-Melodie | Leucht- und Tonfolge nachspielen, jede Runde wird sie länger |
 | Quallen-Licht | Logikrätsel: Alle Lichter ausschalten |
+| Kreuzworträtsel | Immer neu erzeugte Rätsel zu 6 Themen, mit eigener Bildschirmtastatur |
+| Wörtersuche | Versteckte Wörter mit dem Finger markieren (8×8 oder 10×10) |
 
 Für deine Ergebnisse bekommst du Sterne, Rekorde und ein Gehirn-Level. Alles wird lokal im Browser gespeichert.
 

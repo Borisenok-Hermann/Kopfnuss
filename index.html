@@ -163,6 +163,40 @@ h1{margin:4px 0 0;font:700 clamp(42px,12vw,56px)/1.05 Fredoka,sans-serif;letter-
 .orb{aspect-ratio:1;border-radius:50%;box-shadow:inset -4px -6px 10px rgba(0,0,0,.25),inset 4px 5px 8px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.25);animation:pop .3s both;transition:transform .1s}
 .orb.reveal{outline:4px solid #fff;outline-offset:2px}
 .skip{margin-top:14px;min-height:44px;padding:0 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:800}
+.cw{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;width:min(100%,calc(var(--cols) * 42px));animation:rise .35s both}
+.cw .k{aspect-ratio:1;position:relative;border-radius:7px;background:#fdf8ec;color:#0a2f38;display:grid;place-items:center;font:700 clamp(14px,4.4vw,21px) Fredoka;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:background .2s,transform .15s;padding:0}
+.cw .x{visibility:hidden}
+.cw .k i{position:absolute;left:2px;top:0;font:800 9px/1.2 Nunito;font-style:normal;color:#6c7f80}
+.cw .k.w{background:#cdf4ee}
+.cw .k.ok{background:#5fe0d0;color:#04202a}
+.cw .k.a{background:var(--sun);transform:scale(1.08);z-index:1;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.cw .k.err{background:#ffb3a3;animation:shk .35s}
+.cw .k.h{color:#c2410c}
+.clue{margin:14px 0 10px;padding:10px 14px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);min-height:54px;display:flex;gap:10px;align-items:center;width:100%;max-width:440px;font-weight:700}
+.clue b{font:700 17px Fredoka;color:var(--sun);white-space:nowrap}
+.kb{display:grid;gap:6px;width:100%;max-width:440px}
+.kb div{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1;max-width:40px;height:46px;border-radius:9px;background:rgba(255,255,255,.14);font:600 18px Fredoka;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);padding:0}
+.kb button.wide{max-width:66px;flex:1.7;font-size:15px}
+.kb button.tip{background:rgba(255,210,63,.25)}
+.kb button:active{background:rgba(255,255,255,.32);transform:scale(.93)}
+.clues{width:100%;max-width:440px;margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clues h4{margin:0 0 4px;font:600 17px Fredoka;color:var(--sand)}
+.clues button{display:block;width:100%;text-align:left;padding:6px 8px;border-radius:9px;background:none;line-height:1.3;font-size:14px;min-height:36px}
+.clues button.done{opacity:.4;text-decoration:line-through}
+.clues button.cur{background:rgba(255,210,63,.18)}
+@media(max-width:420px){.clues{grid-template-columns:minmax(0,1fr)}}
+.ws{position:relative;width:min(100%,400px);aspect-ratio:1;touch-action:none;border-radius:20px;background:#fdf8ec;box-shadow:0 16px 30px rgba(0,0,0,.35);padding:6px;animation:rise .35s both}
+.ws .g{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));height:100%;z-index:1;pointer-events:none}
+.ws .g span{display:grid;place-items:center;font:600 clamp(15px,4.8vw,22px) Fredoka;color:#0a2f38}
+.ws .g span.p{color:#c2410c;font-weight:700}
+.ws svg{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);z-index:0}
+.ws line{stroke-linecap:round;stroke-width:.8}
+.ws line.n{animation:draw .35s both}
+@keyframes draw{from{stroke-width:0}}
+.wl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;max-width:420px}
+.wl span{padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font:600 15px Fredoka;letter-spacing:.5px;transition:.3s}
+.wl span.f{background:var(--fc);color:#04202a;text-decoration:line-through;border-color:transparent;transform:scale(.95)}
 @media (prefers-reduced-motion:reduce){.rays,.shell,.glow,.weed{animation:none}*{transition-duration:.01s!important}}
 </style>
 </head>
@@ -327,7 +361,7 @@ requestAnimationFrame(frame);
 let cur=null,score=0,timers=[];
 const later=(f,ms)=>{const id=setTimeout(f,ms);timers.push(id);return id};
 const every=(f,ms)=>{const id=setInterval(f,ms);timers.push(id);return id};
-const stopAll=()=>{timers.forEach(id=>{clearTimeout(id);clearInterval(id)});timers=[]};
+const stopAll=()=>{onKey=null;timers.forEach(id=>{clearTimeout(id);clearInterval(id)});timers=[]};
 const stage=$('#stage'),scoreEl=$('#score'),aux=$('#aux'),barf=$('#barfill');
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -406,8 +440,132 @@ const GAMES=[
    $('#skip').onclick=()=>{if(!done)board()};
    grid.onclick=e=>{const b=e.target.closest('.lamp');if(!b||done)return;press(+b.dataset.i);moves++;hud();lamps.forEach((l,i)=>l.classList.toggle('on',!!st[i]));sfx.bubble(!!st[+b.dataset.i]);
     if(st.every(v=>!v)){done=true;solved++;const pts=50+k*15;setScore(score+pts);hud();const[x,y]=center(grid);floatText('+'+pts,x,y,'#fff08a');burst(x,y,36,['#fff08a','#ffd23f','#fff']);sfx.ok();later(board,1000)}}}
-  board()}}
+  board()}},
+{id:'kreuz',name:'Kreuzworträtsel',desc:'Immer neue Rätsel zu 6 Themen',col:'#f6e7c8',stars:[300,480,620],timed:false,
+ icon:'<svg viewBox="0 0 28 28"><g fill="currentColor"><rect x="1" y="9" width="8" height="8" rx="1.5"/><rect x="10" y="9" width="8" height="8" rx="1.5"/><rect x="19" y="9" width="8" height="8" rx="1.5"/><rect x="10" y="0" width="8" height="8" rx="1.5"/><rect x="10" y="18" width="8" height="8" rx="1.5"/></g><text x="14" y="15.4" font-size="7" font-weight="800" text-anchor="middle" fill="#f6e7c8" font-family="sans-serif">A</text></svg>',
+ how:'Tippe ein Kästchen an und schreib mit der Tastatur unten. Tippst du das gleiche Kästchen nochmal, wechselst du zwischen waagerecht und senkrecht. Mit „Tipp“ wird ein Buchstabe verraten (kostet Punkte).',
+ start(){startCross()}},
+{id:'suche',name:'Wörtersuche',desc:'Finde die versteckten Wörter',col:'#9fb4ff',stars:[250,420,560],timed:false,
+ icon:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 8h10" stroke-width="4.5" opacity=".45"/><circle cx="19.5" cy="19.5" r="4.5" fill="#9fb4ff"/><path d="M23 23l3.5 3.5"/></svg>',
+ how:'Im Buchstabensalat verstecken sich Wörter zu einem Thema. Wisch mit dem Finger vom ersten bis zum letzten Buchstaben – oder tippe Anfang und Ende nacheinander an.',
+ modes:[{label:'8 × 8 · leicht',v:8},{label:'10 × 10 · schwer',v:10}],
+ start(n){startSearch(n)}}
 ];
+/* ---------- Wortschatz für Kreuzworträtsel & Wörtersuche ---------- */
+const THEMES={
+Meer:[['WAL','Größtes Tier der Meere'],['HAI','Raubfisch mit Rückenflosse'],['QUALLE','Glibbriges Tier mit Nesseln'],['KRABBE','Läuft seitwärts am Strand'],['MUSCHEL','Hat zwei Schalen, manchmal eine Perle'],['PERLE','Schatz aus der Auster'],['KORALLE','Baut bunte Riffe'],['DELFIN','Kluges Meeressäugetier'],['WELLE','Rollt an den Strand'],['STRAND','Sand am Meer'],['EBBE','Wenn sich das Wasser zurückzieht'],['FLUT','Gegenteil von Ebbe'],['INSEL','Land, rundherum Wasser'],['ANKER','Hält das Schiff fest'],['SEGEL','Fängt den Wind am Boot'],['ROBBE','Liegt gern auf Sandbänken'],['MÖWE','Kreischender Küstenvogel'],['KRAKE','Hat acht Arme'],['HAFEN','Hier legen Schiffe an'],['RIFF','Felsenbank unter Wasser'],['SEESTERN','Hat meist fünf Arme']],
+Tiere:[['KATZE','Miaut und schnurrt'],['HUND','Bellt und bewacht das Haus'],['PFERD','Wiehert'],['ESEL','Grautier mit langen Ohren'],['IGEL','Hat Stacheln auf dem Rücken'],['FUCHS','Schlauer roter Waldbewohner'],['EULE','Nachtvogel, gilt als weise'],['BIBER','Baut Dämme im Fluss'],['ADLER','Wappenvogel Deutschlands'],['HASE','Hoppelt und hat lange Ohren'],['MAUS','Kleiner Nager, auch am PC'],['LÖWE','König der Tiere'],['TIGER','Gestreifte Raubkatze'],['ZEBRA','Schwarz-weiß gestreift'],['AFFE','Klettert im Dschungel'],['BÄR','Großes Raubtier, liebt Honig'],['SCHAF','Gibt Wolle'],['ENTE','Quakt im Teich'],['SPECHT','Klopft an Baumstämme'],['DACHS','Lebt im Bau, hat Streifen im Gesicht'],['KAMEL','Wüstentier mit Höckern'],['PANDA','Schwarz-weißer Bambusfresser']],
+Küche:[['APFEL','Klassiker vom Obstbaum'],['BIRNE','Obst – oder eine Lampe'],['KIRSCHE','Kleine rote Steinfrucht'],['BANANE','Gelb und krumm'],['ZITRONE','Sauer und gelb'],['TRAUBE','Wächst am Weinstock'],['MELONE','Groß, rund und saftig'],['PFLAUME','Lila Steinfrucht'],['KAROTTE','Orange, Hasen lieben sie'],['GURKE','Grün und lang, für Salat'],['TOMATE','Rot, wird zu Ketchup'],['ZWIEBEL','Bringt beim Schneiden zum Weinen'],['MAIS','Gelbe Körner am Kolben'],['KOHL','Gemüse mit festem Kopf'],['PAPRIKA','Gemüse in Rot, Gelb oder Grün'],['KÜRBIS','Wird zu Halloween geschnitzt'],['LAUCH','Langes Gemüse, auch Porree'],['BROT','Backt der Bäcker aus Mehl'],['SALZ','Würzt jede Suppe'],['HONIG','Süßes von den Bienen'],['NUDEL','Spaghetti ist eine'],['KAKAO','Daraus wird Schokolade']],
+Technik:[['AKKU','Speichert den Strom im Handy'],['DISPLAY','Bildschirm des Handys'],['KABEL','Leitet Strom oder Daten'],['STECKER','Kommt in die Steckdose'],['SCHRAUBE','Wird mit dem Dreher festgezogen'],['LUPE','Vergrößerungsglas'],['ZANGE','Werkzeug zum Greifen'],['HAMMER','Schlägt Nägel ein'],['PLATINE','Trägt die Bauteile im Gerät'],['KAMERA','Macht Fotos'],['CHIP','Winziger Rechenbaustein'],['LAPTOP','Tragbarer Computer'],['TASTATUR','Hat viele Tasten zum Tippen'],['ROUTER','Verteilt das WLAN'],['STROM','Fließt durch die Leitung'],['LÖTEN','Bauteile mit Zinn verbinden'],['KLEBER','Hält Dinge zusammen'],['FOLIE','Schützt das Display vor Kratzern'],['PINZETTE','Greift winzige Teile'],['HÜLLE','Schützt das Handy rundherum'],['MONITOR','Bildschirm am PC'],['SPEICHER','Hier landen Fotos und Apps']],
+Natur:[['SONNE','Scheint am Tag'],['MOND','Leuchtet nachts, hat Phasen'],['STERN','Funkelt am Nachthimmel'],['REGEN','Fällt aus den Wolken'],['WOLKE','Weißes Gebilde am Himmel'],['BLITZ','Zuckt beim Gewitter'],['SCHNEE','Weiße Flocken im Winter'],['NEBEL','Trübt morgens die Sicht'],['WALD','Viele Bäume zusammen'],['BERG','Hoch, mit Gipfel'],['FLUSS','Fließt ins Meer'],['BLUME','Blüht im Garten'],['BAUM','Hat Stamm und Krone'],['ROSE','Blume mit Dornen'],['TULPE','Frühlingsblume aus Holland'],['WIND','Bewegte Luft'],['EIS','Gefrorenes Wasser'],['FELS','Großer, harter Stein'],['WIESE','Grasfläche mit Blumen'],['HAGEL','Eiskörner aus der Wolke'],['VULKAN','Speit Lava'],['HIMMEL','Ist bei schönem Wetter blau']],
+Alltag:[['HAUS','Hier wohnt man'],['TÜR','Öffnet man zum Hereinkommen'],['FENSTER','Lässt Licht ins Zimmer'],['UHR','Zeigt die Zeit'],['BRILLE','Hilft beim Sehen'],['BUCH','Hat Seiten zum Lesen'],['BRIEF','Kommt mit der Post'],['PAKET','Bringt der Paketbote'],['ZUG','Fährt auf Schienen'],['AUTO','Vier Räder und ein Motor'],['FAHRRAD','Zwei Räder und Pedale'],['BUS','Hält an der Haltestelle'],['STRASSE','Hier fahren die Autos'],['LAMPE','Spendet Licht'],['TISCH','Möbel zum Essen und Arbeiten'],['STUHL','Darauf sitzt man'],['BETT','Hier schläft man'],['GELD','Damit bezahlt man'],['KASSE','Hier zahlt man im Laden'],['MÜNZE','Rundes Geldstück'],['SCHLOSS','Öffnet sich mit dem Schlüssel'],['KALENDER','Zeigt Tage und Termine']]
+};
+let onKey=null;addEventListener('keydown',e=>{if(onKey)onKey(e)});
+
+function genCross(list,maxW,maxH,target){
+  let best=null;
+  for(let at=0;at<60;at++){
+    const pool=shuffle(list.slice()).sort((a,b)=>b[0].length-a[0].length+(Math.random()-.5)*4);
+    const grid=new Map(),pl=[];let minR=0,maxR=0,minC=0,maxC=0;
+    const get=(r,c)=>grid.get(r+','+c);
+    const check=(w,r,c,d)=>{const dr=d,dc=1-d,L=w.length;
+      if(get(r-dr,c-dc)||get(r+dr*L,c+dc*L))return-1;
+      if(Math.max(maxR,r+dr*(L-1))-Math.min(minR,r)+1>maxH||Math.max(maxC,c+dc*(L-1))-Math.min(minC,c)+1>maxW)return-1;
+      let x=0;for(let i=0;i<L;i++){const rr=r+dr*i,cc=c+dc*i,e=get(rr,cc);if(e){if(e!=w[i])return-1;x++}else if(get(rr+dc,cc+dr)||get(rr-dc,cc-dr))return-1}
+      return x<L?x:-1};
+    const put=(it,r,c,d)=>{const w=it[0];for(let i=0;i<w.length;i++)grid.set((r+d*i)+','+(c+(1-d)*i),w[i]);
+      minR=Math.min(minR,r);maxR=Math.max(maxR,r+d*(w.length-1));minC=Math.min(minC,c);maxC=Math.max(maxC,c+(1-d)*(w.length-1));pl.push({w,clue:it[1],r,c,d})};
+    for(const it of pool){
+      if(pl.length>=target)break;const w=it[0];
+      if(!pl.length){if(w.length<=maxW)put(it,0,0,0);continue}
+      let cands=[],bestX=0;
+      for(const[key,ch]of grid){const[R,C]=key.split(',').map(Number);
+        for(let i=0;i<w.length;i++)if(w[i]==ch)for(const d of[0,1]){const r=R-d*i,c=C-(1-d)*i,x=check(w,r,c,d);
+          if(x>bestX){bestX=x;cands=[[r,c,d]]}else if(x>0&&x==bestX)cands.push([r,c,d])}}
+      if(cands.length){const[r,c,d]=pick(cands);put(it,r,c,d)}}
+    if(!best||pl.length>best.pl.length)best={pl,minR,maxR,minC,maxC};
+    if(pl.length>=target)break}
+  const{pl,minR,maxR,minC,maxC}=best;pl.forEach(p=>{p.r-=minR;p.c-=minC});
+  return{pl,rows:maxR-minR+1,cols:maxC-minC+1}}
+
+function startCross(){
+  const themes=Object.keys(THEMES),th=pick(themes),{pl,rows,cols}=genCross(THEMES[th],10,10,8);
+  const cells={};pl.forEach((p,wi)=>{p.keys=[];for(let i=0;i<p.w.length;i++){const k=(p.r+p.d*i)+','+(p.c+(1-p.d)*i);p.keys.push(k);(cells[k]=cells[k]||{ch:p.w[i],ws:[]}).ws.push(wi)}});
+  let num=0;const nums={};[...new Set(pl.map(p=>p.keys[0]))].sort((a,b)=>{const[ar,ac]=a.split(',').map(Number),[br,bc]=b.split(',').map(Number);return ar-br||ac-bc}).forEach(k=>nums[k]=++num);
+  pl.forEach(p=>p.n=nums[p.keys[0]]);
+  const ent={},hint=new Set(),solved=new Set();let cw=0,ci=0,hints=0,done=false;const t0=performance.now();
+  const order=pl.map((p,i)=>i).sort((a,b)=>pl[a].d-pl[b].d||pl[a].n-pl[b].n);
+  const secs=()=>Math.floor((performance.now()-t0)/1000);
+  const hud=()=>{const s=secs();aux.innerHTML=`<span class="pill">${th}</span><span class="pill">${solved.size}/${pl.length}</span><span class="pill">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`};
+  let html='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const k=r+','+c;html+=cells[k]?`<button class="k" data-k="${k}" aria-label="Kästchen">${nums[k]?`<i>${nums[k]}</i>`:''}<span></span></button>`:'<span class="k x"></span>'}
+  const rowsKb=['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'];
+  stage.innerHTML=`<div class="wrapq"><div class="cw" style="--cols:${cols}">${html}</div><div class="clue" id="clue"></div>
+   <div class="kb">${rowsKb.map((r,i)=>`<div>${i==2?'<button class="wide tip" data-x="tip">Tipp</button>':''}${[...r].map(ch=>`<button data-x="${ch}">${ch}</button>`).join('')}${i==2?'<button class="wide" data-x="del" aria-label="Löschen">⌫</button>':''}</div>`).join('')}</div>
+   <div class="clues"><div><h4>Waagerecht →</h4>${order.filter(i=>!pl[i].d).map(i=>`<button data-w="${i}"><b>${pl[i].n}</b> ${pl[i].clue}</button>`).join('')}</div><div><h4>Senkrecht ↓</h4>${order.filter(i=>pl[i].d).map(i=>`<button data-w="${i}"><b>${pl[i].n}</b> ${pl[i].clue}</button>`).join('')}</div></div></div>`;
+  const cwEl=stage.querySelector('.cw'),btn={};cwEl.querySelectorAll('[data-k]').forEach(b=>btn[b.dataset.k]=b);
+  const locked=k=>cells[k].ws.some(w=>solved.has(w))||hint.has(k);
+  function paint(){
+    const cur=pl[cw];
+    for(const k in btn){const b=btn[k];b.lastChild.textContent=ent[k]||'';b.classList.toggle('w',cur.keys.includes(k));b.classList.toggle('a',cur.keys[ci]==k&&!done);b.classList.toggle('ok',cells[k].ws.some(w=>solved.has(w)));b.classList.toggle('h',hint.has(k))}
+    $('#clue').innerHTML=`<b>${cur.n} ${cur.d?'↓':'→'}</b><span>${cur.clue} <small style="color:var(--mut)">(${cur.w.length})</small></span>`;
+    stage.querySelectorAll('[data-w]').forEach(b=>{b.classList.toggle('done',solved.has(+b.dataset.w));b.classList.toggle('cur',+b.dataset.w==cw)})}
+  function select(w,i){cw=w;ci=i??Math.max(0,pl[w].keys.findIndex(k=>!ent[k]));paint()}
+  function nextOpen(){const o=order.indexOf(cw);for(let j=1;j<=order.length;j++){const w=order[(o+j)%order.length];if(!solved.has(w))return select(w)}}
+  function checkWord(w){const p=pl[w];if(solved.has(w)||!p.keys.every(k=>ent[k]))return false;
+    if(p.keys.every((k,i)=>ent[k]==p.w[i])){solved.add(w);const[x,y]=center(btn[p.keys[Math.floor(p.keys.length/2)]]);burst(x,y,16);floatText('+50',x,y,'#5fe0d0');sfx.ok();return true}
+    p.keys.forEach(k=>{if(!locked(k)){btn[k].classList.remove('err');void btn[k].offsetWidth;btn[k].classList.add('err');later(()=>btn[k].classList.remove('err'),400)}});sfx.bad();buzz(60);return false}
+  function afterChange(){let any=false;pl.forEach((p,w)=>{if(p.keys.includes(pl[cw].keys[ci]))any=checkWord(w)||any});hud();
+    if(solved.size==pl.length){done=true;paint();const s=Math.max(50,pl.length*50+Math.max(0,420-secs())-hints*20);setScore(s);later(()=>{const[x,y]=center(cwEl);burst(x,y,60);sfx.win()},300);later(()=>finish(s),1800);return}
+    if(solved.has(cw))nextOpen();else paint()}
+  function type(ch){if(done)return;const p=pl[cw];let k=p.keys[ci];
+    if(ch=='del'){if(!ent[k]||locked(k)){if(ci>0)ci--;k=p.keys[ci]}if(!locked(k))delete ent[k];paint();return}
+    if(ch=='tip'){k=p.keys[ci];if(locked(k)){const j=p.keys.findIndex(x=>!locked(x));if(j<0)return;ci=j;k=p.keys[j]}ent[k]=cells[k].ch;hint.add(k);hints++;sfx.shimmer();afterChange();return}
+    if(locked(k)){const j=p.keys.findIndex((x,i)=>i>ci&&!locked(x));if(j<0)return;ci=j;k=p.keys[j]}
+    ent[k]=ch;sfx.bubble(true);let j=ci+1;while(j<p.keys.length&&locked(p.keys[j]))j++;if(j<p.keys.length)ci=j;afterChange()}
+  cwEl.onclick=e=>{const b=e.target.closest('[data-k]');if(!b||done)return;const k=b.dataset.k,ws=cells[k].ws;
+    if(pl[cw].keys[ci]==k&&ws.length>1){const o=ws.find(w=>w!=cw);select(o,pl[o].keys.indexOf(k))}
+    else{const w=ws.includes(cw)?cw:(ws.find(w=>!solved.has(w))??ws[0]);select(w,pl[w].keys.indexOf(k))}};
+  stage.querySelector('.kb').onclick=e=>{const b=e.target.closest('[data-x]');if(b)type(b.dataset.x)};
+  stage.querySelector('.clues').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!done){select(+b.dataset.w);cwEl.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+  onKey=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase();if(e.key=='Backspace'){e.preventDefault();type('del')}else if(/^[A-ZÄÖÜ]$/.test(k)){e.preventDefault();type(k)}};
+  every(()=>{if(!done)hud()},1000);hud();select(order[0],0)}
+
+function startSearch(n){
+  cur.lastMode=n;const th=pick(Object.keys(THEMES)),dirs=n==8?[[0,1],[1,0],[1,1]]:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+  const want=n==8?7:10,list=shuffle(THEMES[th].map(x=>x[0]).filter(w=>w.length<=n&&w.length>=3)).slice(0,want+4);
+  const g=Array(n*n).fill(''),placed=[];
+  for(const w of list){if(placed.length>=want)break;for(let t=0;t<300;t++){const[dr,dc]=pick(dirs),r=ri(0,n-1),c=ri(0,n-1),er=r+dr*(w.length-1),ec=c+dc*(w.length-1);
+    if(er<0||er>=n||ec<0||ec>=n)continue;let ok=true;for(let i=0;i<w.length;i++){const v=g[(r+dr*i)*n+c+dc*i];if(v&&v!=w[i]){ok=false;break}}if(!ok)continue;
+    for(let i=0;i<w.length;i++)g[(r+dr*i)*n+c+dc*i]=w[i];placed.push({w,r,c,er,ec});break}}
+  const F='EEEEEENNNNIIIISSSSRRRAAAATTTDDHHUULLCCGGMMOOBWFKZPVÜÄÖ';for(let i=0;i<g.length;i++)if(!g[i])g[i]=pick(F);
+  const COL=['#5fe0d0','#ffd23f','#ff9ecb','#9fb4ff','#ffb36b','#b9f28c','#c9a8ff','#ff7a59','#7cc8ff','#fff08a'];
+  const found=new Set();let done=false,pend=null;const t0=performance.now();
+  placed.sort((a,b)=>a.w.localeCompare(b.w,'de'));
+  const secs=()=>Math.floor((performance.now()-t0)/1000);
+  const hud=()=>{const s=secs();aux.innerHTML=`<span class="pill">${th}</span><span class="pill">${found.size}/${placed.length}</span><span class="pill">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`};
+  stage.innerHTML=`<div class="wrapq"><div class="ws" style="--n:${n}"><svg viewBox="0 0 ${n} ${n}" preserveAspectRatio="none"><g id="fl"></g><line id="sel" stroke="#ffd23f" stroke-opacity=".7" x1="0" y1="0" x2="0" y2="0" style="display:none"/></svg><div class="g">${g.map(ch=>`<span>${ch}</span>`).join('')}</div></div>
+   <div class="wl">${placed.map((p,i)=>`<span data-i="${i}">${p.w}</span>`).join('')}</div></div>`;
+  const ws=stage.querySelector('.ws'),gEl=ws.querySelector('.g'),sel=ws.querySelector('#sel'),letters=[...gEl.children];
+  const cellAt=e=>{const r=gEl.getBoundingClientRect();return[Math.min(n-1,Math.max(0,Math.floor((e.clientY-r.top)/r.height*n))),Math.min(n-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*n)))]};
+  const snap=(s,e)=>{const dr=e[0]-s[0],dc=e[1]-s[1],L=Math.max(Math.abs(dr),Math.abs(dc));if(!L)return[s,s];
+    const a=Math.round(Math.atan2(dr,dc)/(Math.PI/4))*(Math.PI/4),ur=Math.round(Math.sin(a)),uc=Math.round(Math.cos(a));let l=L;
+    while(l>0&&(s[0]+ur*l<0||s[0]+ur*l>=n||s[1]+uc*l<0||s[1]+uc*l>=n))l--;return[s,[s[0]+ur*l,s[1]+uc*l]]};
+  const line=(el,a,b)=>{el.setAttribute('x1',a[1]+.5);el.setAttribute('y1',a[0]+.5);el.setAttribute('x2',b[1]+.5);el.setAttribute('y2',b[0]+.5)};
+  const mark=c=>letters.forEach((l,i)=>l.classList.toggle('p',!!c&&i==c[0]*n+c[1]));
+  function tryWord(a,b){const dr=Math.sign(b[0]-a[0]),dc=Math.sign(b[1]-a[1]),L=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))+1;let s='';for(let i=0;i<L;i++)s+=g[(a[0]+dr*i)*n+a[1]+dc*i];
+    const rv=[...s].reverse().join(''),i=placed.findIndex((p,j)=>!found.has(j)&&(p.w==s||p.w==rv));
+    if(i<0){if(L>1){sfx.bad();shake(ws)}return}
+    found.add(i);const col=COL[i%COL.length],p=placed[i],ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('stroke',col);ln.setAttribute('stroke-opacity','.6');ln.classList.add('n');line(ln,[p.r,p.c],[p.er,p.ec]);ws.querySelector('#fl').appendChild(ln);
+    const chip=stage.querySelector(`.wl [data-i="${i}"]`);chip.style.setProperty('--fc',col);chip.classList.add('f');
+    const rr=gEl.getBoundingClientRect(),x=rr.left+((p.c+p.ec)/2+.5)/n*rr.width,y=rr.top+((p.r+p.er)/2+.5)/n*rr.height;burst(x,y,18,[col,'#fff']);floatText('+40',x,y,col);sfx.ok();hud();
+    if(found.size==placed.length){done=true;const s=placed.length*40+Math.max(0,(n==10?560:360)-secs()*2);setScore(s);later(()=>{const[cx,cy]=center(ws);burst(cx,cy,60);sfx.win()},300);later(()=>finish(s),1800)}}
+  let start=null,endC=null;
+  ws.onpointerdown=e=>{if(done)return;e.preventDefault();try{ws.setPointerCapture(e.pointerId)}catch(_){}start=cellAt(e);endC=start;sel.style.display='';line(sel,start,start);sfx.bubble(true)};
+  ws.onpointermove=e=>{if(!start)return;const[a,b]=snap(start,cellAt(e));endC=b;line(sel,a,b)};
+  ws.onpointerup=ws.onpointercancel=e=>{if(!start)return;const a=start,b=endC;start=null;sel.style.display='none';
+    if(a[0]==b[0]&&a[1]==b[1]){if(pend&&!(pend[0]==a[0]&&pend[1]==a[1])){const[s2,e2]=snap(pend,a);if(e2[0]==a[0]&&e2[1]==a[1]){mark(null);const p0=pend;pend=null;tryWord(p0,a);return}}pend=a;mark(a);return}
+    pend=null;mark(null);tryWord(a,b)};
+  every(()=>{if(!done)hud()},1000);hud()}
 function mkOpts(r,sp){const o=new Set([r]);while(o.size<4){const v=r+pick([-1,1])*ri(1,Math.max(3,sp));if(v>0)o.add(v)}return[...o]}
 function seqGen(d){
   const t=pick(d<2?['add','sub','mul']:d<3?['add','sub','mul','alt','sq']:['add','mul','alt','sq','fib','inc','dbl']),s=[];
