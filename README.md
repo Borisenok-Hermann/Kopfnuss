@@ -1,6 +1,6 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-Ein Denkspiel im Browser mit 19 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
+Ein Denkspiel im Browser mit 20 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 Sprachen: **Deutsch** und **Russisch** (Knopf oben links auf der Startseite). In der russischen Version haben Kreuzworträtsel, Wörtersuche, Buchstabensalat und Wort-Taucher eigene russische Wörter und eine kyrillische Tastatur.
 
@@ -27,6 +27,7 @@ Sprachen: **Deutsch** und **Russisch** (Knopf oben links auf der Startseite). In
 | Türme von Hanoi | Der klassische Scheibenturm mit 4–6 Scheiben |
 | Buchstabensalat | Durcheinandergeratene Wörter ordnen |
 | Wort-Taucher | Wort erraten, bevor die Luft ausgeht |
+| Tic-Tac-Toe | Gegen den Computer (leicht, mittel, unbesiegbar) oder zu zweit |
 
 Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter und Tempo.
 

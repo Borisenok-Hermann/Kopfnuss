@@ -285,6 +285,20 @@ h1{margin:4px 0 0;font:700 clamp(42px,12vw,56px)/1.05 Fredoka,Nunito,sans-serif;
 .hw span{width:clamp(26px,8.5vw,40px);height:48px;border-bottom:4px solid var(--sand);display:grid;place-items:end center;font:700 30px/1.3 Fredoka,Nunito,sans-serif;color:var(--sand)}
 .hw span.on{animation:pop .3s}.hw span.lost{color:var(--coral)}
 .kb button.hit{background:var(--aqua);color:#04202a}.kb button.miss{opacity:.22}
+.ttt{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,360px);aspect-ratio:1;padding:12px;border-radius:26px;background:rgba(0,0,0,.25);border:1px solid var(--line);animation:rise .35s both}
+.tc3{border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));box-shadow:inset 0 -5px 0 rgba(0,0,0,.2);padding:14%;transition:transform .12s,background .25s}
+.tc3:active{transform:scale(.94)}
+.tc3 svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,255,255,.25))}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:drw .35s ease-out forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+.tc3.wn{background:rgba(255,210,63,.28);animation:grow .45s}
+.wl3{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;overflow:visible}
+.wl3 .dr{animation-duration:.45s;filter:drop-shadow(0 0 .06px #ffd23f)}
+.score3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,360px);margin-bottom:14px}
+.score3 div{text-align:center;padding:8px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.score3 b{display:block;font:700 26px Fredoka,Nunito,sans-serif}
+.score3 small{display:block;font-size:13px;color:var(--mut);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score3 .act{border-color:var(--sun);box-shadow:0 0 0 2px rgba(255,210,63,.3)}
 @media (prefers-reduced-motion:reduce){.rays,.shell,.glow,.weed{animation:none}*{transition-duration:.01s!important}}
 </style>
 </head>
@@ -570,9 +584,13 @@ const GAMES=[
  how:'Die Buchstaben eines Wortes sind durcheinandergeraten. Tippe sie in der richtigen Reihenfolge an – ein Hinweis hilft dir. 90 Sekunden, Serien geben Bonus.',start(){startSalat()}},
 {id:'taucher',name:'Wort-Taucher',desc:'Rate das Wort, bevor die Luft ausgeht',col:'#67e8f9',stars:[150,350,600],timed:false,
  icon:'<svg viewBox="0 0 28 28" fill="currentColor"><circle cx="20" cy="5" r="3"/><circle cx="24.5" cy="11" r="2"/><path d="M3 25h4M10 25h4M17 25h4M24 25h2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="10" y="19" font-size="13" font-weight="800" text-anchor="middle" font-family="sans-serif">A</text></svg>',
- how:'Rate das Wort Buchstabe für Buchstabe. Jeder falsche Buchstabe kostet eine Luftblase – du hast 7. Ab 3 übrigen Blasen gibt es einen Hinweis. Wie viele Wörter schaffst du?',start(){startTaucher()}}
+ how:'Rate das Wort Buchstabe für Buchstabe. Jeder falsche Buchstabe kostet eine Luftblase – du hast 7. Ab 3 übrigen Blasen gibt es einen Hinweis. Wie viele Wörter schaffst du?',start(){startTaucher()}},
+{id:'ttt',name:'Tic-Tac-Toe',desc:'Drei in einer Reihe',col:'#fda4af',stars:[150,250,380],timed:false,
+ icon:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M10 2v24M18 2v24M2 10h24M2 18h24" stroke-width="1.6" opacity=".55"/><path d="M3.5 3.5l3 3M6.5 3.5l-3 3" stroke-width="2.6"/><circle cx="14" cy="14" r="2.4" stroke-width="2.3"/><path d="M19.5 19.5l3 3M22.5 19.5l-3 3" stroke-width="2.6"/></svg>',
+ how:'Der Klassiker: Wer zuerst drei Zeichen in einer Reihe hat – waagerecht, senkrecht oder diagonal – gewinnt. Gegen den Computer spielst du 5 Runden. Schaffst du ein Unentschieden gegen „Unbesiegbar“?',
+ modes:[{label:'Computer · leicht',v:0},{label:'Computer · mittel',v:1},{label:'Computer · unbesiegbar',v:2},{label:'2 Spieler · ein Handy',v:3}],start(m){startTTT(m)}}
 ];
-const CAT={muster:'Gedächtnis',rechnen:'Tempo',farbe:'Tempo',schiebe:'Logik',folge:'Logik',zaehlen:'Tempo',anders:'Tempo',melodie:'Gedächtnis',licht:'Logik',kreuz:'Wörter',suche:'Wörter',sudoku:'Logik',p2048:'Logik',nono:'Logik',memo:'Gedächtnis',code:'Logik',hanoi:'Logik',salat:'Wörter',taucher:'Wörter'};
+const CAT={muster:'Gedächtnis',rechnen:'Tempo',farbe:'Tempo',schiebe:'Logik',folge:'Logik',zaehlen:'Tempo',anders:'Tempo',melodie:'Gedächtnis',licht:'Logik',kreuz:'Wörter',suche:'Wörter',sudoku:'Logik',p2048:'Logik',nono:'Logik',memo:'Gedächtnis',code:'Logik',hanoi:'Logik',salat:'Wörter',taucher:'Wörter',ttt:'Logik'};
 GAMES.forEach(g=>g.cat=CAT[g.id]||'Logik');
 const clock=t0=>{const s=Math.floor((performance.now()-t0)/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 const elapsed=t0=>Math.floor((performance.now()-t0)/1000);
@@ -745,6 +763,38 @@ function startSalat(){
     paint()}
   next()}
 
+/* ---------- Tic-Tac-Toe ---------- */
+function startTTT(m){
+  cur.lastMode=m;const ai=m<3,R=5,LV=[.3,.75,1][m],PTS=[[60,15],[90,30],[150,80]][m]||[0,0];
+  const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const res=b=>{for(const l of LINES)if(b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[0]]==b[l[2]])return{p:b[l[0]],l};return b.every(Boolean)?{p:'='}:null};
+  const nm=(b,p,d)=>{const r=res(b);if(r)return r.p=='='?0:d-10;let best=-99;const o=p=='X'?'O':'X';for(let i=0;i<9;i++)if(!b[i]){b[i]=p;best=Math.max(best,-nm(b,o,d+1));b[i]=''}return best};
+  const bestMove=(b,p)=>{const o=p=='X'?'O':'X';let bs=-99,mv=[];for(let i=0;i<9;i++)if(!b[i]){b[i]=p;const s=-nm(b,o,1);b[i]='';if(s>bs){bs=s;mv=[i]}else if(s==bs)mv.push(i)}return pick(mv)};
+  const aiMove=b=>Math.random()<LV?bestMove(b,'O'):pick([...Array(9).keys()].filter(i=>!b[i]));
+  const lbl=ai?[tx('Du','Ты'),tx('Remis','Ничья'),tx('Computer','Компьютер')]:[tx('Spieler ✕','Игрок ✕'),tx('Remis','Ничья'),tx('Spieler ◯','Игрок ◯')];
+  const XS='<svg viewBox="0 0 100 100"><path class="dr" pathLength="1" d="M24 24L76 76M76 24L24 76" stroke="#ff7a59" stroke-width="14" stroke-linecap="round" fill="none"/></svg>';
+  const OS='<svg viewBox="0 0 100 100"><circle class="dr" pathLength="1" cx="50" cy="50" r="29" stroke="#5fe0d0" stroke-width="13" fill="none" transform="rotate(-90 50 50)"/></svg>';
+  let round=0,t=[0,0,0],b,turn,lock,cells;
+  const status=()=>{$('#hint').textContent=ai?(turn=='X'?tx('Du bist dran','Твой ход'):tx('Computer denkt …','Компьютер думает …')):(turn=='X'?tx('✕ ist dran','Ходит ✕'):tx('◯ ist dran','Ходит ◯'));$('#s30').classList.toggle('act',turn=='X');$('#s32').classList.toggle('act',turn=='O')};
+  function newRound(){
+    b=Array(9).fill('');turn=round%2?'O':'X';lock=false;
+    aux.innerHTML=`<span class="pill">${tx('Runde','Раунд')} ${round+1}${ai?'/'+R:''}</span>`;
+    stage.innerHTML=`<div class="wrapq"><div class="score3">${[0,1,2].map(i=>`<div id="s3${i}"><small>${lbl[i]}</small><b>${t[i]}</b></div>`).join('')}</div><div class="ttt">${[...Array(9)].map((_,i)=>`<button class="tc3" data-i="${i}" aria-label="Feld ${i+1}"></button>`).join('')}<svg class="wl3" viewBox="0 0 3 3"></svg></div><p class="hint" id="hint"></p></div>`;
+    cells=[...stage.querySelectorAll('.tc3')];stage.querySelector('.ttt').onclick=click;status();
+    if(ai&&turn=='O')aiTurn()}
+  function place(i,p){b[i]=p;cells[i].innerHTML=p=='X'?XS:OS;sfx.bubble(p=='X');const r=res(b);if(r){end(r);return true}turn=p=='X'?'O':'X';status();return false}
+  function aiTurn(){lock=true;later(()=>{lock=false;place(aiMove(b),'O')},550)}
+  function click(e){const c=e.target.closest('.tc3');if(!c||lock)return;const i=+c.dataset.i;if(b[i]||res(b)||(ai&&turn!='X'))return;if(!place(i,turn)&&ai)aiTurn()}
+  function end(r){
+    lock=true;const bd=stage.querySelector('.ttt');
+    if(r.l){r.l.forEach(i=>cells[i].classList.add('wn'));const[a,,c]=r.l,ax=a%3+.5,ay=Math.floor(a/3)+.5,cx=c%3+.5,cy=Math.floor(c/3)+.5,dx=(cx-ax)*.2,dy=(cy-ay)*.2;
+      stage.querySelector('.wl3').innerHTML=`<line class="dr" pathLength="1" x1="${ax-dx}" y1="${ay-dy}" x2="${cx+dx}" y2="${cy+dy}" stroke="#ffd23f" stroke-width=".12" stroke-linecap="round"/>`}
+    const k=r.p=='X'?0:r.p=='O'?2:1;t[k]++;$('#s3'+k).querySelector('b').textContent=t[k];
+    if(ai){$('#hint').textContent=[tx('Gewonnen!','Победа!'),tx('Unentschieden!','Ничья!'),tx('Verloren!','Поражение!')][k];const pts=k==0?PTS[0]:k==1?PTS[1]:0;if(pts){setScore(score+pts);const[x,y]=center(bd);floatText('+'+pts,x,y,'#ffd23f')}}
+    else $('#hint').textContent=[tx('✕ gewinnt!','Победил ✕!'),tx('Unentschieden!','Ничья!'),tx('◯ gewinnt!','Победил ◯!')][k];
+    if(k==1)sfx.step(2);else if(!ai||k==0){const[x,y]=center(bd);burst(x,y,40);sfx.win()}else{sfx.bad();shake(bd)}
+    round++;if(ai&&round>=R){later(()=>finish(score),1900);return}later(newRound,1800)}
+  newRound()}
 /* ---------- Wort-Taucher ---------- */
 function startTaucher(){
   let solvedN=0;
@@ -1040,7 +1090,8 @@ memo:{n:'Мемори',d:'Найди все пары карт',h:'Открыва
 code:{n:'Взломщик кода',d:'Разгадай тайный код из жемчужин',h:'Угадай 4 тайных цвета за 10 попыток. Жёлтая точка — цвет угадан и стоит на своём месте. Белое кольцо — такой цвет есть, но на другом месте.',m:['Легко · без повторов','Сложно · цвета могут повторяться']},
 hanoi:{n:'Ханойская башня',d:'Знаменитая башня из дисков',h:'Перенеси всю башню на правый стержень. Нажми на стержень, чтобы взять верхний диск, и на другой, чтобы положить его. Нельзя класть больший диск на меньший!',m:['4 диска','5 дисков','6 дисков']},
 salat:{n:'Анаграммы',d:'Собери слово из букв',h:'Буквы слова перепутались. Нажимай на них в правильном порядке — поможет подсказка. 90 секунд, серии дают бонус.'},
-taucher:{n:'Слово-водолаз',d:'Угадай слово, пока есть воздух',h:'Угадывай слово по буквам. Каждая неверная буква стоит пузырька воздуха — у тебя их 7. Когда останется 3, появится подсказка. Сколько слов ты отгадаешь?'}};
+taucher:{n:'Слово-водолаз',d:'Угадай слово, пока есть воздух',h:'Угадывай слово по буквам. Каждая неверная буква стоит пузырька воздуха — у тебя их 7. Когда останется 3, появится подсказка. Сколько слов ты отгадаешь?'},
+ttt:{n:'Крестики-нолики',d:'Три в ряд',h:'Классика: кто первым выставит три знака в ряд — по горизонтали, вертикали или диагонали, — тот и победил. Против компьютера играешь 5 раундов. Сможешь сыграть вничью с «Непобедимым»?',m:['Компьютер · легко','Компьютер · средне','Компьютер · непобедимый','2 игрока · один телефон']}};
 function applyGameLang(){GAMES.forEach(g=>{g.de=g.de||{n:g.name,d:g.desc,h:g.how,m:(g.modes||[]).map(m=>m.label)};const s=LANG=='ru'?RU_G[g.id]:g.de;g.name=s.n;g.desc=s.d;g.how=s.h;(g.modes||[]).forEach((m,i)=>m.label=(s.m||g.de.m)[i])})}
 const THEMES_RU={
 'Море':[['КИТ','Самое большое животное океана'],['АКУЛА','Хищная рыба с острыми зубами'],['МЕДУЗА','Прозрачная и жгучая'],['КРАБ','Ходит боком'],['РАКУШКА','Домик моллюска на берегу'],['ЖЕМЧУГ','Сокровище из раковины'],['КОРАЛЛ','Строит рифы'],['ДЕЛЬФИН','Умное морское млекопитающее'],['ВОЛНА','Набегает на берег'],['ПЛЯЖ','Песок у моря'],['ОСТРОВ','Суша, окружённая водой'],['ЯКОРЬ','Держит корабль на месте'],['ПАРУС','Ловит ветер'],['ТЮЛЕНЬ','Отдыхает на льдинах'],['ЧАЙКА','Крикливая морская птица'],['ОСЬМИНОГ','У него восемь щупалец'],['ПОРТ','Здесь швартуются корабли'],['РИФ','Подводная гряда'],['МАЯК','Светит кораблям ночью'],['ПРИЛИВ','Вода поднимается у берега'],['КАЛЬМАР','У него десять щупалец']],
