@@ -4,6 +4,8 @@ Ein Denkspiel im Browser mit 20 Mini-Spielen, Tiefsee-Grafik, Animationen, Glock
 
 Sprachen: **Deutsch** und **Russisch** (Knopf oben links auf der Startseite). In der russischen Version haben Kreuzworträtsel, Wörtersuche, Buchstabensalat und Wort-Taucher eigene russische Wörter und eine kyrillische Tastatur.
 
+Jedes Spiel hat eine **Übungsrunde**: ohne Zeitdruck und ohne Wertung, mit Schritt-für-Schritt-Tipps.
+
 ## Spiele
 
 | Spiel | Worum es geht |

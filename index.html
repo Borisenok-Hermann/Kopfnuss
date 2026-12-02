@@ -306,6 +306,19 @@ h1{margin:4px 0 0;font:700 clamp(42px,12vw,56px)/1.05 Fredoka,Nunito,sans-serif;
 .kb button.tip{display:grid;place-items:center}
 .bonhint{margin:14px 0 0;font-size:13px;font-weight:800;color:var(--sun);opacity:.8;text-align:center}
 .wl.bon{margin-top:8px}.wl.bon span{--fc:#ffd23f;animation:pop .35s backwards;text-decoration:none!important;transform:none!important}
+.coach{display:flex;gap:12px;align-items:flex-start;margin:10px 0 2px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,rgba(255,210,63,.2),rgba(255,255,255,.06));border:1px solid rgba(255,210,63,.45);animation:pop .3s}
+.coach>svg{width:46px;height:46px;flex:none;animation:bob 3s ease-in-out infinite}
+.coach .ct{flex:1}
+.coach small{font-weight:800;color:var(--sun);font-size:13px}
+.coach p{margin:2px 0 10px;font-weight:700;font-size:16px;line-height:1.4;animation:pop .25s}
+.cnav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.cb{min-height:40px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px}
+.cb.pri{background:var(--sun);color:#3a2a05;border-color:transparent}
+.coach.mini{align-items:center;padding:8px 10px;gap:8px}
+.coach.mini>svg{width:32px;height:32px}
+.coach.mini .ct{font-weight:800;color:var(--sun);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro .prac{border-color:rgba(255,210,63,.55)}
+.newhint{margin:0;font-size:14px;color:var(--sun);font-weight:800}
 @media (prefers-reduced-motion:reduce){.rays,.shell,.glow,.weed{animation:none}*{transition-duration:.01s!important}}
 </style>
 </head>
@@ -360,6 +373,7 @@ h1{margin:4px 0 0;font:700 clamp(42px,12vw,56px)/1.05 Fredoka,Nunito,sans-serif;
   <div class="top"><button class="ib" id="back" aria-label="Zurück zum Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="gtitle"></h2><button class="ib mus" aria-label="Musik an oder aus"></button><button class="ib snd" aria-label="Ton an oder aus"></button></div>
   <div class="hud"><div><small data-t="pk">Punkte</small><b id="score">0</b></div><div id="aux"></div></div>
   <div class="bar" id="bar"><i id="barfill"></i></div>
+  <div class="coach" id="coach" hidden></div>
   <div id="stage"></div>
 </section>
 </main>
@@ -483,7 +497,7 @@ function setScore(v,quiet){score=Math.max(0,v);scoreEl.textContent=score;if(quie
 function setBar(p){p=Math.max(0,Math.min(1,p));barf.style.width=p*100+'%';barf.classList.toggle('low',p<.2&&p>0)}
 function floatText(t,x,y,c){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';d.style.color=c||'#fff';document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
-function timed(T,end){const t0=performance.now();setBar(1);every(()=>{const p=1-(performance.now()-t0)/1000/T;setBar(p);if(p<=0)end()},100)}
+function timed(T,end){if(PRACT){setBar(1);return}const t0=performance.now();setBar(1);every(()=>{const p=1-(performance.now()-t0)/1000/T;setBar(p);if(p<=0)end()},100)}
 const starsFor=(g,s)=>g.stars.filter(t=>s>=t).length;
 const starRow=n=>[0,1,2].map(i=>`<span class="${i<n?'on':''}">${STAR}</span>`).join('');
 
@@ -1069,6 +1083,36 @@ GAMES[3].start=function(n){
   };
 };
 
+/* ---------- Übungsrunden ---------- */
+const TUT={
+muster:[['Gleich leuchten ein paar Felder kurz auf. Merk dir genau, welche!','Wenn sie aus sind, tippe dieselben Felder an. Die Reihenfolge ist egal.','Jede Runde kommt ein Feld dazu. Ein falsches Feld kostet ein Herz – hier in der Übung kannst du in Ruhe probieren.'],['Сейчас несколько клеток ненадолго загорятся. Запомни, какие именно!','Когда они погаснут, нажми на те же клетки. Порядок не важен.','С каждым раундом клеток больше. Ошибка стоит одного сердечка — в тренировке можно спокойно пробовать.']],
+rechnen:[['Oben steht eine Rechenaufgabe. Rechne sie im Kopf.','Tippe unten auf das richtige Ergebnis. Grün heißt richtig, rot heißt falsch.','Mehrere richtige hintereinander geben Serienbonus. In der Übung läuft keine Zeit ab.'],['Вверху пример. Реши его в уме.','Нажми внизу правильный ответ. Зелёный — верно, красный — ошибка.','Несколько верных ответов подряд дают бонус за серию. В тренировке время не ограничено.']],
+farbe:[['Schau auf die FARBE der Schrift, nicht auf das Wort. Steht „Rot“ in Blau da, ist Blau richtig.','Tippe unten die passende Farbe an.','Achtung: Steht oben „Tippe das Wort“, zählt ausnahmsweise das Wort selbst!'],['Смотри на ЦВЕТ букв, а не на слово. Если «Красный» написан синим, правильно — синий.','Нажми внизу нужный цвет.','Внимание: если вверху написано «Нажми слово», считается само слово!']],
+schiebe:[['Tippe ein Plättchen neben der Lücke an – es rutscht in die Lücke.','Du kannst auch ein Plättchen weiter weg in derselben Reihe antippen, dann rutscht die ganze Reihe mit.','Ziel: 1, 2, 3 … der Reihe nach, die Lücke unten rechts. Dann erscheint das Bild!'],['Нажми на плитку рядом с пустым местом — она сдвинется туда.','Можно нажать и на дальнюю плитку в том же ряду — сдвинется весь ряд.','Цель: 1, 2, 3 … по порядку, пустое место — внизу справа. Тогда появится картинка!']],
+folge:[['Schau dir die vier Zahlen an: Was passiert von einer zur nächsten?','Beispiel: 2, 4, 6, 8 → immer +2, also kommt 10. Oder 3, 6, 12, 24 → immer ×2, also kommt 48.','Manchmal wechselt die Regel ab (+3, −1, +3 …). Tippe dann die passende Zahl an.'],['Посмотри на четыре числа: что меняется от одного к другому?','Пример: 2, 4, 6, 8 → каждый раз +2, значит, дальше 10. Или 3, 6, 12, 24 → каждый раз ×2, дальше 48.','Иногда правило чередуется (+3, −1, +3 …). Выбери подходящее число.']],
+zaehlen:[['Gleich erscheint ein Fischschwarm – nur ganz kurz!','Zähl schnell. Tipp: Zähle in kleinen Gruppen, zum Beispiel immer zwei oder drei auf einmal.','Dann verschwinden die Fische und du tippst die richtige Anzahl an.'],['Сейчас появится стайка рыбок — совсем ненадолго!','Считай быстро. Совет: считай группами, по две или по три.','Потом рыбки исчезнут, и ты выберешь правильное число.']],
+anders:[['Alle Perlen sehen gleich aus – bis auf eine.','Sie ist ein kleines bisschen heller oder dunkler. Schau genau hin und tippe sie an.','Mit jeder Stufe wird der Unterschied kleiner und es gibt mehr Perlen.'],['Все жемчужины выглядят одинаково — кроме одной.','Она чуть светлее или темнее. Присмотрись и нажми на неё.','С каждым уровнем разница меньше, а жемчужин больше.']],
+melodie:[['Die Muscheln leuchten nacheinander auf, jede mit ihrem eigenen Ton.','Wenn „Jetzt du!“ erscheint, tippe sie in genau derselben Reihenfolge an.','Jede Runde kommt eine Muschel dazu. Tipp: Merk dir die Töne mit – das hilft sehr!'],['Ракушки загораются по очереди, у каждой свой звук.','Когда появится «Твой ход!», нажми их в том же порядке.','Каждый раунд добавляется ещё одна. Совет: запоминай и звуки — это очень помогает!']],
+licht:[['Tippst du eine Qualle an, wechselt sie UND ihre Nachbarn oben, unten, links und rechts.','Leuchtende gehen aus, dunkle gehen an. Ziel: alle Lichter aus!','Tipp: Arbeite dich Reihe für Reihe von oben nach unten vor. Mit „Neues Feld“ fängst du neu an.'],['Нажатие переключает медузу И её соседей сверху, снизу, слева и справа.','Горящие гаснут, тёмные загораются. Цель — погасить всё!','Совет: двигайся ряд за рядом сверху вниз. «Новое поле» начинает заново.']],
+kreuz:[['Tippe ein Kästchen an. Das ganze Wort wird hell, über der Tastatur siehst du den Hinweis.','Schreib mit der Tastatur unten. Tippst du nochmal auf dasselbe Kästchen, wechselst du zwischen waagerecht und senkrecht.','Kommst du nicht weiter? Der Rettungsring unten links hilft – mit einem Buchstaben, dem ganzen Wort oder der Fehlersuche.'],['Нажми на клетку. Всё слово подсветится, а над клавиатурой появится подсказка.','Печатай на клавиатуре внизу. Повторное нажатие на ту же клетку меняет направление.','Застрял? Спасательный круг слева внизу поможет: буква, целое слово или поиск ошибок.']],
+suche:[['Unten stehen die gesuchten Wörter. Sie verstecken sich im Buchstabengitter.','Wisch mit dem Finger vom ersten bis zum letzten Buchstaben. Oder tippe Anfang und Ende nacheinander an.','Findest du ein anderes echtes Wort, gibt es ★ Bonuspunkte!'],['Внизу — слова, которые нужно найти. Они спрятаны в таблице букв.','Проведи пальцем от первой до последней буквы. Или нажми начало и конец по очереди.','Нашёл другое настоящее слово? Получи ★ бонусные очки!']],
+sudoku:[['Tippe ein leeres Feld an. Zeile, Spalte und Kasten werden hervorgehoben.','Wähle unten eine Zahl. Jede Zahl darf in jeder Zeile, jeder Spalte und jedem dicken Kasten nur einmal vorkommen.','Falsche Zahlen werden rot. Tipp: Such Felder, in die nur noch eine Zahl passt.'],['Нажми на пустую клетку. Строка, столбец и блок подсветятся.','Выбери число внизу. В каждой строке, столбце и блоке каждое число может быть только один раз.','Неверные числа краснеют. Совет: ищи клетки, куда подходит только одно число.']],
+p2048:[['Wische in eine Richtung – alle Plättchen rutschen dorthin.','Treffen zwei gleiche Zahlen aufeinander, verschmelzen sie: 2 + 2 = 4, 4 + 4 = 8 …','Nach jedem Zug kommt ein neues Plättchen. Tipp: Halte die größte Zahl in einer Ecke!'],['Проведи пальцем в любую сторону — все плитки сдвинутся туда.','Две одинаковые плитки сливаются: 2 + 2 = 4, 4 + 4 = 8 …','После каждого хода появляется новая плитка. Совет: держи самую большую в углу!']],
+nono:[['Die Zahlen am Rand sagen, wie viele Felder hintereinander gefüllt sind.','„3“ heißt drei Felder am Stück. „1 2“ heißt: ein Feld, mindestens eine Lücke, dann zwei Felder.','Fang bei großen Zahlen an. Erfüllte Zahlen werden blass. Mit ✕ markierst du Felder, die sicher leer bleiben.'],['Числа по краям показывают, сколько клеток подряд закрашено.','«3» — три клетки подряд. «1 2» — одна клетка, хотя бы один пробел, потом две.','Начинай с больших чисел. Выполненные числа бледнеют. Знаком ✕ отмечай клетки, которые точно пустые.']],
+memo:[['Tippe eine Karte an, um sie umzudrehen, dann eine zweite.','Zeigen beide dasselbe Bild, bleiben sie offen. Sonst drehen sie sich wieder um.','Merk dir, wo welches Bild liegt – so brauchst du weniger Züge.'],['Нажми на карту, чтобы перевернуть её, потом на вторую.','Если картинки совпали, карты остаются открытыми. Если нет — переворачиваются обратно.','Запоминай, где какая картинка, — так понадобится меньше ходов.']],
+code:[['Der Computer hat 4 Farben versteckt. Tippe unten 4 Farben an und dann auf „Prüfen“.','Gelber Punkt: richtige Farbe am richtigen Platz. Weißer Ring: Die Farbe kommt vor, aber an einem anderen Platz.','Nutze die Hinweise für den nächsten Versuch. Du hast 10 Versuche.'],['Компьютер спрятал 4 цвета. Выбери внизу 4 цвета и нажми «Проверить».','Жёлтая точка — цвет на своём месте. Белое кольцо — такой цвет есть, но в другом месте.','Используй подсказки для следующей попытки. У тебя 10 попыток.']],
+hanoi:[['Tippe einen Stab an – die oberste Scheibe hebt sich.','Tippe dann einen anderen Stab an, um sie dort abzulegen. Nie eine große auf eine kleine Scheibe!','Ziel: der ganze Turm auf dem rechten Stab. Tipp: Die kleinste Scheibe wandert immer reihum.'],['Нажми на стержень — верхний диск поднимется.','Потом нажми на другой стержень, чтобы положить его туда. Нельзя класть большой диск на маленький!','Цель: вся башня на правом стержне. Совет: самый маленький диск всё время ходит по кругу.']],
+salat:[['Die Buchstaben eines Wortes sind durcheinander. Der Hinweis oben verrät, was gesucht ist.','Tippe die Buchstaben in der richtigen Reihenfolge an. Tippst du ein oberes Feld an, kommt der Buchstabe zurück.','Kennst du ein Wort nicht, tippe auf „Überspringen“.'],['Буквы слова перепутаны. Подсказка вверху говорит, какое слово нужно собрать.','Нажимай буквы в правильном порядке. Нажатие на верхнюю клетку возвращает букву.','Не знаешь слово — нажми «Пропустить».']],
+taucher:[['Ein Wort ist versteckt – du siehst nur Striche für die Buchstaben.','Tippe Buchstaben auf der Tastatur. Richtige erscheinen im Wort, falsche kosten eine Luftblase.','Tipp: Fang mit häufigen Buchstaben an, zum Beispiel E, N, R, A. Ab 3 übrigen Blasen gibt es einen Hinweis.'],['Слово спрятано — видны только чёрточки для букв.','Нажимай буквы на клавиатуре. Верные появятся в слове, неверные стоят пузырька воздуха.','Совет: начни с частых букв, например О, Е, А, И. Когда останется 3 пузырька, появится подсказка.']],
+ttt:[['Du bist ✕, der Computer ist ◯. Ihr setzt abwechselnd.','Wer zuerst drei in einer Reihe hat – waagerecht, senkrecht oder schräg –, gewinnt.','Tipp: Die Mitte ist stark! Und pass auf, dass du den Computer rechtzeitig blockierst.'],['Ты — ✕, компьютер — ◯. Ходите по очереди.','Кто первым выставит три в ряд — по горизонтали, вертикали или диагонали, — тот победил.','Совет: центр — сильная клетка! И не забывай вовремя блокировать компьютер.']]};
+const MASCOT='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="mascg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6ff"/><stop offset="1" stop-color="#b4a3cf"/></radialGradient></defs><circle cx="24" cy="25" r="20" fill="url(#mascg)"/><ellipse cx="17" cy="15" rx="5" ry="3" fill="#fff" opacity=".9" transform="rotate(-25 17 15)"/><circle cx="18" cy="25" r="2.6" fill="#173a44"/><circle cx="30" cy="25" r="2.6" fill="#173a44"/><path d="M19 31q5 4 10 0" stroke="#173a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/><circle cx="34.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/></svg>';
+let PRACT=false,tk=0;
+function coach(){const c=$('#coach');if(!PRACT||!cur){c.hidden=true;return}c.hidden=false;const st=TUT[cur.id][LANG=='ru'?1:0];
+  if(tk<st.length){c.classList.remove('mini');c.innerHTML=`${MASCOT}<div class="ct"><small>${tx('Übungsrunde','Тренировка')} · ${tk+1}/${st.length}</small><p>${st[tk]}</p><div class="cnav"><button class="cb" data-c="skip">${tx('Ausblenden','Скрыть')}</button><button class="cb pri" data-c="next">${tk<st.length-1?tx('Weiter','Далее'):tx('Verstanden','Понятно')}</button></div></div>`}
+  else{c.classList.add('mini');c.innerHTML=`${MASCOT}<span class="ct">${tx('Übungsrunde','Тренировка')}</span><button class="cb" data-c="tips">${tx('Tipps','Советы')}</button><button class="cb pri" data-c="real">${tx('Richtig spielen','Играть всерьёз')} ›</button>`}}
+$('#coach').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;sfx.bubble(true);if(a=='next')tk++;else if(a=='skip')tk=99;else if(a=='tips')tk=0;else if(a=='real'){PRACT=false;openGame(cur);return}coach()};
+function startPractice(g){stopAll();PRACT=true;tk=0;combo=0;const pr=store.get('pr',[]);if(!pr.includes(g.id)){pr.push(g.id);store.set('pr',pr)}
+  resetHud();$('#bar').style.visibility='hidden';stage.innerHTML='';coach();sfx.go();g.start(g.modes?g.modes[0].v:0)}
 /* ---------- Ablauf ---------- */
 function show(v){$('#home').hidden=v!='home';$('#game').hidden=v!='game';scrollTo(0,0)}
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
@@ -1087,11 +1131,15 @@ $('#cards').onclick=e=>{const c=e.target.closest('.card');if(c)sfx.bubble(true);
 function resetHud(){setScore(0,true);setBar(1);aux.innerHTML='';$('#bar').style.visibility=cur.timed?'visible':'hidden'}
 function openGame(g){
   stopAll();combo=0;setDuck(g.id=='melodie'?.15:.55);cur=g;$('#gtitle').textContent=g.name;$('#game').style.setProperty('--c',g.col);resetHud();show('game');
-  stage.innerHTML=`<div class="intro"><span class="ic big">${g.icon}</span><p>${g.how}</p>${(g.modes||[{label:tx('Los geht’s','Поехали!'),v:0}]).map(m=>`<button class="btn" data-m="${m.v}">${m.label}</button>`).join('')}</div>`;
+  PRACT=false;coach();const bst=store.get('best',{}),isNew=!(g.id in bst)&&!store.get('pr',[]).includes(g.id);
+  stage.innerHTML=`<div class="intro"><span class="ic big">${g.icon}</span><p>${g.how}</p>${(g.modes||[{label:tx('Los geht’s','Поехали!'),v:0}]).map(m=>`<button class="btn" data-m="${m.v}">${m.label}</button>`).join('')}<button class="btn ghost prac" id="prac">${tx('Übungsrunde','Тренировка')}</button>${isNew?`<p class="newhint">${tx('Neu hier? Starte am besten mit der Übungsrunde!','Впервые? Лучше начни с тренировки!')}</p>`:''}</div>`;
+  $('#prac').onclick=()=>startPractice(g);
   stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>countdown(()=>g.start(+b.dataset.m)));
 }
 function countdown(fn){let k=3;const tick=()=>{if(k==0){stage.innerHTML='';sfx.go();fn();return}stage.innerHTML=`<div class="cd">${k}</div>`;sfx.tick(k);k--;later(tick,650)};tick()}
 function finish(s){
+  if(PRACT){stopAll();$('#stars').innerHTML='';$('#msg').textContent=tx('Übung geschafft!','Тренировка пройдена!');$('#final').textContent='';$('#rec').textContent=tx('Jetzt bist du bereit für das echte Spiel.','Теперь ты готов к настоящей игре.');$('#again').textContent=tx('Richtig spielen','Играть всерьёз');$('#ov').hidden=false;sfx.ok();return}
+  $('#again').textContent=tx('Nochmal spielen','Играть ещё раз');
   stopAll();const g=cur,best=store.get('best',{}),old=best[g.id]||0,rec=s>old;
   if(rec){best[g.id]=s;store.set('best',best)}
   store.set('total',store.get('total',0)+s);store.set('played',store.get('played',0)+1);
@@ -1103,8 +1151,8 @@ function finish(s){
   const fe=$('#final'),t0=performance.now();(function up(t){const p=Math.min(1,(t-t0)/800);fe.textContent=Math.round(s*(1-(1-p)**3));if(p<1)requestAnimationFrame(up)})(t0);
   if(st>0||rec)setTimeout(()=>{burst(innerWidth/2,innerHeight*.3,60);sfx.win()},400);
 }
-$('#again').onclick=()=>{$('#ov').hidden=true;resetHud();countdown(()=>cur.start(cur.lastMode))};
-const home=()=>{stopAll();setDuck(1);$('#ov').hidden=true;renderHome();show('home')};
+$('#again').onclick=()=>{if(PRACT){PRACT=false;$('#ov').hidden=true;openGame(cur);return}$('#ov').hidden=true;resetHud();countdown(()=>cur.start(cur.lastMode))};
+const home=()=>{stopAll();PRACT=false;coach();setDuck(1);$('#ov').hidden=true;renderHome();show('home')};
 $('#menu').onclick=home;$('#back').onclick=home;
 /* ---------- Русская версия ---------- */
 const RU_G={
