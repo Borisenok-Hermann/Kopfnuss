@@ -1,6 +1,6 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-Ein Denkspiel im Browser mit 9 Mini-Spielen, Tiefsee-Grafik, Animationen und Sound. Es läuft auf dem Handy und am PC, ohne Installation.
+Ein Denkspiel im Browser mit 9 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 ## Spiele
 
