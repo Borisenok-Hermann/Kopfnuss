@@ -299,6 +299,11 @@ h1{margin:4px 0 0;font:700 clamp(42px,12vw,56px)/1.05 Fredoka,Nunito,sans-serif;
 .score3 b{display:block;font:700 26px Fredoka,Nunito,sans-serif}
 .score3 small{display:block;font-size:13px;color:var(--mut);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .score3 .act{border-color:var(--sun);box-shadow:0 0 0 2px rgba(255,210,63,.3)}
+.helpbox{width:100%;max-width:440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-2px 0 10px;animation:pop .2s}
+.helpbox button{min-height:58px;border-radius:14px;background:rgba(255,210,63,.14);border:1px solid rgba(255,210,63,.4);font-weight:800;font-size:15px;line-height:1.2;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.helpbox small{font-weight:700;color:var(--sun);font-size:12px}
+.helpbox .warn{background:rgba(255,122,89,.16);border-color:rgba(255,122,89,.5)}.helpbox .warn small{color:var(--coral)}
+.kb button.tip{display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.rays,.shell,.glow,.weed{animation:none}*{transition-duration:.01s!important}}
 </style>
 </head>
@@ -549,7 +554,7 @@ const GAMES=[
   board()}},
 {id:'kreuz',name:'Kreuzworträtsel',desc:'Immer neue Rätsel zu 6 Themen',col:'#f6e7c8',stars:[300,480,620],timed:false,
  icon:'<svg viewBox="0 0 28 28"><g fill="currentColor"><rect x="1" y="9" width="8" height="8" rx="1.5"/><rect x="10" y="9" width="8" height="8" rx="1.5"/><rect x="19" y="9" width="8" height="8" rx="1.5"/><rect x="10" y="0" width="8" height="8" rx="1.5"/><rect x="10" y="18" width="8" height="8" rx="1.5"/></g><text x="14" y="15.4" font-size="7" font-weight="800" text-anchor="middle" fill="#f6e7c8" font-family="sans-serif">A</text></svg>',
- how:'Tippe ein Kästchen an und schreib mit der Tastatur unten. Tippst du das gleiche Kästchen nochmal, wechselst du zwischen waagerecht und senkrecht. Mit „Tipp“ wird ein Buchstabe verraten (kostet Punkte).',
+ how:'Tippe ein Kästchen an und schreib mit der Tastatur unten. Tippst du das gleiche Kästchen nochmal, wechselst du zwischen waagerecht und senkrecht. Kommst du nicht weiter, tippe auf den Rettungsring: Buchstabe oder Wort zeigen, Fehler finden oder alles auflösen (kostet Punkte).',
  start(){startCross()}},
 {id:'suche',name:'Wörtersuche',desc:'Finde die versteckten Wörter',col:'#9fb4ff',stars:[250,420,560],timed:false,
  icon:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 8h10" stroke-width="4.5" opacity=".45"/><circle cx="19.5" cy="19.5" r="4.5" fill="#9fb4ff"/><path d="M23 23l3.5 3.5"/></svg>',
@@ -856,14 +861,15 @@ function startCross(){
   const cells={};pl.forEach((p,wi)=>{p.keys=[];for(let i=0;i<p.w.length;i++){const k=(p.r+p.d*i)+','+(p.c+(1-p.d)*i);p.keys.push(k);(cells[k]=cells[k]||{ch:p.w[i],ws:[]}).ws.push(wi)}});
   let num=0;const nums={};[...new Set(pl.map(p=>p.keys[0]))].sort((a,b)=>{const[ar,ac]=a.split(',').map(Number),[br,bc]=b.split(',').map(Number);return ar-br||ac-bc}).forEach(k=>nums[k]=++num);
   pl.forEach(p=>p.n=nums[p.keys[0]]);
-  const ent={},hint=new Set(),solved=new Set();let cw=0,ci=0,hints=0,done=false;const t0=performance.now();
+  const ent={},hint=new Set(),solved=new Set();let cw=0,ci=0,cost=0,done=false,sure=false;const t0=performance.now();
   const order=pl.map((p,i)=>i).sort((a,b)=>pl[a].d-pl[b].d||pl[a].n-pl[b].n);
   const secs=()=>Math.floor((performance.now()-t0)/1000);
   const hud=()=>{const s=secs();aux.innerHTML=`<span class="pill">${th}</span><span class="pill">${solved.size}/${pl.length}</span><span class="pill">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`};
   let html='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const k=r+','+c;html+=cells[k]?`<button class="k" data-k="${k}" aria-label="Kästchen">${nums[k]?`<i>${nums[k]}</i>`:''}<span></span></button>`:'<span class="k x"></span>'}
-  const rowsKb=KB();
+  const rowsKb=KB(),pts=n=>`−${n} ${tx('Punkte','очков')}`,HOPT=[['letter',tx('Buchstabe zeigen','Открыть букву'),pts(20)],['word',tx('Wort zeigen','Открыть слово'),pts(40)],['check',tx('Fehler finden','Найти ошибки'),pts(10)],['solve',tx('Alles auflösen','Показать ответ'),tx('Spiel endet','Игра закончится')]];
   stage.innerHTML=`<div class="wrapq"><div class="cw" style="--cols:${cols}">${html}</div><div class="clue" id="clue"></div>
-   <div class="kb">${rowsKb.map((r,i)=>`<div>${i==2?`<button class="wide tip" data-x="tip">${tx('Tipp','Подск.')}</button>`:''}${[...r].map(ch=>`<button data-x="${ch}">${ch}</button>`).join('')}${i==2?'<button class="wide" data-x="del" aria-label="Löschen">⌫</button>':''}</div>`).join('')}</div>
+   <div class="helpbox" id="helpbox" hidden>${HOPT.map(o=>`<button data-h="${o[0]}"${o[0]=='solve'?' class="warn"':''}><span>${o[1]}</span><small>${o[2]}</small></button>`).join('')}</div>
+   <div class="kb">${rowsKb.map((r,i)=>`<div>${i==2?`<button class="wide tip" data-x="help" aria-label="${tx('Hilfe','Помощь')}"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="5"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="#ff7a59" stroke-width="5" stroke-dasharray="6.68 6.68" stroke-dashoffset="3.34"/></svg></button>`:''}${[...r].map(ch=>`<button data-x="${ch}">${ch}</button>`).join('')}${i==2?'<button class="wide" data-x="del" aria-label="Löschen">⌫</button>':''}</div>`).join('')}</div>
    <div class="clues"><div><h4>${tx('Waagerecht','По горизонтали')} →</h4>${order.filter(i=>!pl[i].d).map(i=>`<button data-w="${i}"><b>${pl[i].n}</b> ${pl[i].clue}</button>`).join('')}</div><div><h4>${tx('Senkrecht','По вертикали')} ↓</h4>${order.filter(i=>pl[i].d).map(i=>`<button data-w="${i}"><b>${pl[i].n}</b> ${pl[i].clue}</button>`).join('')}</div></div></div>`;
   const cwEl=stage.querySelector('.cw'),btn={};cwEl.querySelectorAll('[data-k]').forEach(b=>btn[b.dataset.k]=b);
   const locked=k=>cells[k].ws.some(w=>solved.has(w))||hint.has(k);
@@ -877,17 +883,32 @@ function startCross(){
   function checkWord(w){const p=pl[w];if(solved.has(w)||!p.keys.every(k=>ent[k]))return false;
     if(p.keys.every((k,i)=>ent[k]==p.w[i])){solved.add(w);const[x,y]=center(btn[p.keys[Math.floor(p.keys.length/2)]]);burst(x,y,16);floatText('+50',x,y,'#5fe0d0');sfx.ok();return true}
     p.keys.forEach(k=>{if(!locked(k)){btn[k].classList.remove('err');void btn[k].offsetWidth;btn[k].classList.add('err');later(()=>btn[k].classList.remove('err'),400)}});sfx.bad();buzz(60);return false}
-  function afterChange(){let any=false;pl.forEach((p,w)=>{if(p.keys.includes(pl[cw].keys[ci]))any=checkWord(w)||any});hud();
-    if(solved.size==pl.length){done=true;paint();const s=Math.max(50,pl.length*50+Math.max(0,420-secs())-hints*20);setScore(s);later(()=>{const[x,y]=center(cwEl);burst(x,y,60);sfx.win()},300);later(()=>finish(s),1800);return}
+  const live=()=>setScore(Math.max(0,solved.size*50-cost));
+  function afterChange(){pl.forEach((p,w)=>{if(p.keys.includes(pl[cw].keys[ci]))checkWord(w)});finishCheck()}
+  function settle(ks){pl.forEach((p,w)=>{if(p.keys.some(k=>ks.includes(k)))checkWord(w)});finishCheck()}
+  function finishCheck(){hud();live();
+    if(solved.size==pl.length){done=true;paint();const s=Math.max(50,pl.length*50+Math.max(0,420-secs())-cost);setScore(s);later(()=>{const[x,y]=center(cwEl);burst(x,y,60);sfx.win()},300);later(()=>finish(s),1800);return}
     if(solved.has(cw))nextOpen();else paint()}
   function type(ch){if(done)return;const p=pl[cw];let k=p.keys[ci];
     if(ch=='del'){if(!ent[k]||locked(k)){if(ci>0)ci--;k=p.keys[ci]}if(!locked(k))delete ent[k];paint();return}
-    if(ch=='tip'){k=p.keys[ci];if(locked(k)){const j=p.keys.findIndex(x=>!locked(x));if(j<0)return;ci=j;k=p.keys[j]}ent[k]=cells[k].ch;hint.add(k);hints++;sfx.shimmer();afterChange();return}
+    if(ch=='tip'){k=p.keys[ci];if(locked(k)){const j=p.keys.findIndex(x=>!locked(x));if(j<0)return;ci=j;k=p.keys[j]}ent[k]=cells[k].ch;hint.add(k);cost+=20;sfx.shimmer();afterChange();return}
+    if(ch=='help'){hb.hidden=!hb.hidden;sure=false;hb.querySelector('[data-h="solve"] span').textContent=HOPT[3][1];sfx.bubble(true);return}
     if(locked(k)){const j=p.keys.findIndex((x,i)=>i>ci&&!locked(x));if(j<0)return;ci=j;k=p.keys[j]}
     ent[k]=ch;sfx.bubble(true);let j=ci+1;while(j<p.keys.length&&locked(p.keys[j]))j++;if(j<p.keys.length)ci=j;afterChange()}
   cwEl.onclick=e=>{const b=e.target.closest('[data-k]');if(!b||done)return;const k=b.dataset.k,ws=cells[k].ws;
     if(pl[cw].keys[ci]==k&&ws.length>1){const o=ws.find(w=>w!=cw);select(o,pl[o].keys.indexOf(k))}
     else{const w=ws.includes(cw)?cw:(ws.find(w=>!solved.has(w))??ws[0]);select(w,pl[w].keys.indexOf(k))}};
+  const hb=$('#helpbox');
+  function help(h){if(done)return;const p=pl[cw];
+    if(h=='letter'){hb.hidden=true;type('tip');return}
+    if(h=='word'){const ks=p.keys.filter(k=>!locked(k));hb.hidden=true;if(!ks.length)return;ks.forEach(k=>{ent[k]=cells[k].ch;hint.add(k)});cost+=40;sfx.shimmer();settle(ks);return}
+    if(h=='check'){cost+=10;let n=0;hb.hidden=true;
+      for(const k in ent)if(!locked(k)&&ent[k]!=cells[k].ch){delete ent[k];n++;const b=btn[k];b.classList.remove('err');void b.offsetWidth;b.classList.add('err');later(()=>b.classList.remove('err'),500)}
+      const[x,y]=center(cwEl);floatText(n?tx(`${n} Fehler entfernt`,`Ошибок убрано: ${n}`):tx('Alles richtig!','Пока всё верно!'),x,y,n?'#ff7a59':'#5fe0d0');n?sfx.bad():sfx.ok();paint();live();return}
+    if(h=='solve'){if(!sure){sure=true;hb.querySelector('[data-h="solve"] span').textContent=tx('Wirklich? Nochmal tippen','Точно? Нажми ещё раз');return}
+      const before=solved.size;done=true;hb.hidden=true;for(const k in cells)if(ent[k]!=cells[k].ch){ent[k]=cells[k].ch;hint.add(k)}
+      pl.forEach((_,w)=>solved.add(w));paint();hud();sfx.shimmer();const s=Math.max(0,before*30-cost);setScore(s);later(()=>finish(s),2400)}}
+  hb.onclick=e=>{const b=e.target.closest('[data-h]');if(b)help(b.dataset.h)};
   stage.querySelector('.kb').onclick=e=>{const b=e.target.closest('[data-x]');if(b)type(b.dataset.x)};
   stage.querySelector('.clues').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!done){select(+b.dataset.w);cwEl.scrollIntoView({block:'nearest',behavior:'smooth'})}};
   onKey=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=letter(e.key);if(e.key=='Backspace'){e.preventDefault();type('del')}else if(k){e.preventDefault();type(k)}};
@@ -1081,7 +1102,7 @@ zaehlen:{n:'Быстрый счёт',d:'Сколько было рыбок?',h:'
 anders:{n:'Найди отличие',d:'Найди особенную жемчужину',h:'Все жемчужины одного цвета, кроме одной — она чуть светлее или темнее. Найди её! Разница становится всё меньше. 45 секунд.'},
 melodie:{n:'Мелодия ракушек',d:'Повтори световую цепочку',h:'Ракушки загораются по очереди (со звуком). Повтори их в том же порядке. Каждый раунд добавляется ещё одна — одна ошибка, и игра окончена.'},
 licht:{n:'Огоньки медуз',d:'Погаси все огоньки',h:'Нажатие переключает медузу и её соседей сверху, снизу, слева и справа. Погаси все огни! Реши за 2 минуты как можно больше полей.'},
-kreuz:{n:'Кроссворд',d:'Всё новые кроссворды на 6 тем',h:'Нажми на клетку и печатай на клавиатуре внизу. Повторное нажатие на ту же клетку меняет направление: по горизонтали или по вертикали. Кнопка «Подск.» открывает букву (стоит очков).'},
+kreuz:{n:'Кроссворд',d:'Всё новые кроссворды на 6 тем',h:'Нажми на клетку и печатай на клавиатуре внизу. Повторное нажатие на ту же клетку меняет направление: по горизонтали или по вертикали. Если застрял, нажми на спасательный круг: открыть букву или слово, найти ошибки или показать ответ (стоит очков).'},
 suche:{n:'Поиск слов',d:'Найди спрятанные слова',h:'В таблице букв спрятаны слова на одну тему. Проведи пальцем от первой до последней буквы слова — или нажми начало и конец по очереди.',m:['8 × 8 · легко','10 × 10 · сложно']},
 sudoku:{n:'Судоку',d:'Числовая классика в 3 размерах',h:'Заполни поле так, чтобы каждое число встречалось ровно один раз в каждой строке, каждом столбце и каждом блоке с жирной рамкой. Неверные числа краснеют и стоят очков.',m:['4 × 4 · мини','6 × 6 · средне','9 × 9 · классика']},
 p2048:{n:'Жемчужные 2048',d:'Сдвигай, соединяй, расти',h:'Проведи пальцем вверх, вниз, влево или вправо — все плитки сдвинутся. Две одинаковые сливаются в одну, вдвое больше. Сможешь собрать 2048?'},
