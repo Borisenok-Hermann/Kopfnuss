@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sea" cx=".5" cy="0" r="1.15">
+      <stop offset="0" stop-color="#2bb3c0"/>
+      <stop offset=".42" stop-color="#0d5868"/>
+      <stop offset="1" stop-color="#03202a"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dffcff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#dffcff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc2a6"/>
+      <stop offset=".55" stop-color="#ff8661"/>
+      <stop offset="1" stop-color="#e2563a"/>
+    </linearGradient>
+    <linearGradient id="bot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f06a4c"/>
+      <stop offset="1" stop-color="#9e3220"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a1c12"/>
+      <stop offset="1" stop-color="#8c2f1d"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".34" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#f6efff"/>
+      <stop offset=".8" stop-color="#cdbde6"/>
+      <stop offset="1" stop-color="#a593c4"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffe9a8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bub" cx=".35" cy=".3" r=".7">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#bff5ef" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#bff5ef" stop-opacity=".45"/>
+    </radialGradient>
+    <clipPath id="clip"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="512" height="512" fill="url(#sea)"/>
+    <!-- Lichtstrahlen -->
+    <path d="M150 -10 L215 -10 L150 420 L60 420Z" fill="url(#ray)"/>
+    <path d="M250 -10 L290 -10 L300 400 L230 400Z" fill="url(#ray)" opacity=".8"/>
+    <path d="M345 -10 L395 -10 L470 400 L380 400Z" fill="url(#ray)" opacity=".7"/>
+    <!-- Meeresgrund -->
+    <path d="M0 440 Q90 410 180 430 Q256 446 330 426 Q420 404 512 432 L512 512 L0 512Z" fill="#052a33"/>
+    <path d="M0 470 Q120 450 256 466 Q380 480 512 458 L512 512 L0 512Z" fill="#031c24"/>
+    <!-- Blasen -->
+    <circle cx="92" cy="138" r="18" fill="url(#bub)"/>
+    <circle cx="122" cy="88" r="9" fill="url(#bub)"/>
+    <circle cx="104" cy="50" r="6" fill="url(#bub)"/>
+    <circle cx="420" cy="170" r="13" fill="url(#bub)"/>
+    <circle cx="398" cy="118" r="7" fill="url(#bub)"/>
+    <!-- Schatten -->
+    <ellipse cx="256" cy="430" rx="170" ry="16" fill="#000" opacity=".35"/>
+    <!-- Glühen hinter der Perle -->
+    <circle cx="256" cy="300" r="170" fill="url(#glow)"/>
+    <!-- obere Muschelschale (Fächer) -->
+    <clipPath id="fan"><path d="M256 322 L61.0 258.7 Q49.6 221.3 86.0 207.4 Q85.4 168.4 124.2 165.0 Q134.3 127.3 172.6 134.7 Q192.7 101.3 227.5 119.0 Q256.0 92.4 284.5 119.0 Q319.3 101.3 339.4 134.7 Q377.7 127.3 387.8 165.0 Q426.6 168.4 426.0 207.4 Q462.4 221.3 451.0 258.7 Z"/></clipPath>
+    <path d="M256 322 L61.0 258.7 Q49.6 221.3 86.0 207.4 Q85.4 168.4 124.2 165.0 Q134.3 127.3 172.6 134.7 Q192.7 101.3 227.5 119.0 Q256.0 92.4 284.5 119.0 Q319.3 101.3 339.4 134.7 Q377.7 127.3 387.8 165.0 Q426.6 168.4 426.0 207.4 Q462.4 221.3 451.0 258.7 Z" fill="url(#top)"/>
+    <g clip-path="url(#fan)">
+      <g fill="none" stroke="#ffd9c8" stroke-width="10" stroke-linecap="round" opacity=".35"><path d="M256 322 L62.5 227.6"/><path d="M256 322 L96.0 178.0"/><path d="M256 322 L141.9 139.5"/><path d="M256 322 L196.7 115.1"/><path d="M256 322 L256.0 106.8"/><path d="M256 322 L315.3 115.1"/><path d="M256 322 L370.1 139.5"/><path d="M256 322 L416.0 178.0"/><path d="M256 322 L449.5 227.6"/></g>
+      <g fill="none" stroke="#b9432a" stroke-width="4" opacity=".55"><path d="M256 322 L86.0 207.4"/><path d="M256 322 L124.2 165.0"/><path d="M256 322 L172.6 134.7"/><path d="M256 322 L227.5 119.0"/><path d="M256 322 L284.5 119.0"/><path d="M256 322 L339.4 134.7"/><path d="M256 322 L387.8 165.0"/><path d="M256 322 L426.0 207.4"/></g>
+      <circle cx="256" cy="322" r="113" fill="none" stroke="#c94b30" stroke-width="3" opacity=".35"/>
+      <circle cx="256" cy="322" r="164" fill="none" stroke="#c94b30" stroke-width="3" opacity=".3"/>
+    </g>
+    <path d="M256 322 L61.0 258.7 Q49.6 221.3 86.0 207.4 Q85.4 168.4 124.2 165.0 Q134.3 127.3 172.6 134.7 Q192.7 101.3 227.5 119.0 Q256.0 92.4 284.5 119.0 Q319.3 101.3 339.4 134.7 Q377.7 127.3 387.8 165.0 Q426.6 168.4 426.0 207.4 Q462.4 221.3 451.0 258.7 Z" fill="none" stroke="#ffe3d6" stroke-width="3" opacity=".5"/>
+    
+    <!-- untere Schale -->
+    <path d="M66 304 Q256 282 446 304 Q430 410 256 424 Q82 410 66 304Z" fill="url(#bot)"/>
+    <path d="M92 312 Q256 296 420 312" fill="none" stroke="#ffc3ad" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <g fill="none" stroke="#7d2617" stroke-width="5" stroke-linecap="round" opacity=".35">
+      <path d="M150 330 Q160 380 196 408"/><path d="M256 328 L256 418"/><path d="M362 330 Q352 380 316 408"/>
+    </g>
+    <!-- Perle -->
+    <circle cx="256" cy="282" r="104" fill="url(#glow)" opacity=".8"/>
+    <circle cx="256" cy="290" r="58" fill="url(#pearl)"/>
+    <ellipse cx="234" cy="266" rx="18" ry="10" fill="#fff" opacity=".9" transform="rotate(-28 234 266)"/>
+    <circle cx="281" cy="312" r="5" fill="#fff" opacity=".5"/>
+    <!-- Funkeln -->
+    <path d="M338 214 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill="#fff8dc"/>
+    <path d="M176 232 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#fff8dc" opacity=".85"/>
+  </g>
+</svg>
