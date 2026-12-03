@@ -1,6 +1,6 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-**Aktuelle Version: 2.4.0** · [Alle Änderungen](CHANGELOG.md)
+**Aktuelle Version: 2.4.1** · [Alle Änderungen](CHANGELOG.md)
 
 Ein Denkspiel im Browser mit 26 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
