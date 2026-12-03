@@ -3,6 +3,12 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.3.0 – 03.12.2026
+
+- Neu: Design wählen – oben auf der Startseite (Farbpalette)
+- Zwei moderne Designs: „Modern Hell“ und „Modern Dunkel“
+- Tiefsee bleibt als drittes Design erhalten
+
 ## Version 2.2.0 – 03.12.2026
 
 - Neue Kategorie „Weltall“

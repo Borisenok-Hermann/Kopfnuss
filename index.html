@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: verspielt, warm, ein Spielautomat in der Tiefsee
    IDEA: eine Muschel mit Perle – jedes Rätsel ist ein Fund am Meeresgrund
@@ -434,12 +434,84 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 .nb{font-size:11px;font-weight:800;background:var(--sun);color:#3a2a05;padding:2px 8px;border-radius:99px}
 .nv ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.45;color:var(--ink)}
 .ver{background:none;color:var(--mut);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 10px}
-@media (prefers-reduced-motion:reduce){.rays,.rays2,.spots,.shell *,.card::before,.btn::after,.card .ic,.weed{animation:none!important}*{transition-duration:.01s!important}}
+/* ===== Designs: Modern Hell / Modern Dunkel ===== */
+.mesh,.mlogo{display:none}
+html.t-light,html.t-dark{--coral:#ff5b3a;--sun:#f59e0b}
+html.t-light{color-scheme:light;--deep:#f4f4f5;--sea:#fafafa;--sand:#18181b;--ink:#18181b;--mut:#71717a;--card:rgba(24,24,27,.04);--line:rgba(24,24,27,.1);--aqua:#10b981;background:#f4f4f5}
+html.t-dark{--deep:#09090b;--sea:#111114;--sand:#fafafa;--ink:#e4e4e7;--mut:#a1a1aa;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--aqua:#2ee6a8;background:#09090b}
+html.t-light body{background:#f4f4f5}
+html.t-dark body{background:#09090b}
+html:is(.t-light,.t-dark) :is(#ocean,#bg,.rays,.rays2,.spots,.bed,.shell){display:none!important}
+html:is(.t-light,.t-dark) .mesh{display:block;position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px)}
+.mesh i{position:absolute;border-radius:50%;animation:blob 22s ease-in-out infinite alternate}
+.mesh i:nth-child(1){left:2%;top:0;width:45vmax;height:45vmax;background:#ff5b3a}
+.mesh i:nth-child(2){right:0;top:22%;width:40vmax;height:40vmax;background:#10b981;animation-duration:27s}
+.mesh i:nth-child(3){left:30%;bottom:0;width:38vmax;height:38vmax;background:#f59e0b;animation-duration:31s}
+@keyframes blob{to{transform:translate(9%,11%) scale(1.18)}}
+html.t-light .mesh{opacity:.16}
+html.t-dark .mesh{opacity:.2}
+html:is(.t-light,.t-dark) .mlogo{display:block;width:min(230px,60vw);margin:14px auto 0;overflow:visible}
+.mlogo .a{transform-box:fill-box;transform-origin:center;animation:mla 9s ease-in-out infinite}
+.mlogo .b{animation:mlb 7s ease-in-out infinite}
+.mlogo .c{transform-box:fill-box;transform-origin:center;animation:mla 12s ease-in-out infinite reverse}
+@keyframes mla{50%{transform:rotate(22deg) translate(6px,-5px)}}
+@keyframes mlb{50%{transform:translate(-9px,6px)}}
+html.t-light .mlogo .m{mix-blend-mode:multiply}
+html.t-dark .mlogo .m{mix-blend-mode:screen}
+html:is(.t-light,.t-dark) *{font-family:Manrope,system-ui,sans-serif!important}
+html:is(.t-light,.t-dark) h1{letter-spacing:-2px;font-weight:800!important;filter:none}
+html.t-light h1{background-image:linear-gradient(100deg,#18181b 0%,#18181b 38%,#ff5b3a 46%,#f59e0b 52%,#18181b 60%,#18181b 100%)}
+html.t-dark h1{background-image:linear-gradient(100deg,#fafafa 0%,#fafafa 38%,#ff8a6b 46%,#fcd34d 52%,#fafafa 60%,#fafafa 100%)}
+html:is(.t-light,.t-dark) .sub{font-weight:700;letter-spacing:.2px}
+html:is(.t-light,.t-dark) .ic{background:var(--c)!important;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 40%,transparent)!important}
+html:is(.t-light,.t-dark) .ic::after{display:none}
+html:is(.t-light,.t-dark) .card::after{display:none}
+html:is(.t-light,.t-dark) .btn{background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(255,91,58,.3)}
+html:is(.t-light,.t-dark) .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+html:is(.t-light,.t-dark) :is(.card,.lvl,.opt,.tc3,.pb,.cell,.lamp,.kb button,.pad button,.tabs button,.ib,.chip){border-radius:16px}
+/* hell */
+:where(html.t-light) :is(.card,.lvl,.ib,.hud,.opt,.tc3,.pb,.score3 div,.tabs button,.pill,.clue,.cb,.seg,.wl span,.nv,.chip,.kb button,.pad button,.crow,.modal,.stats div){background:#fff;border:1px solid rgba(24,24,27,.08);box-shadow:0 1px 2px rgba(24,24,27,.05),0 8px 24px rgba(24,24,27,.06);backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink)}
+:where(html.t-light) .stats div{background:#f4f4f5;box-shadow:none}
+:where(html.t-light) :is(.cell,.lamp){background:#e4e4e7;box-shadow:inset 0 -3px 0 rgba(24,24,27,.08)}
+:where(html.t-light) :is(.grid,.board,.t48,.hn,.ttt){background:#fff;border:1px solid rgba(24,24,27,.08);box-shadow:0 8px 24px rgba(24,24,27,.06)}
+:where(html.t-light) .bgc i{background:rgba(24,24,27,.06)}
+:where(html.t-light) :is(.track,.bar){background:rgba(24,24,27,.08)}
+:where(html.t-light) .sl{background:rgba(24,24,27,.04);border-color:rgba(24,24,27,.2)}
+:where(html.t-light) .pg.e{background:rgba(24,24,27,.07)}
+:where(html.t-light) .air i{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#7dd3fc 45%,#0ea5e9)}
+:where(html.t-light) :is(.intro p,.card b,.word){text-shadow:none}
+:where(html.t-light) #ov,:where(html.t-light) #nw,:where(html.t-light) #ts{background:rgba(24,24,27,.3)}
+html.t-light .hud b#score{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+:where(html.t-light) .modal::before{opacity:.5}
+:where(html.t-light) .coach{background:#fffbeb;border-color:#fcd34d}
+:where(html.t-light) .card::before{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 47%,transparent 60%)}
+/* dunkel */
+:where(html.t-dark) .card{background:radial-gradient(130% 95% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%),#141418;border-color:rgba(255,255,255,.07)}
+:where(html.t-dark) :is(.modal,.lvl){background:#141418;border-color:rgba(255,255,255,.08)}
+:where(html.t-dark) :is(.opt,.tc3,.pb,.kb button,.pad button,.ib,.hud){background:#18181d;border-color:rgba(255,255,255,.08)}
+html.t-light .tabs button.on{background:#18181b;color:#fff}
+html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
+/* Design-Auswahl */
+#ts{position:fixed;inset:0;z-index:56;display:grid;place-items:center;padding:20px;background:rgba(2,16,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s}
+.tl3{display:grid;gap:10px;margin:14px 0 16px;text-align:left}
+.to{text-align:left;width:100%;display:flex;gap:14px;align-items:center;padding:10px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);transition:border-color .2s,transform .15s}
+.to:active{transform:scale(.97)}
+.to.on{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 25%,transparent)}
+.tp{flex:none;width:78px;height:58px;border-radius:12px;position:relative;overflow:hidden;border:1px solid rgba(128,128,128,.25)}
+.tp i{position:absolute;display:block}
+.tp .k{left:8px;top:16px;width:30px;height:34px;border-radius:7px}
+.tp .k2{left:42px;top:16px;width:28px;height:34px;border-radius:7px}
+.tp .d1{left:8px;top:6px;width:24px;height:5px;border-radius:3px}
+.tp .d2{left:13px;top:21px;width:10px;height:10px;border-radius:3px}
+.tp .d3{left:47px;top:21px;width:10px;height:10px;border-radius:3px}
+.to b{display:block;font-size:16px}
+.to small{display:block;color:var(--mut);font-size:13px;font-weight:700;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.mesh i,.mlogo *,.rays,.rays2,.spots,.shell *,.card::before,.btn::after,.card .ic,.weed{animation:none!important}*{transition-duration:.01s!important}}
 </style>
 </head>
 <body>
 <div class="spots"></div><div class="rays"></div><div class="rays2"></div>
-<canvas id="ocean"></canvas><canvas id="bg"></canvas>
+<div class="mesh"><i></i><i></i><i></i></div><canvas id="ocean"></canvas><canvas id="bg"></canvas>
 <div class="bed"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice">
 <defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3a40"/><stop offset="1" stop-color="#041c22"/></linearGradient></defs>
 <g fill="#0d4a44" opacity=".9"><path class="weed" d="M22 140 C10 100 36 80 22 40 C38 70 44 105 34 140Z"/><path class="weed" d="M44 140 C40 115 56 100 50 72 C62 96 60 120 54 140Z"/><path class="weed" d="M336 140 C324 98 352 74 338 30 C358 66 358 110 348 140Z"/><path class="weed" d="M360 140 C356 116 370 104 368 80 C380 104 374 124 370 140Z"/><path class="weed" d="M196 140 C190 118 204 104 198 86 C210 104 208 124 204 140Z"/></g>
@@ -452,7 +524,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 
 <main id="app">
 <section id="home">
-  <div class="top"><button class="ib lang" aria-label="Sprache / Язык">DE</button><span style="flex:1"></span><button class="ib mus" aria-label="Musik an oder aus"></button><button class="ib snd" aria-label="Ton an oder aus"></button></div>
+  <div class="top"><button class="ib lang" aria-label="Sprache / Язык">DE</button><button class="ib thm" aria-label="Design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.6-1.8-1.6-3.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.3" fill="currentColor"/></svg></button><span style="flex:1"></span><button class="ib mus" aria-label="Musik an oder aus"></button><button class="ib snd" aria-label="Ton an oder aus"></button></div>
   <div class="hero">
     <svg class="shell" viewBox="52 70 408 380" aria-hidden="true"><defs>
     <radialGradient id="h_sea" cx=".5" cy="0" r="1.15">
@@ -524,6 +596,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
     <path d="M338 214 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill="#fff8dc"/>
     <path d="M176 232 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#fff8dc" opacity=".85"/>
   </g><g class="orbit"><circle cx="380" cy="290" r="5" fill="#fff8dc"/><circle cx="132" cy="290" r="3.5" fill="#bff5ef"/><circle cx="256" cy="166" r="3" fill="#ffd9c8"/></g></svg>
+    <svg class="mlogo" viewBox="0 0 220 130" aria-hidden="true"><rect class="m a" x="34" y="18" width="88" height="88" rx="28" fill="#ff5b3a"/><circle class="m b" cx="128" cy="68" r="48" fill="#10b981"/><rect class="m c" x="120" y="12" width="64" height="64" rx="32" fill="#f59e0b"/></svg>
     <h1>Kopfnuss</h1>
     <p class="sub" data-t="sub">Gehirnjogging am Meeresgrund</p>
   </div>
@@ -558,6 +631,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
   <div class="row"><button class="btn" id="again" data-t="ag">Nochmal spielen</button><button class="btn ghost" id="menu" data-t="mn">Zum Menü</button></div>
 </div></div>
 <div id="nw" hidden><div class="modal news" role="dialog"><h3 id="nwt"></h3><div class="nl"></div><button class="btn" id="nwc"></button></div></div>
+<div id="ts" hidden><div class="modal news" role="dialog"><h3 id="tst"></h3><div class="tl3"></div><button class="btn ghost" id="tsc"></button></div></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -565,6 +639,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem('kn_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kn_'+k,JSON.stringify(v))}catch(e){}}};
 let LANG=store.get('lang',(navigator.language||'').toLowerCase().startsWith('ru')?'ru':'de');
+let THEME=store.get('theme','meer');const RIPC=()=>THEME=='t-light'?'#a1a1aa':'#dffcff';
 const tx=(de,ru)=>LANG=='ru'?ru:de;
 const plural=(n,f)=>{const a=n%10,b=n%100;return f[a==1&&b!=11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>';
@@ -656,7 +731,7 @@ let parts=[],rips=[];
 function burst(x,y,n=26,cols=['#ff7a59','#5fe0d0','#ffd23f','#f6e7c8']){if(calm)n=Math.min(n,8);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*6.5;parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,life:1,c:cols[i%cols.length],r:3+Math.random()*4,rot:Math.random()*6,k:Math.random()<.3?2:Math.random()<.5?1:0})}
   if(!calm)rips.push({x,y,r:6,a:.7,w:3})}
 function fireworks(){if(calm)return;const cs=[['#ffd23f','#fff'],['#ff7a59','#ffb36b'],['#5fe0d0','#fff'],['#ff9ecb','#c9a8ff']];for(let i=0;i<5;i++)setTimeout(()=>burst(W*(.2+Math.random()*.6),H*(.15+Math.random()*.3),34,rpick(cs)),i*260)}
-addEventListener('pointerdown',e=>{if(calm)return;rips.push({x:e.clientX,y:e.clientY,r:4,a:.55,w:2.5});for(let i=0;i<4;i++)parts.push({x:e.clientX+(Math.random()-.5)*16,y:e.clientY,vx:(Math.random()-.5)*.6,vy:-1-Math.random()*1.5,life:.8,c:'#dffcff',r:1.5+Math.random()*2.5,rot:0,k:3})},{passive:true});
+addEventListener('pointerdown',e=>{if(calm)return;rips.push({x:e.clientX,y:e.clientY,r:4,a:.55,w:2.5});for(let i=0;i<4;i++)parts.push({x:e.clientX+(Math.random()-.5)*16,y:e.clientY,vx:(Math.random()-.5)*.6,vy:-1-Math.random()*1.5,life:.8,c:RIPC(),r:1.5+Math.random()*2.5,rot:0,k:3})},{passive:true});
 const SPEC=[{b:'#ff8a3d',b2:'#ffc08f',fin:'#ff6a1f',st:'#fff'},{b:'#2f7bff',b2:'#8fbaff',fin:'#ffd23f'},{b:'#ffd23f',b2:'#fff3b0',fin:'#ffae1f'},{b:'#ff6fae',b2:'#ffc6de',fin:'#e0457b'},{b:'#3fd1c0',b2:'#c8fff6',fin:'#178f8a',st:'#eafffb'}];
 const mkF=init=>{const dir=Math.random()<.5?1:-1,z=.25+Math.random()*.75;return{x:init?Math.random()*W:(dir>0?-90:W+90),y:H*(.15+Math.random()*.72),dir,s:(.25+Math.random()*.55)*(.4+z),z,ph:Math.random()*6,sp:rpick(SPEC)}};
 const fishes=Array.from({length:calm?3:10},()=>mkF(true)).sort((a,b)=>a.z-b.z);
@@ -686,16 +761,17 @@ function drawJelly(j){const r=14+j.z*16,pul=1+Math.sin(j.ph*2)*.09,y=j.y;bx.save
   const g=bx.createRadialGradient(0,-r*.3,1,0,0,r*1.1);g.addColorStop(0,'#fff');g.addColorStop(.5,j.c);g.addColorStop(1,'rgba(255,255,255,0)');bx.fillStyle=g;
   bx.beginPath();bx.ellipse(0,0,r*pul,r*.8/pul,0,Math.PI,0);bx.quadraticCurveTo(0,r*.25,-r*pul,0);bx.fill();bx.shadowBlur=0;
   bx.strokeStyle=j.c;bx.lineWidth=1.6;for(let k=-2;k<=2;k++){bx.beginPath();bx.moveTo(k*r*.32,r*.1);for(let s=1;s<=6;s++)bx.lineTo(k*r*.32+Math.sin(j.ph*3+s*.9+k)*4,r*.1+s*r*.28);bx.stroke()}bx.restore()}
-function frame(t){bx.clearRect(0,0,W,H);
+function frame(t){bx.clearRect(0,0,W,H);if(THEME=='meer'){
   for(const p of plankton){p.y-=p.v*(calm?.3:1);p.p+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}bx.globalAlpha=.25+Math.sin(p.p)*.2;bx.fillStyle='#cffaf4';bx.beginPath();bx.arc(p.x+Math.sin(p.p*.5)*3,p.y,p.r,0,7);bx.fill()}
   bx.globalAlpha=1;drawManta(t||0);
   for(const f of fishes){f.x+=f.s*f.dir;f.ph+=.04+f.s*.02;if(f.dir>0?f.x>W+100:f.x<-100)Object.assign(f,mkF(false));if(f.z<.65)drawFish(f)}
   for(const j of jellies){j.y-=.18*(calm?.3:1)*(1+Math.max(0,Math.sin(j.ph*2)));j.ph+=.02;if(j.y<-80)Object.assign(j,mkJ(false));drawJelly(j)}
   for(const f of fishes)if(f.z>=.65)drawFish(f);
   for(const b of bubbles){b.y-=b.s*(calm?.3:1);b.p+=.02;if(b.y<-20)Object.assign(b,mkB(false));const x=b.x+Math.sin(b.p)*6,g=bx.createRadialGradient(x-b.r*.35,b.y-b.r*.35,b.r*.1,x,b.y,b.r);g.addColorStop(0,'rgba(255,255,255,.6)');g.addColorStop(.6,'rgba(160,240,235,.1)');g.addColorStop(1,'rgba(160,240,235,.32)');bx.fillStyle=g;bx.beginPath();bx.arc(x,b.y,b.r,0,7);bx.fill()}
+  }
   fxx.clearRect(0,0,W,H);
-  rips=rips.filter(r=>r.a>.02);for(const r of rips){r.r+=2.2;r.a*=.93;fxx.globalAlpha=r.a;fxx.strokeStyle='#dffcff';fxx.lineWidth=r.w;fxx.beginPath();fxx.arc(r.x,r.y,r.r,0,7);fxx.stroke()}
-  fxx.globalCompositeOperation='lighter';parts=parts.filter(p=>p.life>0);
+  rips=rips.filter(r=>r.a>.02);for(const r of rips){r.r+=2.2;r.a*=.93;fxx.globalAlpha=r.a;fxx.strokeStyle=RIPC();fxx.lineWidth=r.w;fxx.beginPath();fxx.arc(r.x,r.y,r.r,0,7);fxx.stroke()}
+  fxx.globalCompositeOperation=THEME=='t-light'?'source-over':'lighter';parts=parts.filter(p=>p.life>0);
   for(const p of parts){if(p.k==3){p.x+=p.vx+Math.sin(p.y*.08)*.3;p.y+=p.vy;p.life-=.012}else{p.x+=p.vx;p.y+=p.vy;p.vy+=.2;p.vx*=.98;p.life-=.014;p.rot+=.2}
     fxx.globalAlpha=Math.max(p.life,0);fxx.fillStyle=p.c;fxx.save();fxx.translate(p.x,p.y);fxx.rotate(p.rot);
     if(p.k==3){fxx.strokeStyle=p.c;fxx.lineWidth=1.2;fxx.beginPath();fxx.arc(0,0,p.r,0,7);fxx.stroke()}
@@ -737,7 +813,7 @@ void main(){vec2 uv=gl_FragCoord.xy/R;float y=uv.y;
    const fit=()=>{const k=Math.min(window.devicePixelRatio||1,2)*.5;oc.width=Math.max(1,Math.round(innerWidth*k));oc.height=Math.max(1,Math.round(innerHeight*k));gl.viewport(0,0,oc.width,oc.height)};
    fit();addEventListener('resize',fit);document.body.classList.add('gl');
    const t0=performance.now();let skip=0;
-   const loop=()=>{requestAnimationFrame(loop);if(document.hidden||(skip++&1))return;gl.uniform2f(uR,oc.width,oc.height);gl.uniform1f(uT,(performance.now()-t0)/1000*(calm?.25:1));gl.drawArrays(gl.TRIANGLES,0,3)};loop()}}}
+   const loop=()=>{requestAnimationFrame(loop);if(document.hidden||THEME!='meer'||(skip++&1))return;gl.uniform2f(uR,oc.width,oc.height);gl.uniform1f(uT,(performance.now()-t0)/1000*(calm?.25:1));gl.drawArrays(gl.TRIANGLES,0,3)};loop()}}}
 
 
 
@@ -1460,12 +1536,13 @@ $('#coach').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const 
 function startPractice(g){stopAll();PRACT=true;tk=0;combo=0;const pr=store.get('pr',[]);if(!pr.includes(g.id)){pr.push(g.id);store.set('pr',pr)}
   resetHud();$('#bar').style.visibility='hidden';stage.innerHTML='';coach();sfx.go();g.start(g.modes?g.modes[0].v:0)}
 /* ---------- Ablauf ---------- */
-function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden=v!='game';scrollTo(0,0);el.classList.remove('scr-in');void el.offsetWidth;el.classList.add('scr-in');if(!calm)for(let i=0;i<14;i++)parts.push({x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*.5,vy:-3-Math.random()*4,life:1,c:'#dffcff',r:2+Math.random()*5,rot:0,k:3})}
+function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden=v!='game';scrollTo(0,0);el.classList.remove('scr-in');void el.offsetWidth;el.classList.add('scr-in');if(!calm)for(let i=0;i<14;i++)parts.push({x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*.5,vy:-3-Math.random()*4,life:1,c:RIPC(),r:2+Math.random()*5,rot:0,k:3})}
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.2.0';
+const VERSION='2.3.0';
 const CHANGES=[
+{v:'2.3.0',d:'03.12.2026',de:['Neu: Design wählen – oben auf der Startseite (Farbpalette)','Zwei moderne Designs: „Modern Hell“ und „Modern Dunkel“','Tiefsee bleibt als drittes Design erhalten'],ru:['Новое: выбор дизайна — вверху на главном экране (палитра)','Два современных дизайна: «Модерн светлый» и «Модерн тёмный»','«Глубина» осталась третьим дизайном']},
 {v:'2.2.0',d:'03.12.2026',de:['Neue Kategorie „Weltall“','Sternenpfad: Sterne mit Zahlen, Buchstaben oder im Mix (1–A–2–B …) zu Sternbildern verbinden','Planeten: nach Abstand zur Sonne oder Größe ordnen, mit Fakten zu jedem Planeten','Planeten-Quiz mit 17 Fragen','Versionsanzeige und „Was ist neu?“'],ru:['Новая категория «Космос»','Звёздный путь: соединяй звёзды с числами, буквами или вперемешку (1–А–2–Б …) в созвездия','Планеты: расставь по порядку от Солнца или по размеру, с фактами о каждой планете','Викторина о планетах — 17 вопросов','Номер версии и «Что нового?»']},
 {v:'2.1.0',d:'02.12.2026',de:['Echtes Wasser im Hintergrund mit Lichtnetz und Lichtstrahlen','Detaillierte Fische (u. a. Clownfisch und Doktorfisch) und ein Mantarochen','Muschel auf einem Korallenriff','Glänzende App-Icons und Milchglas-Karten'],ru:['Настоящая вода на фоне — с бликами и лучами света','Подробные рыбки (в том числе рыба-клоун) и скат-манта','Ракушка на коралловом рифе','Блестящие значки и карточки из матового стекла']},
 {v:'2.0.0',d:'02.12.2026',de:['Großes Grafik-Update: Fische, Quallen, Plankton, Lichtstrahlen','Wasserwellen beim Antippen, leuchtendes Konfetti, Feuerwerk bei Rekorden','Neue Muschel auf der Startseite, Glanz-Animationen'],ru:['Большое обновление графики: рыбки, медузы, планктон, лучи света','Круги на воде при нажатии, светящееся конфетти, салют за рекорды','Новая ракушка на главном экране, блестящие анимации']},
@@ -1483,6 +1560,19 @@ function showNews(){const nw=$('#nw');$('#nwt').textContent=tx('Was ist neu?','�
   nw.querySelector('.nl').innerHTML=CHANGES.map((c,i)=>`<div class="nv${i==0?' cur':''}"><div class="nh"><b>Version ${c.v}</b>${i==0?`<span class="nb">${tx('NEU','НОВОЕ')}</span>`:''}<small>${c.d}</small></div><ul>${c[LANG=='ru'?'ru':'de'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   nw.hidden=false;nw.querySelector('.nl').scrollTop=0;sfx.shimmer()}
 $('#ver').onclick=showNews;$('#nwc').onclick=()=>{$('#nw').hidden=true;sfx.bubble(true)};$('#nw').onclick=e=>{if(e.target.id=='nw')$('#nw').hidden=true};
+/* ---------- Design-Auswahl ---------- */
+const DESIGNS=[
+ {id:'meer',de:'Tiefsee',ru:'Глубина',dd:'Fische, Quallen und Wasserlicht',dr:'Рыбки, медузы и свет в воде',bg:'linear-gradient(170deg,#178093,#04202a)',k:'rgba(255,255,255,.18)',a:'#5fe0d0',b:'#ff7a59',t:'#f6e7c8'},
+ {id:'t-light',de:'Modern Hell',ru:'Модерн светлый',dd:'Klar, hell und minimalistisch',dr:'Чисто, светло и минималистично',bg:'#f4f4f5',k:'#ffffff',a:'#10b981',b:'#ff5b3a',t:'#18181b'},
+ {id:'t-dark',de:'Modern Dunkel',ru:'Модерн тёмный',dd:'Elegant, dunkel, sanfte Farben',dr:'Элегантно, темно, мягкие цвета',bg:'#09090b',k:'#18181d',a:'#2ee6a8',b:'#ff5b3a',t:'#fafafa'}];
+function applyTheme(id){if(!DESIGNS.some(d=>d.id==id))id='meer';THEME=id;const h=document.documentElement;h.classList.remove('t-light','t-dark');if(id!='meer')h.classList.add(id);
+  store.set('theme',id);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=id=='t-light'?'#f4f4f5':id=='t-dark'?'#09090b':'#0b4352'}
+function showThemes(){$('#tst').textContent=tx('Design wählen','Выбери дизайн');$('#tsc').textContent=tx('Fertig','Готово');
+  $('#ts').querySelector('.tl3').innerHTML=DESIGNS.map(d=>`<button class="to${d.id==THEME?' on':''}" data-th="${d.id}"><span class="tp" style="background:${d.bg}"><i class="d1" style="background:${d.t}"></i><i class="k" style="background:${d.k}"></i><i class="k2" style="background:${d.k}"></i><i class="d2" style="background:${d.a}"></i><i class="d3" style="background:${d.b}"></i></span><span><b>${tx(d.de,d.ru)}</b><small>${tx(d.dd,d.dr)}</small></span></button>`).join('');
+  $('#ts').hidden=false;sfx.shimmer()}
+$('#ts').onclick=e=>{const b=e.target.closest('[data-th]');if(b){applyTheme(b.dataset.th);applyStatic();showThemes();burst(innerWidth/2,innerHeight/2,24);return}if(e.target.id=='ts'||e.target.id=='tsc')$('#ts').hidden=true};
+document.querySelectorAll('.thm').forEach(b=>b.onclick=showThemes);
+applyTheme(THEME);
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 function renderHome(){
   const best=store.get('best',{}),total=store.get('total',0),played=store.get('played',0);
@@ -1559,7 +1649,7 @@ const KB=()=>LANG=='ru'?['ЙЦУКЕНГШЩЗХЪ','ФЫВАПРОЛДЖЭ','Я
 const letter=k=>{k=k.toUpperCase();if(LANG=='ru'){if(k=='Ё')k='Е';return/^[А-Я]$/.test(k)?k:null}return/^[A-ZÄÖÜ]$/.test(k)?k:null};
 const CATN={Alle:'Все',Logik:'Логика','Gedächtnis':'Память','Wörter':'Слова',Tempo:'Скорость',Weltall:'Космос'};
 const STAT={sub:['Gehirnjogging am Meeresgrund','Тренировка мозга на морском дне'],lv:['Gehirn-Level','Уровень мозга'],pk:['Punkte','Очки'],sp:['Spiele','Игры'],st:['Sterne','Звёзды'],ft:['Rekorde bleiben in diesem Browser gespeichert.','Рекорды сохраняются в этом браузере.'],ag:['Nochmal spielen','Играть ещё раз'],mn:['Zum Menü','В меню']};
-function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tx(...STAT[el.dataset.t]));document.querySelectorAll('.lang').forEach(b=>b.textContent=LANG=='ru'?'RU':'DE')}
+function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(el=>STAT[el.dataset.t]&&(el.textContent=el.dataset.t=='sub'&&THEME!='meer'?tx('Gehirnjogging für jeden Tag','Тренировка мозга на каждый день'):tx(...STAT[el.dataset.t])));document.querySelectorAll('.lang').forEach(b=>b.textContent=LANG=='ru'?'RU':'DE')}
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{LANG=LANG=='ru'?'de':'ru';store.set('lang',LANG);applyGameLang();applyStatic();renderHome();sfx.bubble(true)});
 applyGameLang();applyStatic();renderHome();
 {const seen=store.get('ver',null);if(seen&&seen!=VERSION)setTimeout(showNews,1000);store.set('ver',VERSION)}
