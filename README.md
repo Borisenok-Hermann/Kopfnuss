@@ -1,6 +1,6 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-Ein Denkspiel im Browser mit 20 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
+Ein Denkspiel im Browser mit 22 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 Sprachen: **Deutsch** und **Russisch** (Knopf oben links auf der Startseite). In der russischen Version haben Kreuzworträtsel, Wörtersuche, Buchstabensalat und Wort-Taucher eigene russische Wörter und eine kyrillische Tastatur.
 
@@ -30,8 +30,10 @@ Jedes Spiel hat eine **Übungsrunde**: ohne Zeitdruck und ohne Wertung, mit Schr
 | Buchstabensalat | Durcheinandergeratene Wörter ordnen |
 | Wort-Taucher | Wort erraten, bevor die Luft ausgeht |
 | Tic-Tac-Toe | Gegen den Computer (leicht, mittel, unbesiegbar) oder zu zweit |
+| Sternenpfad | Sterne mit Zahlen/Buchstaben der Reihe nach verbinden (auch Mix 1–A–2–B) |
+| Planeten | Planeten nach Abstand oder Größe ordnen, mit Fakten – plus Planeten-Quiz |
 
-Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter und Tempo.
+Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter, Tempo und Weltall.
 
 Für deine Ergebnisse bekommst du Sterne, Rekorde und ein Gehirn-Level. Alles wird lokal im Browser gespeichert.
 

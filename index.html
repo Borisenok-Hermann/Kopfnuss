@@ -383,6 +383,47 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 .intro p{text-shadow:0 2px 8px rgba(0,0,0,.35)}
 .hud{padding:10px 14px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .opt,.cell,.lamp,.tc3,.kb button,.pad button,.chip{box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.18)}
+.space,.ostrip,.qcard{background:radial-gradient(60% 40% at 20% 20%,rgba(95,224,208,.2),transparent 70%),radial-gradient(50% 40% at 85% 72%,rgba(255,122,89,.18),transparent 70%),radial-gradient(40% 30% at 62% 30%,rgba(159,180,255,.16),transparent 70%),linear-gradient(170deg,#0b1d3a,#040816 72%);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.5)}
+.space{position:relative;width:min(100%,400px);aspect-ratio:3/4;border-radius:26px;overflow:hidden;animation:rise .35s both}
+.sf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sf .tw{animation:tw 2.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1}}
+.cl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cl line{stroke:#ffd23f;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffd23f);transition:stroke .8s}
+.sn{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff 0 14%,#cfeeff 30%,rgba(90,150,255,.4) 58%,transparent 72%);color:#04202a;font:700 16px Fredoka,Nunito,sans-serif;display:grid;place-items:center;animation:pop .4s backwards;transition:transform .2s,background .3s}
+.sn.ok{background:radial-gradient(circle at 42% 38%,#fff 0 14%,#ffe58a 32%,rgba(255,180,0,.55) 60%,transparent 74%);transform:scale(1.12)}
+.sn.no{animation:shk .35s;background:radial-gradient(circle,#ffc3b6 0 30%,rgba(255,90,60,.55) 60%,transparent 74%)}
+.sn.hl{animation:hlp 1s ease-in-out infinite}
+@keyframes hlp{50%{transform:scale(1.4);filter:drop-shadow(0 0 10px #fff)}}
+.space.won .cl line{stroke:#fff}
+.shoot{position:absolute;left:-30%;top:12%;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(20deg);animation:shoot 1.3s ease-in forwards;filter:drop-shadow(0 0 6px #fff)}
+@keyframes shoot{to{left:115%;top:60%;opacity:0}}
+.ostrip{position:relative;display:flex;align-items:center;width:min(100%,420px);height:100px;padding:0 6px 0 0;border-radius:22px;overflow:hidden;animation:rise .35s both}
+.ostrip::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(255,255,255,.18)}
+.sun{flex:none;width:72px;height:72px;margin-left:-40px;margin-right:4px;border-radius:50%;background:radial-gradient(circle,#fff6c4 0,#ffd23f 38%,#ff8a3d 72%);box-shadow:0 0 30px 8px rgba(255,180,60,.6);animation:sunp 3s ease-in-out infinite;position:relative}
+@keyframes sunp{50%{box-shadow:0 0 46px 16px rgba(255,180,60,.75)}}
+.szl{flex:none;font-size:11px;font-weight:800;color:var(--mut);padding:0 6px;position:relative}
+.slot{flex:1;min-width:0;height:100%;display:grid;place-items:center;position:relative}
+.slot::before{content:"";width:22px;height:22px;border-radius:50%;border:2px dashed rgba(255,255,255,.3);grid-area:1/1}
+.slot.in::before{display:none}
+.slot .pl{grid-area:1/1;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.sl-n{position:absolute;bottom:6px;font-size:11px;font-weight:800;color:rgba(255,255,255,.55)}
+.pl{display:block;width:var(--s);height:var(--s);border-radius:50%;position:relative;flex:none;box-shadow:inset calc(var(--s)*-.17) calc(var(--s)*-.13) calc(var(--s)*.26) rgba(0,0,0,.55),0 0 calc(var(--s)*.35) rgba(160,220,255,.28)}
+.pl.saturn::after{content:"";position:absolute;left:-40%;right:-40%;top:37%;height:26%;border-radius:50%;border:max(2px,calc(var(--s)*.07)) solid rgba(240,222,175,.85);transform:rotate(-18deg)}
+.pl.uranus::after{content:"";position:absolute;left:38%;right:38%;top:-30%;bottom:-30%;border-radius:50%;border:1px solid rgba(220,255,255,.45)}
+.fact{min-height:50px;margin:14px 0;text-align:center;font-weight:800;font-size:16px;color:var(--sand);max-width:420px;display:grid;place-items:center}
+.fact.pop{animation:pop .35s}
+.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,420px)}
+.pb{display:grid;justify-items:center;gap:7px;padding:12px 4px 9px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(5,10,26,.6);border:1px solid var(--line);font-weight:800;font-size:13px;transition:transform .3s,opacity .3s,box-shadow .2s;animation:pop .35s backwards}
+.pb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pb.gone{transform:scale(.3);opacity:0;pointer-events:none}
+.pb.no{animation:shk .35s;border-color:var(--coral)}
+.pb.good{border-color:var(--aqua);box-shadow:0 0 0 2px var(--aqua),0 0 24px rgba(95,224,208,.5)}
+.pb.bad{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.qcard{position:relative;overflow:hidden;width:min(100%,420px);padding:30px 20px;border-radius:24px;text-align:center;font:600 21px/1.35 Fredoka,Nunito,sans-serif;margin-bottom:16px;animation:pop .3s}
+.qcard span{position:relative}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,420px)}
+.qopts .pb{font-size:15px;padding:16px 6px 12px}
 @media (prefers-reduced-motion:reduce){.rays,.rays2,.spots,.shell *,.card::before,.btn::after,.card .ic,.weed{animation:none!important}*{transition-duration:.01s!important}}
 </style>
 </head>
@@ -813,9 +854,17 @@ const GAMES=[
 {id:'ttt',name:'Tic-Tac-Toe',desc:'Drei in einer Reihe',col:'#fda4af',stars:[150,250,380],timed:false,
  icon:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M10 2v24M18 2v24M2 10h24M2 18h24" stroke-width="1.6" opacity=".55"/><path d="M3.5 3.5l3 3M6.5 3.5l-3 3" stroke-width="2.6"/><circle cx="14" cy="14" r="2.4" stroke-width="2.3"/><path d="M19.5 19.5l3 3M22.5 19.5l-3 3" stroke-width="2.6"/></svg>',
  how:'Der Klassiker: Wer zuerst drei Zeichen in einer Reihe hat – waagerecht, senkrecht oder diagonal – gewinnt. Gegen den Computer spielst du 5 Runden. Schaffst du ein Unentschieden gegen „Unbesiegbar“?',
- modes:[{label:'Computer · leicht',v:0},{label:'Computer · mittel',v:1},{label:'Computer · unbesiegbar',v:2},{label:'2 Spieler · ein Handy',v:3}],start(m){startTTT(m)}}
+ modes:[{label:'Computer · leicht',v:0},{label:'Computer · mittel',v:1},{label:'Computer · unbesiegbar',v:2},{label:'2 Spieler · ein Handy',v:3}],start(m){startTTT(m)}},
+{id:'sterne',name:'Sternenpfad',desc:'Zahlen & Buchstaben verbinden',col:'#9fe7ff',stars:[250,400,520],timed:false,
+ icon:'<svg viewBox="0 0 28 28" fill="currentColor"><path d="M4 22L11 13L18 17L24 6" stroke="currentColor" stroke-width="1.8" fill="none" opacity=".6"/><circle cx="4" cy="22" r="2.6"/><circle cx="11" cy="13" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M24 1.5l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg>',
+ how:'Am Himmel stehen Sterne mit Zahlen oder Buchstaben. Tippe sie der Reihe nach an – so entsteht ein Sternbild. Im Mix-Modus abwechselnd: 1, A, 2, B, 3, C … So schnell du kannst!',
+ modes:[{label:'Zahlen 1–20',v:0},{label:'Buchstaben A–T',v:1},{label:'Mix 1–A–2–B …',v:2}],start(m){startSterne(m)}},
+{id:'planeten',name:'Planeten',desc:'Ordnen & Quiz im Sonnensystem',col:'#ffc876',stars:[250,380,480],timed:false,
+ icon:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="7.5" fill="currentColor"/><ellipse cx="14" cy="14" rx="13" ry="4.2" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-20 14 14)"/><circle cx="23.5" cy="4.5" r="1.6" fill="currentColor"/><circle cx="4" cy="24" r="1.1" fill="currentColor"/></svg>',
+ how:'Bring die 8 Planeten in die richtige Reihenfolge – von der Sonne aus oder nach Größe. Zu jedem Planeten gibt es einen spannenden Fakt. Oder teste dein Wissen im Planeten-Quiz!',
+ modes:[{label:'Reihenfolge ab der Sonne',v:0},{label:'Nach Größe ordnen',v:1},{label:'Planeten-Quiz',v:2}],start(m){startPlaneten(m)}}
 ];
-const CAT={muster:'Gedächtnis',rechnen:'Tempo',farbe:'Tempo',schiebe:'Logik',folge:'Logik',zaehlen:'Tempo',anders:'Tempo',melodie:'Gedächtnis',licht:'Logik',kreuz:'Wörter',suche:'Wörter',sudoku:'Logik',p2048:'Logik',nono:'Logik',memo:'Gedächtnis',code:'Logik',hanoi:'Logik',salat:'Wörter',taucher:'Wörter',ttt:'Logik'};
+const CAT={muster:'Gedächtnis',rechnen:'Tempo',farbe:'Tempo',schiebe:'Logik',folge:'Logik',zaehlen:'Tempo',anders:'Tempo',melodie:'Gedächtnis',licht:'Logik',kreuz:'Wörter',suche:'Wörter',sudoku:'Logik',p2048:'Logik',nono:'Logik',memo:'Gedächtnis',code:'Logik',hanoi:'Logik',salat:'Wörter',taucher:'Wörter',ttt:'Logik',sterne:'Weltall',planeten:'Weltall'};
 GAMES.forEach(g=>g.cat=CAT[g.id]||'Logik');
 const clock=t0=>{const s=Math.floor((performance.now()-t0)/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 const elapsed=t0=>Math.floor((performance.now()-t0)/1000);
@@ -988,6 +1037,85 @@ function startSalat(){
     paint()}
   next()}
 
+/* ---------- Weltall: Sternenpfad & Planeten ---------- */
+const starfield=()=>`<svg class="sf" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">${[...Array(80)].map(()=>`<circle cx="${ri(0,300)}" cy="${ri(0,400)}" r="${(.4+Math.random()*1.3).toFixed(1)}" fill="#fff" opacity="${(.3+Math.random()*.7).toFixed(2)}"${Math.random()<.3?` class="tw" style="animation-delay:${(Math.random()*3).toFixed(1)}s"`:''}/>`).join('')}</svg>`;
+function startSterne(m){
+  cur.lastMode=m;const L=LANG=='ru'?'АБВГДЕЖЗИКЛМНОПРСТУФ':'ABCDEFGHIJKLMNOPQRST';
+  const seq=m==0?[...Array(20)].map((_,i)=>String(i+1)):m==1?[...L]:[...Array(20)].map((_,i)=>i%2?L[(i-1)/2]:String(i/2+1)),N=seq.length;
+  const pts=[];for(let t=0;pts.length<N&&t<8000;t++){const md=t<4000?.17:.12,x=.08+Math.random()*.84,y=.07+Math.random()*.86;if(pts.every(p=>Math.hypot(p.x-x,(p.y-y)*1.333)>md))pts.push({x,y})}
+  while(pts.length<N)pts.push({x:.08+Math.random()*.84,y:.07+Math.random()*.86});
+  let k=0,errs=0,done=false,idle=0;const t0=performance.now();
+  const hud=()=>aux.innerHTML=`<span class="pill">${k}/${N}</span><span class="pill">${clock(t0)}</span>`;
+  stage.innerHTML=`<div class="wrapq"><div class="space" id="sp">${starfield()}<svg class="cl" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>${seq.map((s,i)=>`<button class="sn" data-i="${i}" style="left:${(pts[i].x*100).toFixed(2)}%;top:${(pts[i].y*100).toFixed(2)}%;animation-delay:${(i*.03).toFixed(2)}s">${s}</button>`).join('')}</div><p class="hint" id="hint">${tx('Tippe','Нажми')} <b>${seq[0]}</b></p></div>`;
+  const sp=$('#sp'),cl=sp.querySelector('.cl'),btns=[...sp.querySelectorAll('.sn')];
+  const arm=()=>{clearTimeout(idle);idle=later(()=>{if(!done&&btns[k])btns[k].classList.add('hl')},5000)};
+  sp.onclick=e=>{const b=e.target.closest('.sn');if(!b||done)return;const i=+b.dataset.i;if(i<k)return;
+    if(i==k){b.classList.remove('hl');b.classList.add('ok');
+      if(k>0){const a=pts[k-1],c=pts[k];cl.insertAdjacentHTML('beforeend',`<line class="dr" pathLength="1" x1="${a.x*100}" y1="${a.y*100}" x2="${c.x*100}" y2="${c.y*100}" vector-effect="non-scaling-stroke"/>`)}
+      sfx.step(k%10);const[x,y]=center(b);burst(x,y,8,['#ffd23f','#fff','#9fe7ff']);k++;hud();
+      if(k==N){done=true;const s=Math.max(50,Math.round(N*15+Math.max(0,(N*3-elapsed(t0))*8)-errs*20));setScore(s);sp.classList.add('won');sp.insertAdjacentHTML('beforeend','<i class="shoot"></i>');$('#hint').textContent=tx('Sternbild fertig!','Созвездие готово!');
+        later(()=>{const[cx,cy]=center(sp);burst(cx,cy,60,['#ffd23f','#fff','#9fe7ff','#ff9ecb']);sfx.win()},400);later(()=>finish(s),2300)}
+      else{$('#hint').innerHTML=`${tx('Weiter mit','Дальше')} <b>${seq[k]}</b>`;arm()}}
+    else{errs++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sfx.bad();buzz(50)}};
+  every(()=>{if(!done)hud()},1000);hud();arm()}
+
+const PLAN=[
+ {id:'merkur',de:'Merkur',ru:'Меркурий',d:4879,bg:'radial-gradient(circle at 35% 30%,#f3efe8,#aaa39a 50%,#5b5650)',fde:'Merkur: Ein Jahr dauert dort nur 88 Tage.',fru:'Меркурий: год там длится всего 88 дней.'},
+ {id:'venus',de:'Venus',ru:'Венера',d:12104,bg:'radial-gradient(circle at 35% 30%,#fff3cf,#eab86a 50%,#a5682a)',fde:'Venus: der heißeste Planet – über 460 °C!',fru:'Венера: самая горячая планета — больше 460 °C!'},
+ {id:'erde',de:'Erde',ru:'Земля',d:12742,bg:'radial-gradient(circle at 62% 38%,#4fb36a 0 13%,transparent 14%),radial-gradient(circle at 32% 64%,#4fb36a 0 11%,transparent 12%),radial-gradient(circle at 50% 6%,#fff 0 9%,transparent 10%),radial-gradient(circle at 35% 30%,#bfe9ff,#3f8fe0 45%,#16408a)',fde:'Erde: der einzige Planet, auf dem wir Leben kennen.',fru:'Земля: единственная планета, где мы знаем жизнь.'},
+ {id:'mars',de:'Mars',ru:'Марс',d:6779,bg:'radial-gradient(circle at 35% 30%,#ffbf9b,#d8582c 50%,#7a2a12)',fde:'Mars: Dort steht der höchste Vulkan, der Olympus Mons.',fru:'Марс: здесь самый высокий вулкан — гора Олимп.'},
+ {id:'jupiter',de:'Jupiter',ru:'Юпитер',d:139820,bg:'radial-gradient(circle at 66% 62%,#c8553a 0 9%,transparent 10%),repeating-linear-gradient(0deg,#d9b38c 0 9%,#f3dfc4 9% 16%,#b98058 16% 22%,#ead2b0 22% 28%)',fde:'Jupiter: Über 1300 Erden würden hineinpassen.',fru:'Юпитер: в него поместилось бы больше 1300 Земель.'},
+ {id:'saturn',de:'Saturn',ru:'Сатурн',d:116460,bg:'repeating-linear-gradient(0deg,#e7cf94 0 11%,#f6e8c3 11% 19%,#d9b878 19% 24%)',fde:'Saturn: so leicht, dass er in Wasser schwimmen würde.',fru:'Сатурн: он такой лёгкий, что плавал бы в воде.'},
+ {id:'uranus',de:'Uranus',ru:'Уран',d:50724,bg:'radial-gradient(circle at 35% 30%,#effffe,#93e4ea 45%,#3c97a6)',fde:'Uranus: Er rollt quasi auf der Seite liegend um die Sonne.',fru:'Уран: он вращается вокруг Солнца, будто лёжа на боку.'},
+ {id:'neptun',de:'Neptun',ru:'Нептун',d:49244,bg:'radial-gradient(circle at 35% 30%,#c3d2ff,#3f66e6 50%,#1a2780)',fde:'Neptun: Dort wehen die schnellsten Winde – über 2000 km/h.',fru:'Нептун: здесь самые быстрые ветры — больше 2000 км/ч.'}];
+const PQ=[
+ ['Welcher Planet ist der Sonne am nächsten?','Какая планета ближе всех к Солнцу?','merkur'],
+ ['Welcher ist der größte Planet?','Какая планета самая большая?','jupiter'],
+ ['Welcher Planet hat die auffälligsten Ringe?','У какой планеты самые заметные кольца?','saturn'],
+ ['Welcher Planet wird „Roter Planet“ genannt?','Какую планету называют «Красной планетой»?','mars'],
+ ['Auf welchem Planeten leben wir?','На какой планете мы живём?','erde'],
+ ['Welcher ist der heißeste Planet?','Какая планета самая горячая?','venus'],
+ ['Welcher Planet ist am weitesten von der Sonne entfernt?','Какая планета дальше всех от Солнца?','neptun'],
+ ['Welcher Planet dreht sich wie auf der Seite liegend um die Sonne?','Какая планета вращается вокруг Солнца, будто лёжа на боку?','uranus'],
+ ['Auf welchem Planeten steht der riesige Vulkan Olympus Mons?','На какой планете находится огромный вулкан Олимп?','mars'],
+ ['Welcher Planet hat einen riesigen Sturm, den „Großen Roten Fleck“?','У какой планеты есть гигантский шторм — Большое красное пятно?','jupiter'],
+ ['Auf welchem Planeten dauert ein Tag länger als ein Jahr?','На какой планете сутки длиннее года?','venus'],
+ ['Welcher ist der kleinste Planet?','Какая планета самая маленькая?','merkur'],
+ ['Welcher Planet hat den großen Mond Titan?','У какой планеты есть большой спутник Титан?','saturn'],
+ ['Auf welchem Planeten wehen die schnellsten Winde?','На какой планете самые быстрые ветры?','neptun'],
+ ['Welcher Planet hat genau einen Mond?','У какой планеты ровно один спутник?','erde'],
+ ['Welcher Planet ist so leicht, dass er in Wasser schwimmen würde?','Какая планета такая лёгкая, что плавала бы в воде?','saturn'],
+ ['Welcher blaugrüne Planet wurde 1781 entdeckt?','Какую голубовато-зелёную планету открыли в 1781 году?','uranus']];
+const pn=p=>LANG=='ru'?p.ru:p.de;
+const planetHtml=(p,s)=>`<i class="pl ${p.id}" style="--s:${s}px;background:${p.bg}"></i>`;
+function startPlaneten(m){
+  cur.lastMode=m;if(m==2)return planetQuiz();
+  const order=m==0?PLAN.slice():PLAN.slice().sort((a,b)=>a.d-b.d),sz=p=>Math.round(15+23*Math.pow(p.d/139820,.45));
+  let k=0,errs=0,done=false;const t0=performance.now();
+  const hud=()=>aux.innerHTML=`<span class="pill">${k}/8</span><span class="pill">${tx('Fehler','Ошибки')} ${errs}</span>`;
+  stage.innerHTML=`<div class="wrapq"><div class="ostrip">${starfield()}${m==0?'<i class="sun"></i>':`<span class="szl">${tx('klein','мал.')}</span>`}${order.map((p,i)=>`<div class="slot"><span class="sl-n">${i+1}</span></div>`).join('')}${m==1?`<span class="szl">${tx('groß','бол.')}</span>`:''}</div>
+    <p class="fact" id="fact">${m==0?tx('Tippe die Planeten von der Sonne aus nach außen an.','Нажимай планеты по порядку от Солнца.'):tx('Tippe die Planeten vom kleinsten zum größten an.','Нажимай планеты от самой маленькой к самой большой.')}</p>
+    <div class="tray">${shuffle(PLAN.slice()).map((p,i)=>`<button class="pb" data-p="${p.id}" style="animation-delay:${i*.05}s">${planetHtml(p,50)}<span>${pn(p)}</span></button>`).join('')}</div></div>`;
+  const slots=[...stage.querySelectorAll('.slot')],fact=$('#fact');
+  stage.querySelector('.tray').onclick=e=>{const b=e.target.closest('.pb');if(!b||done||b.classList.contains('gone'))return;const p=PLAN.find(x=>x.id==b.dataset.p);
+    if(p.id==order[k].id){b.classList.add('gone');slots[k].insertAdjacentHTML('afterbegin',planetHtml(p,sz(p)));slots[k].classList.add('in');
+      fact.textContent=LANG=='ru'?p.fru:p.fde;fact.classList.remove('pop');void fact.offsetWidth;fact.classList.add('pop');
+      sfx.step(k);const[x,y]=center(slots[k]);burst(x,y,14,['#ffd23f','#fff','#9fe7ff']);k++;setScore(Math.max(0,k*40-errs*15));hud();
+      if(k==8){done=true;const s=Math.max(50,320-errs*15+Math.max(0,200-elapsed(t0)*3));setScore(s);later(()=>{const[cx,cy]=center(stage.querySelector('.ostrip'));burst(cx,cy,60,['#ffd23f','#fff','#9fe7ff','#ff9ecb']);sfx.win()},500);later(()=>finish(s),2800)}}
+    else{errs++;hud();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sfx.bad();buzz(60)}};
+  hud()}
+function planetQuiz(){
+  const Q=shuffle(PQ.slice()).slice(0,10);let qi=0,streak=0;
+  function next(){
+    if(qi>=Q.length){finish(score);return}
+    const q=Q[qi],ans=PLAN.find(p=>p.id==q[2]),opts=shuffle([ans,...shuffle(PLAN.filter(p=>p!=ans)).slice(0,3)]);
+    aux.innerHTML=`<span class="pill">${qi+1}/${Q.length}</span><span class="pill">${tx('Serie','Серия')} ${streak}</span>`;
+    stage.innerHTML=`<div class="wrapq"><div class="qcard">${starfield()}<span>${q[LANG=='ru'?1:0]}</span></div><div class="qopts">${opts.map((p,i)=>`<button class="pb" data-p="${p.id}" style="animation-delay:${i*.06}s">${planetHtml(p,58)}<span>${pn(p)}</span></button>`).join('')}</div></div>`;
+    let done=false;stage.querySelector('.qopts').onclick=e=>{const b=e.target.closest('.pb');if(!b||done)return;done=true;const ok=b.dataset.p==ans.id;
+      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);floatText('+'+pts,x,y,'#ffd23f');burst(x,y,16,['#ffd23f','#fff','#9fe7ff']);sfx.ok()}
+      else{streak=0;b.classList.add('bad');stage.querySelector(`.qopts [data-p="${ans.id}"]`).classList.add('good');sfx.bad();buzz(60)}
+      qi++;later(next,ok?850:1600)}}
+  next()}
 /* ---------- Tic-Tac-Toe ---------- */
 function startTTT(m){
   cur.lastMode=m;const ai=m<3,R=5,LV=[.3,.75,1][m],PTS=[[60,15],[90,30],[150,80]][m]||[0,0];
@@ -1308,7 +1436,9 @@ code:[['Der Computer hat 4 Farben versteckt. Tippe unten 4 Farben an und dann au
 hanoi:[['Tippe einen Stab an – die oberste Scheibe hebt sich.','Tippe dann einen anderen Stab an, um sie dort abzulegen. Nie eine große auf eine kleine Scheibe!','Ziel: der ganze Turm auf dem rechten Stab. Tipp: Die kleinste Scheibe wandert immer reihum.'],['Нажми на стержень — верхний диск поднимется.','Потом нажми на другой стержень, чтобы положить его туда. Нельзя класть большой диск на маленький!','Цель: вся башня на правом стержне. Совет: самый маленький диск всё время ходит по кругу.']],
 salat:[['Die Buchstaben eines Wortes sind durcheinander. Der Hinweis oben verrät, was gesucht ist.','Tippe die Buchstaben in der richtigen Reihenfolge an. Tippst du ein oberes Feld an, kommt der Buchstabe zurück.','Kennst du ein Wort nicht, tippe auf „Überspringen“.'],['Буквы слова перепутаны. Подсказка вверху говорит, какое слово нужно собрать.','Нажимай буквы в правильном порядке. Нажатие на верхнюю клетку возвращает букву.','Не знаешь слово — нажми «Пропустить».']],
 taucher:[['Ein Wort ist versteckt – du siehst nur Striche für die Buchstaben.','Tippe Buchstaben auf der Tastatur. Richtige erscheinen im Wort, falsche kosten eine Luftblase.','Tipp: Fang mit häufigen Buchstaben an, zum Beispiel E, N, R, A. Ab 3 übrigen Blasen gibt es einen Hinweis.'],['Слово спрятано — видны только чёрточки для букв.','Нажимай буквы на клавиатуре. Верные появятся в слове, неверные стоят пузырька воздуха.','Совет: начни с частых букв, например О, Е, А, И. Когда останется 3 пузырька, появится подсказка.']],
-ttt:[['Du bist ✕, der Computer ist ◯. Ihr setzt abwechselnd.','Wer zuerst drei in einer Reihe hat – waagerecht, senkrecht oder schräg –, gewinnt.','Tipp: Die Mitte ist stark! Und pass auf, dass du den Computer rechtzeitig blockierst.'],['Ты — ✕, компьютер — ◯. Ходите по очереди.','Кто первым выставит три в ряд — по горизонтали, вертикали или диагонали, — тот победил.','Совет: центр — сильная клетка! И не забывай вовремя блокировать компьютер.']]};
+ttt:[['Du bist ✕, der Computer ist ◯. Ihr setzt abwechselnd.','Wer zuerst drei in einer Reihe hat – waagerecht, senkrecht oder schräg –, gewinnt.','Tipp: Die Mitte ist stark! Und pass auf, dass du den Computer rechtzeitig blockierst.'],['Ты — ✕, компьютер — ◯. Ходите по очереди.','Кто первым выставит три в ряд — по горизонтали, вертикали или диагонали, — тот победил.','Совет: центр — сильная клетка! И не забывай вовремя блокировать компьютер.']],
+sterne:[['Tippe die Sterne der Reihe nach an: 1, 2, 3 … – zwischen ihnen entsteht eine leuchtende Linie.','Ein falscher Stern blinkt rot. Findest du den nächsten nicht, leuchtet er nach ein paar Sekunden auf.','Im Mix-Modus wechselst du ab: 1, A, 2, B, 3, C … – das ist echtes Gehirntraining!'],['Нажимай звёзды по порядку: 1, 2, 3 … — между ними появится светящаяся линия.','Неверная звезда мигает красным. Если не можешь найти следующую, через несколько секунд она подсветится.','В режиме «Микс» чередуй: 1, А, 2, Б, 3, В … — настоящая тренировка мозга!']],
+planeten:[['Unten liegen die 8 Planeten durcheinander, oben warten ihre Plätze.','Tippe sie in der richtigen Reihenfolge an – dann fliegen sie auf ihren Platz. Zu jedem gibt es einen Fakt.','Merksatz: „Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel“ – Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun.'],['Внизу перемешаны 8 планет, наверху ждут их места.','Нажимай их в правильном порядке — они полетят на свои места. О каждой есть интересный факт.','Подсказка: Земля — третья от Солнца, а за Марсом начинаются газовые гиганты: Юпитер, Сатурн, Уран, Нептун.']]};
 const MASCOT='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="mascg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6ff"/><stop offset="1" stop-color="#b4a3cf"/></radialGradient></defs><circle cx="24" cy="25" r="20" fill="url(#mascg)"/><ellipse cx="17" cy="15" rx="5" ry="3" fill="#fff" opacity=".9" transform="rotate(-25 17 15)"/><circle cx="18" cy="25" r="2.6" fill="#173a44"/><circle cx="30" cy="25" r="2.6" fill="#173a44"/><path d="M19 31q5 4 10 0" stroke="#173a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/><circle cx="34.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/></svg>';
 let PRACT=false,tk=0;
 function coach(){const c=$('#coach');if(!PRACT||!cur){c.hidden=true;return}c.hidden=false;const st=TUT[cur.id][LANG=='ru'?1:0];
@@ -1319,7 +1449,7 @@ function startPractice(g){stopAll();PRACT=true;tk=0;combo=0;const pr=store.get('
   resetHud();$('#bar').style.visibility='hidden';stage.innerHTML='';coach();sfx.go();g.start(g.modes?g.modes[0].v:0)}
 /* ---------- Ablauf ---------- */
 function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden=v!='game';scrollTo(0,0);el.classList.remove('scr-in');void el.offsetWidth;el.classList.add('scr-in');if(!calm)for(let i=0;i<14;i++)parts.push({x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*.5,vy:-3-Math.random()*4,life:1,c:'#dffcff',r:2+Math.random()*5,rot:0,k:3})}
-const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
+const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 function renderHome(){
@@ -1380,7 +1510,9 @@ code:{n:'Взломщик кода',d:'Разгадай тайный код из
 hanoi:{n:'Ханойская башня',d:'Знаменитая башня из дисков',h:'Перенеси всю башню на правый стержень. Нажми на стержень, чтобы взять верхний диск, и на другой, чтобы положить его. Нельзя класть больший диск на меньший!',m:['4 диска','5 дисков','6 дисков']},
 salat:{n:'Анаграммы',d:'Собери слово из букв',h:'Буквы слова перепутались. Нажимай на них в правильном порядке — поможет подсказка. 90 секунд, серии дают бонус.'},
 taucher:{n:'Слово-водолаз',d:'Угадай слово, пока есть воздух',h:'Угадывай слово по буквам. Каждая неверная буква стоит пузырька воздуха — у тебя их 7. Когда останется 3, появится подсказка. Сколько слов ты отгадаешь?'},
-ttt:{n:'Крестики-нолики',d:'Три в ряд',h:'Классика: кто первым выставит три знака в ряд — по горизонтали, вертикали или диагонали, — тот и победил. Против компьютера играешь 5 раундов. Сможешь сыграть вничью с «Непобедимым»?',m:['Компьютер · легко','Компьютер · средне','Компьютер · непобедимый','2 игрока · один телефон']}};
+ttt:{n:'Крестики-нолики',d:'Три в ряд',h:'Классика: кто первым выставит три знака в ряд — по горизонтали, вертикали или диагонали, — тот и победил. Против компьютера играешь 5 раундов. Сможешь сыграть вничью с «Непобедимым»?',m:['Компьютер · легко','Компьютер · средне','Компьютер · непобедимый','2 игрока · один телефон']},
+sterne:{n:'Звёздный путь',d:'Соедини числа и буквы',h:'На небе звёзды с числами или буквами. Нажимай их по порядку — так получится созвездие. В режиме «Микс» по очереди: 1, А, 2, Б, 3, В … Как можно быстрее!',m:['Числа 1–20','Буквы А–Ф','Микс 1–А–2–Б …']},
+planeten:{n:'Планеты',d:'Порядок и викторина о Солнечной системе',h:'Расставь 8 планет по порядку — от Солнца или по размеру. О каждой планете есть интересный факт. Или проверь знания в викторине!',m:['По порядку от Солнца','По размеру','Викторина о планетах']}};
 function applyGameLang(){GAMES.forEach(g=>{g.de=g.de||{n:g.name,d:g.desc,h:g.how,m:(g.modes||[]).map(m=>m.label)};const s=LANG=='ru'?RU_G[g.id]:g.de;g.name=s.n;g.desc=s.d;g.how=s.h;(g.modes||[]).forEach((m,i)=>m.label=(s.m||g.de.m)[i])})}
 const THEMES_RU={
 'Море':[['КИТ','Самое большое животное океана'],['АКУЛА','Хищная рыба с острыми зубами'],['МЕДУЗА','Прозрачная и жгучая'],['КРАБ','Ходит боком'],['РАКУШКА','Домик моллюска на берегу'],['ЖЕМЧУГ','Сокровище из раковины'],['КОРАЛЛ','Строит рифы'],['ДЕЛЬФИН','Умное морское млекопитающее'],['ВОЛНА','Набегает на берег'],['ПЛЯЖ','Песок у моря'],['ОСТРОВ','Суша, окружённая водой'],['ЯКОРЬ','Держит корабль на месте'],['ПАРУС','Ловит ветер'],['ТЮЛЕНЬ','Отдыхает на льдинах'],['ЧАЙКА','Крикливая морская птица'],['ОСЬМИНОГ','У него восемь щупалец'],['ПОРТ','Здесь швартуются корабли'],['РИФ','Подводная гряда'],['МАЯК','Светит кораблям ночью'],['ПРИЛИВ','Вода поднимается у берега'],['КАЛЬМАР','У него десять щупалец']],
@@ -1392,7 +1524,7 @@ const THEMES_RU={
 const TH=()=>LANG=='ru'?THEMES_RU:THEMES;
 const KB=()=>LANG=='ru'?['ЙЦУКЕНГШЩЗХЪ','ФЫВАПРОЛДЖЭ','ЯЧСМИТЬБЮ']:['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'];
 const letter=k=>{k=k.toUpperCase();if(LANG=='ru'){if(k=='Ё')k='Е';return/^[А-Я]$/.test(k)?k:null}return/^[A-ZÄÖÜ]$/.test(k)?k:null};
-const CATN={Alle:'Все',Logik:'Логика','Gedächtnis':'Память','Wörter':'Слова',Tempo:'Скорость'};
+const CATN={Alle:'Все',Logik:'Логика','Gedächtnis':'Память','Wörter':'Слова',Tempo:'Скорость',Weltall:'Космос'};
 const STAT={sub:['Gehirnjogging am Meeresgrund','Тренировка мозга на морском дне'],lv:['Gehirn-Level','Уровень мозга'],pk:['Punkte','Очки'],sp:['Spiele','Игры'],st:['Sterne','Звёзды'],ft:['Rekorde bleiben in diesem Browser gespeichert.','Рекорды сохраняются в этом браузере.'],ag:['Nochmal spielen','Играть ещё раз'],mn:['Zum Menü','В меню']};
 function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tx(...STAT[el.dataset.t]));document.querySelectorAll('.lang').forEach(b=>b.textContent=LANG=='ru'?'RU':'DE')}
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{LANG=LANG=='ru'?'de':'ru';store.set('lang',LANG);applyGameLang();applyStatic();renderHome();sfx.bubble(true)});
