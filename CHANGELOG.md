@@ -1,0 +1,67 @@
+# Änderungen
+
+Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
+
+
+## Version 2.2.0 – 03.12.2026
+
+- Neue Kategorie „Weltall“
+- Sternenpfad: Sterne mit Zahlen, Buchstaben oder im Mix (1–A–2–B …) zu Sternbildern verbinden
+- Planeten: nach Abstand zur Sonne oder Größe ordnen, mit Fakten zu jedem Planeten
+- Planeten-Quiz mit 17 Fragen
+- Versionsanzeige und „Was ist neu?“
+
+## Version 2.1.0 – 02.12.2026
+
+- Echtes Wasser im Hintergrund mit Lichtnetz und Lichtstrahlen
+- Detaillierte Fische (u. a. Clownfisch und Doktorfisch) und ein Mantarochen
+- Muschel auf einem Korallenriff
+- Glänzende App-Icons und Milchglas-Karten
+
+## Version 2.0.0 – 02.12.2026
+
+- Großes Grafik-Update: Fische, Quallen, Plankton, Lichtstrahlen
+- Wasserwellen beim Antippen, leuchtendes Konfetti, Feuerwerk bei Rekorden
+- Neue Muschel auf der Startseite, Glanz-Animationen
+
+## Version 1.9.0 – 02.12.2026
+
+- Übungsrunde für jedes Spiel – mit Schritt-für-Schritt-Tipps, ohne Zeitdruck
+
+## Version 1.8.0 – 02.12.2026
+
+- Kreuzworträtsel: Hilfe-Menü (Buchstabe, Wort, Fehler finden, auflösen)
+- Wörtersuche: Bonuspunkte für versteckte Extra-Wörter
+
+## Version 1.7.0 – 02.12.2026
+
+- Tic-Tac-Toe gegen den Computer (3 Stufen) oder zu zweit
+
+## Version 1.6.0 – 02.12.2026
+
+- Russische Sprache mit eigenen Wortlisten und kyrillischer Tastatur
+
+## Version 1.5.0 – 02.12.2026
+
+- 8 neue Rätsel: Sudoku, 2048, Nonogramm, Memory, Code-Knacker, Türme von Hanoi, Buchstabensalat, Wort-Taucher
+- Kategorien auf der Startseite
+
+## Version 1.4.0 – 02.12.2026
+
+- Kreuzworträtsel und Wörtersuche
+
+## Version 1.3.0 – 02.12.2026
+
+- Eigenes App-Icon, Start vom Home-Bildschirm im Vollbild
+
+## Version 1.2.0 – 02.12.2026
+
+- Neue Klänge und ruhige Unterwasser-Musik
+
+## Version 1.1.0 – 01.12.2026
+
+- 5 neue Spiele: Zahlenfolge, Blitz-Zählen, Wer ist anders?, Muschel-Melodie, Quallen-Licht
+
+## Version 1.0.0 – 01.12.2026
+
+- Erste Version mit 4 Spielen: Muster-Blick, Kopfrechnen, Farbwort, Schiebe-Rätsel

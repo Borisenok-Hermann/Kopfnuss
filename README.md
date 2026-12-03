@@ -1,5 +1,7 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
+**Aktuelle Version: 2.2.0** · [Alle Änderungen](CHANGELOG.md)
+
 Ein Denkspiel im Browser mit 22 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 Sprachen: **Deutsch** und **Russisch** (Knopf oben links auf der Startseite). In der russischen Version haben Kreuzworträtsel, Wörtersuche, Buchstabensalat und Wort-Taucher eigene russische Wörter und eine kyrillische Tastatur.

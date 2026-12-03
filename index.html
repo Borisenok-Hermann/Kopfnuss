@@ -424,6 +424,16 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 .qcard span{position:relative}
 .qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,420px)}
 .qopts .pb{font-size:15px;padding:16px 6px 12px}
+#nw{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:20px;background:rgba(2,16,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s}
+.modal.news::before{display:none}
+.nl{max-height:58vh;overflow:auto;text-align:left;margin:12px 0 16px;display:grid;gap:10px;overscroll-behavior:contain}
+.nv{padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.nv.cur{border-color:var(--sun);background:rgba(255,210,63,.1)}
+.nh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nh b{font:600 17px Fredoka,Nunito,sans-serif}
+.nh small{margin-left:auto;color:var(--mut);font-weight:700;font-size:13px}
+.nb{font-size:11px;font-weight:800;background:var(--sun);color:#3a2a05;padding:2px 8px;border-radius:99px}
+.nv ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.45;color:var(--ink)}
+.ver{background:none;color:var(--mut);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 10px}
 @media (prefers-reduced-motion:reduce){.rays,.rays2,.spots,.shell *,.card::before,.btn::after,.card .ic,.weed{animation:none!important}*{transition-duration:.01s!important}}
 </style>
 </head>
@@ -528,6 +538,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
   <div class="tabs" id="tabs"></div>
   <div id="cards"></div>
   <p class="foot" data-t="ft">Rekorde bleiben in diesem Browser gespeichert.</p>
+  <p class="foot" style="margin-top:4px"><button class="ver" id="ver"></button></p>
 </section>
 
 <section id="game" hidden>
@@ -546,6 +557,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
   <p id="rec"></p>
   <div class="row"><button class="btn" id="again" data-t="ag">Nochmal spielen</button><button class="btn ghost" id="menu" data-t="mn">Zum Menü</button></div>
 </div></div>
+<div id="nw" hidden><div class="modal news" role="dialog"><h3 id="nwt"></h3><div class="nl"></div><button class="btn" id="nwc"></button></div></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -1451,6 +1463,26 @@ function startPractice(g){stopAll();PRACT=true;tk=0;combo=0;const pr=store.get('
 function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden=v!='game';scrollTo(0,0);el.classList.remove('scr-in');void el.offsetWidth;el.classList.add('scr-in');if(!calm)for(let i=0;i<14;i++)parts.push({x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*.5,vy:-3-Math.random()*4,life:1,c:'#dffcff',r:2+Math.random()*5,rot:0,k:3})}
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
+/* ---------- Version & Neuigkeiten ---------- */
+const VERSION='2.2.0';
+const CHANGES=[
+{v:'2.2.0',d:'03.12.2026',de:['Neue Kategorie „Weltall“','Sternenpfad: Sterne mit Zahlen, Buchstaben oder im Mix (1–A–2–B …) zu Sternbildern verbinden','Planeten: nach Abstand zur Sonne oder Größe ordnen, mit Fakten zu jedem Planeten','Planeten-Quiz mit 17 Fragen','Versionsanzeige und „Was ist neu?“'],ru:['Новая категория «Космос»','Звёздный путь: соединяй звёзды с числами, буквами или вперемешку (1–А–2–Б …) в созвездия','Планеты: расставь по порядку от Солнца или по размеру, с фактами о каждой планете','Викторина о планетах — 17 вопросов','Номер версии и «Что нового?»']},
+{v:'2.1.0',d:'02.12.2026',de:['Echtes Wasser im Hintergrund mit Lichtnetz und Lichtstrahlen','Detaillierte Fische (u. a. Clownfisch und Doktorfisch) und ein Mantarochen','Muschel auf einem Korallenriff','Glänzende App-Icons und Milchglas-Karten'],ru:['Настоящая вода на фоне — с бликами и лучами света','Подробные рыбки (в том числе рыба-клоун) и скат-манта','Ракушка на коралловом рифе','Блестящие значки и карточки из матового стекла']},
+{v:'2.0.0',d:'02.12.2026',de:['Großes Grafik-Update: Fische, Quallen, Plankton, Lichtstrahlen','Wasserwellen beim Antippen, leuchtendes Konfetti, Feuerwerk bei Rekorden','Neue Muschel auf der Startseite, Glanz-Animationen'],ru:['Большое обновление графики: рыбки, медузы, планктон, лучи света','Круги на воде при нажатии, светящееся конфетти, салют за рекорды','Новая ракушка на главном экране, блестящие анимации']},
+{v:'1.9.0',d:'02.12.2026',de:['Übungsrunde für jedes Spiel – mit Schritt-für-Schritt-Tipps, ohne Zeitdruck'],ru:['Тренировка для каждой игры — с подсказками шаг за шагом и без ограничения времени']},
+{v:'1.8.0',d:'02.12.2026',de:['Kreuzworträtsel: Hilfe-Menü (Buchstabe, Wort, Fehler finden, auflösen)','Wörtersuche: Bonuspunkte für versteckte Extra-Wörter'],ru:['Кроссворд: меню помощи (буква, слово, поиск ошибок, ответ)','Поиск слов: бонусные очки за спрятанные дополнительные слова']},
+{v:'1.7.0',d:'02.12.2026',de:['Tic-Tac-Toe gegen den Computer (3 Stufen) oder zu zweit'],ru:['Крестики-нолики против компьютера (3 уровня) или вдвоём']},
+{v:'1.6.0',d:'02.12.2026',de:['Russische Sprache mit eigenen Wortlisten und kyrillischer Tastatur'],ru:['Русский язык — со своими словами и кириллической клавиатурой']},
+{v:'1.5.0',d:'02.12.2026',de:['8 neue Rätsel: Sudoku, 2048, Nonogramm, Memory, Code-Knacker, Türme von Hanoi, Buchstabensalat, Wort-Taucher','Kategorien auf der Startseite'],ru:['8 новых головоломок: судоку, 2048, японский кроссворд, мемори, взломщик кода, Ханойская башня, анаграммы, слово-водолаз','Категории на главном экране']},
+{v:'1.4.0',d:'02.12.2026',de:['Kreuzworträtsel und Wörtersuche'],ru:['Кроссворд и поиск слов']},
+{v:'1.3.0',d:'02.12.2026',de:['Eigenes App-Icon, Start vom Home-Bildschirm im Vollbild'],ru:['Свой значок приложения, запуск с домашнего экрана на весь экран']},
+{v:'1.2.0',d:'02.12.2026',de:['Neue Klänge und ruhige Unterwasser-Musik'],ru:['Новые звуки и спокойная подводная музыка']},
+{v:'1.1.0',d:'01.12.2026',de:['5 neue Spiele: Zahlenfolge, Blitz-Zählen, Wer ist anders?, Muschel-Melodie, Quallen-Licht'],ru:['5 новых игр: числовой ряд, быстрый счёт, найди отличие, мелодия ракушек, огоньки медуз']},
+{v:'1.0.0',d:'01.12.2026',de:['Erste Version mit 4 Spielen: Muster-Blick, Kopfrechnen, Farbwort, Schiebe-Rätsel'],ru:['Первая версия с 4 играми: узор-память, счёт в уме, цвет или слово, пятнашки']}];
+function showNews(){const nw=$('#nw');$('#nwt').textContent=tx('Was ist neu?','Что нового?');$('#nwc').textContent=tx('Schließen','Закрыть');
+  nw.querySelector('.nl').innerHTML=CHANGES.map((c,i)=>`<div class="nv${i==0?' cur':''}"><div class="nh"><b>Version ${c.v}</b>${i==0?`<span class="nb">${tx('NEU','НОВОЕ')}</span>`:''}<small>${c.d}</small></div><ul>${c[LANG=='ru'?'ru':'de'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  nw.hidden=false;nw.querySelector('.nl').scrollTop=0;sfx.shimmer()}
+$('#ver').onclick=showNews;$('#nwc').onclick=()=>{$('#nw').hidden=true;sfx.bubble(true)};$('#nw').onclick=e=>{if(e.target.id=='nw')$('#nw').hidden=true};
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 function renderHome(){
   const best=store.get('best',{}),total=store.get('total',0),played=store.get('played',0);
@@ -1458,6 +1490,7 @@ function renderHome(){
   const lvl=Math.floor(Math.sqrt(total/150))+1,lo=150*(lvl-1)**2,hi=150*lvl**2;
   $('#lvl').textContent=lvl;$('#lvlnext').textContent=tx(`Noch ${(hi-total).toLocaleString('de-DE')} Punkte bis Level ${lvl+1}`,`Ещё ${(hi-total).toLocaleString('ru-RU')} ${plural(hi-total,['очко','очка','очков'])} до уровня ${lvl+1}`);
   requestAnimationFrame(()=>$('#lvlbar').style.width=(total-lo)/(hi-lo)*100+'%');
+  $('#ver').textContent=`Version ${VERSION} · ${tx('Was ist neu?','Что нового?')}`;
   $('#st-total').textContent=total.toLocaleString(tx('de-DE','ru-RU'));$('#st-played').textContent=played;$('#st-stars').textContent=`${stars}/${GAMES.length*3}`;
   $('#tabs').innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c==tab?'on':''}">${tx(c,CATN[c])} <small>${c=='Alle'?GAMES.length:GAMES.filter(g=>g.cat==c).length}</small></button>`).join('');
   $('#cards').innerHTML=GAMES.filter(g=>tab=='Alle'||g.cat==tab).map((g,i)=>`<button class="card" data-id="${g.id}" style="--c:${g.col};--g:${lum(g.col)>.7?'#06232c':'#fff'};animation-delay:${i*.05}s;--sd:${(i*.7%7).toFixed(1)}s"><span class="ic">${g.icon}</span><b>${g.name}</b><span class="d">${g.desc}</span><span class="rec"><span class="mini">${starRow(starsFor(g,best[g.id]||0))}</span>${tx('Rekord','Рекорд')} ${best[g.id]||0}</span></button>`).join('');
@@ -1529,6 +1562,7 @@ const STAT={sub:['Gehirnjogging am Meeresgrund','Тренировка мозга
 function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tx(...STAT[el.dataset.t]));document.querySelectorAll('.lang').forEach(b=>b.textContent=LANG=='ru'?'RU':'DE')}
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{LANG=LANG=='ru'?'de':'ru';store.set('lang',LANG);applyGameLang();applyStatic();renderHome();sfx.bubble(true)});
 applyGameLang();applyStatic();renderHome();
+{const seen=store.get('ver',null);if(seen&&seen!=VERSION)setTimeout(showNews,1000);store.set('ver',VERSION)}
 }
 </script>
 </body>
