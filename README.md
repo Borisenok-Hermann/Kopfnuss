@@ -1,8 +1,8 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-**Aktuelle Version: 2.3.0** · [Alle Änderungen](CHANGELOG.md)
+**Aktuelle Version: 2.4.0** · [Alle Änderungen](CHANGELOG.md)
 
-Ein Denkspiel im Browser mit 22 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
+Ein Denkspiel im Browser mit 26 Mini-Spielen, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 Drei Designs zur Auswahl: **Tiefsee**, **Modern Hell** und **Modern Dunkel** (Farbpaletten-Knopf oben auf der Startseite).
 
@@ -36,6 +36,10 @@ Jedes Spiel hat eine **Übungsrunde**: ohne Zeitdruck und ohne Wertung, mit Schr
 | Tic-Tac-Toe | Gegen den Computer (leicht, mittel, unbesiegbar) oder zu zweit |
 | Sternenpfad | Sterne mit Zahlen/Buchstaben der Reihe nach verbinden (auch Mix 1–A–2–B) |
 | Planeten | Planeten nach Abstand oder Größe ordnen, mit Fakten – plus Planeten-Quiz |
+| Raketenstart | Rechnen gibt der Rakete Schub – bis zum Neptun |
+| Meteor-Buchstaben | Fallende Buchstaben-Meteore zu Weltraum-Wörtern fangen |
+| Planeten-Duell | Welcher Planet ist größer, kleiner, näher oder weiter weg? |
+| Summen-Sterne | Asteroiden zur Zielzahl zusammenrechnen |
 
 Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter, Tempo und Weltall.
 

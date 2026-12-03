@@ -3,6 +3,14 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.4.0 – 03.12.2026
+
+- 4 neue Weltall-Spiele
+- Raketenstart: Rechnen gibt der Rakete Schub – bis zum Neptun
+- Meteor-Buchstaben: fallende Buchstaben-Meteore zu Wörtern fangen
+- Planeten-Duell: Welcher ist größer, kleiner, näher oder weiter weg?
+- Summen-Sterne: Asteroiden zur Zielzahl zusammenrechnen
+
 ## Version 2.3.0 – 03.12.2026
 
 - Neu: Design wählen – oben auf der Startseite (Farbpalette)
