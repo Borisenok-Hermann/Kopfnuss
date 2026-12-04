@@ -544,6 +544,78 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
 .to b{display:block;font-size:16px}
 .to small{display:block;color:var(--mut);font-size:13px;font-weight:700;line-height:1.3}
 @media (prefers-reduced-motion:reduce){.mesh i,.mlogo *,.rays,.rays2,.spots,.shell *,.card::before,.btn::after,.card .ic,.weed{animation:none!important}*{transition-duration:.01s!important}}
+/* ---------- IQ-Test ---------- */
+.iqw{padding-bottom:10px}
+.iqtag{font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:10px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.iqq{width:min(100%,420px);display:grid;justify-items:center;gap:12px;animation:rise .35s both}
+.iqq>p{margin:0;text-align:center;font:600 19px/1.35 Fredoka,Nunito,sans-serif}
+.iqm{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(74vw,264px);padding:9px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.iqc{aspect-ratio:1;border-radius:13px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.iqc svg{width:88%;height:88%}
+.iqc.qm{border:2.5px dashed var(--c);font:700 30px Fredoka,Nunito,sans-serif;color:var(--c);animation:qm 1s ease-in-out infinite alternate}
+.iqshape{width:150px;padding:10px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.iqshape svg{display:block;width:100%}
+.iqopts{margin-top:18px;width:min(100%,400px)}
+.iqopts.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.iqo{min-height:64px;padding:8px;color:var(--ink)}
+.iqo svg{width:100%;max-width:84px;height:auto;display:block;pointer-events:none}
+.iqo.n{font-size:26px}.iqo.w{font-size:17px;font-family:Nunito,sans-serif;font-weight:800;line-height:1.15;padding:8px 6px;word-break:break-word;hyphens:auto}
+.iqo.pick{border-color:var(--c);box-shadow:0 0 0 3px var(--c);transform:scale(.96)}
+.iqskip{margin-top:14px;padding:8px 14px;color:var(--mut);font-weight:800;font-size:14px;background:none;border:none;text-decoration:underline;text-underline-offset:3px}
+.iqdots{display:flex;gap:3px;margin-top:12px;flex-wrap:wrap;justify-content:center;max-width:340px}
+.iqdots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s}
+.iqdots i.on{background:var(--c)}.iqdots i.now{background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent);animation:pop .3s}
+.iqlog{width:100%;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:17px;line-height:1.6;text-align:left}
+.iqeq{text-align:center;font:600 24px/1.7 Fredoka,Nunito,sans-serif}
+.iqeq .ask{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--c)}
+.iqs{font-style:normal;font-size:.95em}.iqs.s0{color:#ff7a59}.iqs.s1{color:#5fe0d0}.iqs.s2{color:#ffd23f}
+:where(html.t-light) .iqs.s1{color:#0d9488}:where(html.t-light) .iqs.s2{color:#d97706}
+.iqana{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font:700 clamp(18px,5.4vw,23px) Fredoka,Nunito,sans-serif}
+.iqana b{padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.iqana span{color:var(--mut)}
+.iqana b.qm{background:var(--c);color:#06232c;border-color:transparent;animation:qm 1s ease-in-out infinite alternate}
+.iqq .chips{gap:6px;flex-wrap:nowrap;width:100%;max-width:400px}.iqq .chip{min-width:0;flex:1 1 0;padding:9px 4px;font-size:clamp(17px,5.4vw,24px)}
+.iqexp{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:700;line-height:1.45;width:min(100%,420px);text-align:left;animation:rise .3s both}
+.iqexp b{color:var(--coral)}.iqexp.ok b{color:var(--aqua)}
+.iqnext{margin-top:14px}
+.iqres{gap:6px;animation:rise .4s both}
+.iqbig{display:grid;justify-items:center;gap:2px}
+.iqbig small{font-weight:800;color:var(--mut);font-size:15px}
+.iqbig b{font:700 92px/1 Fredoka,Nunito,sans-serif;background:linear-gradient(180deg,#fff3b0,var(--sun) 60%,#f0a500);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+:where(html.t-light) .iqbig b{filter:none}
+.iqbig span{font:600 21px Fredoka,Nunito,sans-serif;color:var(--c)}
+.iqbell{width:min(100%,360px);color:var(--ink);margin-top:6px;overflow:visible}
+.iqbell text{font-size:10px;font-weight:800;fill:var(--mut)}
+.iqbell .fa{fill:var(--c);opacity:.35;transform-origin:left;transform-box:fill-box;animation:iqgrow 1.4s cubic-bezier(.2,.8,.2,1) both}
+.iqbell .mk{animation:iqmk .5s 1.3s both}
+@keyframes iqgrow{from{transform:scaleX(0)}}
+@keyframes iqmk{from{opacity:0;transform:translateY(-10px)}}
+.iqpct{margin:4px 0 8px;font-weight:800;font-size:16px}
+.iqst{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px)}
+.iqst div{display:grid;justify-items:center;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.iqst b{font:700 24px Fredoka,Nunito,sans-serif}.iqst small{color:var(--mut);font-weight:800}
+.iqbars{display:grid;gap:9px;width:min(100%,360px);margin:12px 0 4px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.iqbar{display:grid;grid-template-columns:auto 1fr 34px;align-items:center;gap:10px;font-weight:800;font-size:13.5px}
+.iqbar>span{min-width:86px}
+.iqbar i{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.iqbar i b{display:block;height:100%;width:var(--w);border-radius:99px;background:var(--c);animation:iqgrow 1s .3s both;transform-origin:left}
+.iqbar small{text-align:right;color:var(--mut)}
+.iqhist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.iqhist small{width:100%;text-align:center;color:var(--mut);font-weight:800}
+.iqnote{max-width:360px;margin:8px 0 12px;font-size:13px;line-height:1.4;color:var(--mut);font-weight:700;text-align:center}
+.iqres .btn{width:min(100%,360px);margin-top:4px}
+.iqrv{gap:10px}
+.iqrv>.btn{width:min(100%,420px);min-width:0}
+.iqri{width:min(100%,420px);border-radius:18px;background:var(--card);border:1px solid var(--line);padding:4px 14px}
+.iqri summary{display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:800;cursor:pointer;list-style:none}
+.iqri summary::-webkit-details-marker{display:none}
+.iqri summary b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-size:13px}
+.iqri summary span{margin-left:auto;font-size:18px}
+.iqri.ok summary span{color:var(--aqua)}.iqri.no summary span{color:var(--coral)}
+.iqri .iqq{margin:4px auto 0;animation:none}
+.iqra{display:flex;justify-content:center;margin-top:12px}
+.iqra .opt{min-width:120px;max-width:160px;animation:none}
+.iqri .iqexp{margin:12px 0 10px;animation:none;width:100%}
 </style>
 </head>
 <body>
@@ -874,6 +946,9 @@ const starRow=n=>[0,1,2].map(i=>`<span class="${i<n?'on':''}">${STAR}</span>`).j
 /* ---------- Spiele ---------- */
 const COLS=[{n:'Rot',r:'Красный',c:'#ff5a5a'},{n:'Blau',r:'Синий',c:'#4aa3ff'},{n:'Grün',r:'Зелёный',c:'#46d27a'},{n:'Gelb',r:'Жёлтый',c:'#ffd23f'}];const cn=c=>LANG=='ru'?c.r:c.n;
 const GAMES=[
+{id:'iq',name:'IQ-Test',desc:'Wie schlau bist du? Mit IQ-Schätzung',col:'#f9a8d4',stars:[100,115,130],timed:true,
+ icon:'<svg viewBox="0 0 28 28"><path d="M14 2.5a11.5 11.5 0 1 1 0 23 11.5 11.5 0 0 1 0-23z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.2"/><text x="14" y="18.6" font-size="11.5" font-weight="900" text-anchor="middle" fill="currentColor" font-family="sans-serif">IQ</text></svg>',
+ how:'30 Aufgaben aus 5 Bereichen: Zahlenreihen, Muster, räumliches Denken, Logik und Sprache. Sie werden immer schwerer. Du hast 20 Minuten – überspringen ist erlaubt. Am Ende bekommst du einen geschätzten IQ-Wert. Nur zum Spaß, kein geeichter Test.',start(){startIQ()}},
 {id:'muster',name:'Muster-Blick',desc:'Merke dir die leuchtenden Felder',col:'#5fe0d0',stars:[150,450,900],timed:false,
  icon:'<svg viewBox="0 0 28 28"><g fill="currentColor"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="10.5" y="2" width="7" height="7" rx="2" opacity=".3"/><rect x="19" y="2" width="7" height="7" rx="2" opacity=".3"/><rect x="2" y="10.5" width="7" height="7" rx="2" opacity=".3"/><rect x="10.5" y="10.5" width="7" height="7" rx="2"/><rect x="19" y="10.5" width="7" height="7" rx="2" opacity=".3"/><rect x="2" y="19" width="7" height="7" rx="2" opacity=".3"/><rect x="10.5" y="19" width="7" height="7" rx="2" opacity=".3"/><rect x="19" y="19" width="7" height="7" rx="2"/></g></svg>',
  how:'Ein paar Felder leuchten kurz auf. Tippe danach genau diese Felder an. Jede Runde werden es mehr – und das Feld wächst. Du hast 3 Leben.'},
@@ -1001,7 +1076,7 @@ const GAMES=[
  icon:'<svg viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="6.5"/><path d="M14 2v4M14 22v4M2 14h4M22 14h4M5.5 5.5l2.8 2.8M19.7 19.7l2.8 2.8M5.5 22.5l2.8-2.8M19.7 8.3l2.8-2.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><text x="14" y="17.3" font-size="8.5" font-weight="800" text-anchor="middle" fill="#fde047" font-family="sans-serif">+</text></svg>',
  how:'In der Sonne steht eine Zielzahl. Tippe Asteroiden an, deren Zahlen zusammen genau die Zielzahl ergeben. Zu viel? Dann geht es von vorne los. 60 Sekunden.',start(){startSumme()}}
 ];
-const CAT={muster:'Gedächtnis',rechnen:'Tempo',farbe:'Tempo',schiebe:'Logik',folge:'Logik',zaehlen:'Tempo',anders:'Tempo',melodie:'Gedächtnis',licht:'Logik',kreuz:'Wörter',suche:'Wörter',sudoku:'Logik',p2048:'Logik',nono:'Logik',memo:'Gedächtnis',code:'Logik',hanoi:'Logik',salat:'Wörter',taucher:'Wörter',ttt:'Logik',sterne:'Weltall',planeten:'Weltall',rakete:'Weltall',meteor:'Weltall',duell:'Weltall',summe:'Weltall'};
+const CAT={iq:'Logik',muster:'Gedächtnis',rechnen:'Tempo',farbe:'Tempo',schiebe:'Logik',folge:'Logik',zaehlen:'Tempo',anders:'Tempo',melodie:'Gedächtnis',licht:'Logik',kreuz:'Wörter',suche:'Wörter',sudoku:'Logik',p2048:'Logik',nono:'Logik',memo:'Gedächtnis',code:'Logik',hanoi:'Logik',salat:'Wörter',taucher:'Wörter',ttt:'Logik',sterne:'Weltall',planeten:'Weltall',rakete:'Weltall',meteor:'Weltall',duell:'Weltall',summe:'Weltall'};
 GAMES.forEach(g=>g.cat=CAT[g.id]||'Logik');
 const clock=t0=>{const s=Math.floor((performance.now()-t0)/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 const elapsed=t0=>Math.floor((performance.now()-t0)/1000);
@@ -1551,7 +1626,7 @@ function quiz(T,gen){
   next();
 }
 
-GAMES[0].start=function(){
+GAMES.find(g=>g.id=='muster').start=function(){
   let lvl=1,lives=3;
   const hud=()=>aux.innerHTML=`<span class="pill">${tx('Runde','Раунд')} ${lvl}</span><span class="hearts">${[0,1,2].map(i=>`<i class="${i<lives?'':'off'}">${HEART}</i>`).join('')}</span>`;
   function round(){
@@ -1573,7 +1648,7 @@ GAMES[0].start=function(){
   round();
 };
 
-GAMES[1].start=function(){
+GAMES.find(g=>g.id=='rechnen').start=function(){
   let streak=0,correct=0;timed(60,()=>finish(score));
   function next(){
     const d=Math.min(1+Math.floor(correct/4),5),ops=['+','−'];if(d>=2)ops.push('×');if(d>=3)ops.push('÷');
@@ -1590,7 +1665,7 @@ GAMES[1].start=function(){
   next();
 };
 
-GAMES[2].start=function(){
+GAMES.find(g=>g.id=='farbe').start=function(){
   let streak=0,correct=0;timed(45,()=>finish(score));
   function next(){
     const w=pick(COLS),ink=Math.random()<.8?pick(COLS.filter(c=>c!=w)):w,rule=correct>=5&&Math.random()<.35?'wort':'farbe',ans=rule=='farbe'?ink:w;
@@ -1604,7 +1679,7 @@ GAMES[2].start=function(){
   next();
 };
 
-GAMES[3].start=function(n){
+GAMES.find(g=>g.id=='schiebe').start=function(n){
   cur.lastMode=n;const N=n*n;let bd=[...Array(N)].map((_,i)=>(i+1)%N),empty=N-1,moves=0,last=-1,done=false;const t0=performance.now();
   const neigh=e=>{const r=Math.floor(e/n),c=e%n,o=[];if(r>0)o.push(e-n);if(r<n-1)o.push(e+n);if(c>0)o.push(e-1);if(c<n-1)o.push(e+1);return o};
   const solved=()=>bd.every((t,i)=>i==N-1?t==0:t==i+1);
@@ -1629,8 +1704,233 @@ GAMES[3].start=function(n){
   };
 };
 
+/* ---------- IQ-Test ---------- */
+const IQCAT={zahl:['Zahlen','Числа'],muster:['Muster','Узоры'],raum:['Raum','Пространство'],logik:['Logik','Логика'],sprache:['Sprache','Язык']};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function iqNums(a,extra){const o=new Set([a]);for(const v of extra){if(o.size>=4)break;if(Number.isInteger(v)&&v>0&&v!=a)o.add(v)}let g=0;while(o.size<4&&g++<300){const v=a+pick([-1,1])*ri(1,Math.max(3,Math.ceil(a*.2)));if(v>0)o.add(v)}return[...o]}
+function iqPack(cat,d,q,opts,ans,e,cols){const o=shuffle(opts.map((h,i)=>({h,ok:i==0&&ans===undefined?1:h===ans?1:0})));return{cat,d,q,o:o.map(x=>String(x.h)),a:o.findIndex(x=>x.ok),e,cols:cols||2}}
+
+/* Zahlenreihen */
+function iqZahl(d){
+  const seq=(n,f)=>{const s=[];for(let i=0;i<n;i++)s.push(f(i,s));return s};
+  const L={
+   1:[()=>{const a=ri(1,15),k=ri(2,9);return[seq(6,i=>a+i*k),tx(`Immer +${k}.`,`Каждый раз +${k}.`)]},
+      ()=>{const a=ri(1,5);return[seq(6,i=>a*2**i),tx('Immer ×2.','Каждый раз ×2.')]}],
+   2:[()=>{const k=ri(3,9),a=ri(5*k+5,5*k+40);return[seq(6,i=>a-i*k),tx(`Immer −${k}.`,`Каждый раз −${k}.`)]},
+      ()=>{const a=ri(1,3);return[seq(6,i=>a*3**i),tx('Immer ×3.','Каждый раз ×3.')]},
+      ()=>{const a=ri(4,9),b=ri(1,3),t=ri(5,20);return[seq(6,(i,s)=>i?s[i-1]+(i%2?a:-b):t),tx(`Abwechselnd +${a} und −${b}.`,`По очереди +${a} и −${b}.`)]}],
+   3:[()=>{const k=ri(1,3),t=ri(1,10);return[seq(6,(i,s)=>i?s[i-1]+k+i-1:t),tx(`Der Abstand wächst jedes Mal um 1: +${k}, +${k+1}, +${k+2} …`,`Разница каждый раз растёт на 1: +${k}, +${k+1}, +${k+2} …`)]},
+      ()=>{const n=ri(1,5);return[seq(6,i=>(n+i)**2),tx(`Quadratzahlen: ${n}×${n}, ${n+1}×${n+1}, ${n+2}×${n+2} …`,`Квадраты: ${n}×${n}, ${n+1}×${n+1}, ${n+2}×${n+2} …`)]},
+      ()=>{const b=ri(1,3),t=ri(b+1,b+5);return[seq(6,(i,s)=>i?(i%2?s[i-1]*2:s[i-1]-b):t),tx(`Abwechselnd ×2 und −${b}.`,`По очереди ×2 и −${b}.`)]}],
+   4:[()=>{const a=ri(1,9),p=ri(2,5),b=ri(30,45),q=ri(1,4);return[seq(7,i=>i%2?b-((i-1)/2)*q:a+(i/2)*p),tx(`Zwei Reihen ineinander: jede zweite Zahl +${p}, die anderen −${q}.`,`Два ряда вперемешку: каждое второе число +${p}, остальные −${q}.`)]},
+      ()=>{const a=ri(1,3),b=ri(2,5);return[seq(6,(i,s)=>i==0?a:i==1?b:s[i-1]+s[i-2]),tx('Jede Zahl ist die Summe der zwei Zahlen davor.','Каждое число — сумма двух предыдущих.')]},
+      ()=>{const t=ri(1,4);return[seq(6,(i,s)=>i?s[i-1]*2+1:t),tx('Immer ×2 und dann +1.','Каждый раз ×2, потом +1.')]}],
+   5:[()=>{const k=ri(1,3),t=ri(1,10);return[seq(6,(i,s)=>i?s[i-1]+k*2**(i-1):t),tx(`Der Abstand verdoppelt sich: +${k}, +${2*k}, +${4*k} …`,`Разница удваивается: +${k}, +${2*k}, +${4*k} …`)]},
+      ()=>{const P=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47],o=ri(0,5);return[P.slice(o,o+6),tx('Primzahlen – nur durch 1 und sich selbst teilbar.','Простые числа — делятся только на 1 и на себя.')]},
+      ()=>{const n=ri(1,3);return[seq(6,i=>(n+i)**3),tx('Kubikzahlen: n×n×n.','Кубы чисел: n×n×n.')]},
+      ()=>{const t=ri(1,9);return[seq(6,(i,s)=>i?s[i-1]+i*i:t),tx('Der Abstand sind Quadratzahlen: +1, +4, +9, +16 …','Разница — квадраты: +1, +4, +9, +16 …')]}]};
+  const[s,e]=pick(L[d])(),n=s.length-1,r=s[n],ld=s[n-1]-s[n-2];
+  const q=`<p>${tx('Welche Zahl kommt als Nächstes?','Какое число следующее?')}</p><div class="chips">${s.slice(0,n).map(v=>`<span class="chip">${v}</span>`).join('')}<span class="chip qm">?</span></div>`;
+  return iqPack('zahl',d,q,iqNums(r,[s[n-1]+ld,r+1,r-1,r+ld,r-ld,r+2]),r,e)}
+
+/* Muster-Matrizen */
+const IQSH=['c','s','t','d','x'];
+function iqShape(s,x,y,r,f){if(f==1)return iqShape(s,x,y,r,0)+iqShape(s,x,y,r*.42,2);const st=`fill="currentColor" fill-opacity="${f?1:0}" stroke="currentColor" stroke-width="${r<6?1.5:2.6}" stroke-linejoin="round"`;
+  const poly=(pts)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" ${st}/>`;
+  const ring=(n,rot,rr,dy=0)=>[...Array(n)].map((_,i)=>{const a=rot+i*2*Math.PI/n;return[x+rr(i)*Math.cos(a),y+dy+rr(i)*Math.sin(a)]});
+  if(s=='c')return`<circle cx="${x}" cy="${y}" r="${r*.9}" ${st}/>`;
+  if(s=='s')return`<rect x="${x-r*.8}" y="${y-r*.8}" width="${r*1.6}" height="${r*1.6}" rx="2" ${st}/>`;
+  if(s=='t')return poly(ring(3,-Math.PI/2,()=>r*1.05,r*.18));
+  if(s=='d')return poly(ring(4,-Math.PI/2,()=>r*1.05));
+  return poly(ring(10,-Math.PI/2,i=>i%2?r*.45:r*1.08))}
+function iqCell(v){const P={1:[[30,30]],2:[[17,30],[43,30]],3:[[30,17],[16,42],[44,42]]}[v.n],r=v.n==1?17:10.5;
+  return`<svg viewBox="0 0 60 60" aria-hidden="true">${P.map(([x,y])=>iqShape(v.s,x,y,r,v.f)).join('')}</svg>`}
+function iqMuster(d){
+  const A=['s','n','f'],pool={s:shuffle(IQSH.slice()).slice(0,3),n:Math.random()<.5?[1,2,3]:[3,2,1],f:shuffle([0,1,2])},R={};
+  const ord=shuffle(A.slice());A.forEach(a=>R[a]={t:'const'});
+  if(d==1)R[ord[0]]={t:'col'};
+  else if(d==2){R[ord[0]]={t:'col'};R[ord[1]]={t:'row'}}
+  else if(d==3){R[ord[0]]={t:'lat',k:1};R[ord[1]]={t:pick(['col','row'])}}
+  else if(d==4){R[ord[0]]={t:'lat',k:1};R[ord[1]]={t:'lat',k:2}}
+  else{R[ord[0]]={t:'lat',k:1};R[ord[1]]={t:'lat',k:2};R[ord[2]]={t:'col'}}
+  if(R.n.t=='lat'||R.n.t=='row')pool.n=shuffle([1,2,3]);
+  const val=(a,r,c)=>{const P=pool[a],u=R[a];return u.t=='const'?P[0]:u.t=='col'?P[c]:u.t=='row'?P[r]:P[(c+r*u.k)%3]};
+  const cell=(r,c)=>({s:val('s',r,c),n:val('n',r,c),f:val('f',r,c)}),key=v=>v.s+v.n+v.f,ans=cell(2,2);
+  const dom={s:IQSH,n:[1,2,3],f:[0,1,2]},cand=[];
+  for(const a of shuffle(A.slice()).sort((x,y)=>(R[x].t=='const')-(R[y].t=='const')))for(const v of shuffle(dom[a].slice()))if(v!=ans[a])cand.push({...ans,[a]:v});
+  const nO=d<=2?4:6,opts=[ans],seen=new Set([key(ans)]);for(const c of cand){if(opts.length>=nO)break;if(!seen.has(key(c))){seen.add(key(c));opts.push(c)}}
+  const q=`<p>${tx('Welches Feld fehlt?','Какой клетки не хватает?')}</p><div class="iqm">${[...Array(9)].map((_,i)=>i==8?'<div class="iqc qm">?</div>':`<div class="iqc">${iqCell(cell(Math.floor(i/3),i%3))}</div>`).join('')}</div>`;
+  const NM={s:tx('Form','Форма'),n:tx('Anzahl','Количество'),f:tx('Füllung','Заливка')},NA={s:tx('Form','форма'),n:tx('Anzahl','количество'),f:tx('Füllung','заливка')};
+  const e=A.filter(a=>R[a].t!='const').map(a=>R[a].t=='col'?tx(`${NM[a]} ändert sich von links nach rechts – in jeder Zeile gleich.`,`${NM[a]} меняется слева направо — одинаково в каждой строке.`):R[a].t=='row'?tx(`${NM[a]} bleibt in einer Zeile gleich und wechselt von Zeile zu Zeile.`,`${NM[a]}: одинаково внутри строки, меняется от строки к строке.`):tx(`Jede ${NA[a]} kommt in jeder Zeile und Spalte genau einmal vor.`,`${NM[a]}: каждый вариант встречается в каждой строке и каждом столбце ровно один раз.`)).join(' ');
+  const o=shuffle(opts.map((v,i)=>({h:iqCell(v),ok:i==0})));
+  return{cat:'muster',d,q,o:o.map(x=>x.h),a:o.findIndex(x=>x.ok),e,cols:nO==6?3:2}}
+
+/* Räumliches Denken */
+const pNorm=p=>{const mx=Math.min(...p.map(q=>q[0])),my=Math.min(...p.map(q=>q[1]));return p.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])};
+const pKey=p=>pNorm(p).map(q=>q.join(',')).join(';'),pRot=p=>p.map(([x,y])=>[-y,x]),pFlip=p=>p.map(([x,y])=>[-x,y]);
+const pRots=p=>{const o=[pNorm(p)];for(let i=0;i<3;i++)o.push(pNorm(pRot(o[i])));return o};
+const pBox=p=>{const n=pNorm(p);return Math.max(...n.map(q=>q[0]),...n.map(q=>q[1]))+1};
+const pConn=p=>{const k=new Set(p.map(q=>q.join(','))),seen=new Set([p[0].join(',')]),st=[p[0]];while(st.length){const[x,y]=st.pop();for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const s=(x+dx)+','+(y+dy);if(k.has(s)&&!seen.has(s)){seen.add(s);st.push([x+dx,y+dy])}}}return seen.size==p.length};
+const pChiral=p=>{const a=new Set(pRots(p).map(pKey));return!pRots(pFlip(p)).some(r=>a.has(pKey(r)))};
+function pGen(k){for(let g=0;g<500;g++){let p=[[0,0]];while(p.length<k){const b=pick(p),dd=pick([[1,0],[-1,0],[0,1],[0,-1]]),q=[b[0]+dd[0],b[1]+dd[1]];if(!p.some(z=>z[0]==q[0]&&z[1]==q[1]))p.push(q)}p=pNorm(p);if(pBox(p)<=4&&pChiral(p))return p}return pNorm([[0,0],[0,1],[0,2],[1,2]])}
+function pSvg(p,mirror){const n=pNorm(p),w=Math.max(...n.map(q=>q[0]))+1,h=Math.max(...n.map(q=>q[1]))+1,S=14,ox=(4-w)*S/2+3,oy=(4-h)*S/2+3;
+  return`<svg viewBox="0 0 ${mirror?74:62} 62" aria-hidden="true">${[...Array(16)].map((_,i)=>`<circle cx="${3+S/2+(i%4)*S}" cy="${3+S/2+Math.floor(i/4)*S}" r="1" fill="currentColor" opacity=".25"/>`).join('')}${n.map(([x,y])=>`<rect x="${ox+x*S+.8}" y="${oy+y*S+.8}" width="${S-1.6}" height="${S-1.6}" rx="2.5" style="fill:var(--c)" stroke="rgba(0,0,0,.28)" stroke-width="1"/>`).join('')}${mirror?'<path d="M69 2V60" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" opacity=".75"/>':''}</svg>`}
+function pMod(p){const ks=new Set([...pRots(p),...pRots(pFlip(p))].map(pKey));for(let g=0;g<400;g++){const m=p.slice(),i=ri(0,m.length-1);m.splice(i,1);const b=pick(m),dd=pick([[1,0],[-1,0],[0,1],[0,-1]]),nq=[b[0]+dd[0],b[1]+dd[1]];
+  if(m.some(z=>z[0]==nq[0]&&z[1]==nq[1]))continue;m.push(nq);if(pConn(m)&&pBox(m)<=4&&!ks.has(pKey(m)))return pNorm(m)}return pNorm(p.slice(1).concat([[9,9]]))}
+function iqRaum(d){
+  const k=[0,4,5,5,6,7][d],p=pGen(k),mir=Math.random()<.35,uniq=(list,ex)=>{const s=new Set(ex),o=[];for(const x of list){const kk=pKey(x);if(!s.has(kk)){s.add(kk);o.push(x)}}return o};
+  let ans,dis,q,e;
+  if(mir){ans=pNorm(pFlip(p));const R=pRots(p),F=pRots(pFlip(p));dis=uniq([...shuffle([p,R[1],R[2],R[3],F[1],F[2],F[3]]),pMod(p)],[pKey(ans)]).slice(0,3);
+    q=`<p>${tx('Was zeigt der Spiegel rechts von der Figur?','Что покажет зеркало справа от фигуры?')}</p><div class="iqshape">${pSvg(p,1)}</div>`;
+    e=tx('Beim Spiegeln wird links und rechts vertauscht – oben und unten bleiben gleich.','При отражении меняются местами левая и правая стороны — верх и низ остаются.')}
+  else{const R=pRots(p),rs=shuffle([1,2,3]).filter(r=>pKey(R[r])!=pKey(p));ans=R[rs[0]||1];
+    const F=shuffle(pRots(pFlip(p))),M=pRots(pMod(p));
+    dis=uniq(d>=4?[F[0],F[1],pick(M),F[2],F[3]]:[...F,pick(M)],[pKey(ans),pKey(p)]).slice(0,3);
+    q=`<p>${tx('Welche Figur ist dieselbe – nur gedreht?','Какая фигура та же самая — только повёрнута?')}</p><div class="iqshape">${pSvg(p)}</div>`;
+    e=tx('Die richtige Figur ist nur gedreht. Die anderen sind gespiegelt oder anders gebaut – die bekommt man durch Drehen nie hin.','Правильная фигура только повёрнута. Остальные отражены или устроены иначе — поворотом их не получить.')}
+  const o=shuffle([ans,...dis].map((x,i)=>({h:pSvg(x),ok:i==0})));
+  return{cat:'raum',d,q,o:o.map(x=>x.h),a:o.findIndex(x=>x.ok),e,cols:2}}
+
+/* Logik */
+const IQNAMES=()=>LANG=='ru'?['Аня','Борис','Вера','Гена','Даша','Егор','Жанна']:['Anna','Ben','Carla','David','Emil','Fiona','Greta'];
+const IQPROP=[
+ {de:['größer','kleiner','am größten','am kleinsten','am zweitgrößten','Von groß nach klein'],ru:['выше','ниже','выше всех','ниже всех','второй по росту, если считать от самого высокого','От самого высокого к самому низкому']},
+ {de:['älter','jünger','am ältesten','am jüngsten','am zweitältesten','Von alt nach jung'],ru:['старше','младше','старше всех','младше всех','второй по возрасту, если считать от самого старшего','От самого старшего к самому младшему']},
+ {de:['schneller','langsamer','am schnellsten','am langsamsten','am zweitschnellsten','Von schnell nach langsam'],ru:['быстрее','медленнее','быстрее всех','медленнее всех','второй по скорости, если считать от самого быстрого','От самого быстрого к самому медленному']}];
+function iqOrder(d){
+  const n=d<=1?3:d<=3?4:5,P=pick(IQPROP)[LANG=='ru'?'ru':'de'],ord=shuffle(IQNAMES().slice()).slice(0,n);
+  let st=[];for(let i=0;i<n-1;i++)st.push(Math.random()<.5?tx(`${ord[i]} ist ${P[0]} als ${ord[i+1]}.`,`${ord[i]} ${P[0]}, чем ${ord[i+1]}.`):tx(`${ord[i+1]} ist ${P[1]} als ${ord[i]}.`,`${ord[i+1]} ${P[1]}, чем ${ord[i]}.`));
+  if(d>=2)st=shuffle(st);
+  const kind=d<=2?pick([0,1]):d==5?pick([2,3]):2;
+  const qt=[P[2],P[3],P[4],null][kind],ai=[0,n-1,1,2][kind],ans=ord[ai];
+  const q=`<div class="iqlog">${st.map(s=>`<div>${s}</div>`).join('')}</div><p>${kind==3?tx('Wer ist genau in der Mitte?','Кто ровно посередине?'):tx(`Wer ist ${qt}?`,`Кто ${qt}?`)}</p>`;
+  const opts=[ans,...shuffle(ord.filter(x=>x!=ans)).slice(0,3)];
+  return iqPack('logik',d,q,opts,ans,`${P[5]}: ${ord.join(' → ')}.`,2)}
+function iqSym(d){
+  const S=['▲','●','■'].map((s,i)=>`<i class="iqs s${i}">${s}</i>`),[T,C,Q]=S;let a=ri(2,9),b=ri(2,9),c=ri(2,9);while(b==a)b=ri(2,9);
+  let L,ask,r,e;
+  if(d==1){L=[`${T} + ${T} + ${T} = ${3*a}`];ask=T;r=a;e=tx(`${3*a} geteilt durch 3 ist ${a}.`,`${3*a} разделить на 3 — это ${a}.`)}
+  else if(d==2){L=[`${T} + ${T} = ${2*a}`,`${T} + ${C} = ${a+b}`];ask=C;r=b;e=tx(`${T} = ${a}, also ${C} = ${a+b} − ${a} = ${b}.`,`${T} = ${a}, значит ${C} = ${a+b} − ${a} = ${b}.`)}
+  else if(d==3){b=ri(2,5);c=ri(2,6);L=[`${T} × ${T} = ${a*a}`,`${T} + ${C} = ${a+b}`,`${C} × ${Q} = ${b*c}`];ask=Q;r=c;e=tx(`${T} = ${a}, ${C} = ${b}, also ${Q} = ${b*c} : ${b} = ${c}.`,`${T} = ${a}, ${C} = ${b}, значит ${Q} = ${b*c} : ${b} = ${c}.`)}
+  else if(d==4){if(a<b)[a,b]=[b,a];L=[`${T} + ${C} = ${a+b}`,`${T} − ${C} = ${a-b}`];ask=T;r=a;e=tx(`Beide Zeilen zusammen: 2 × ${T} = ${2*a}, also ${T} = ${a}.`,`Сложи обе строки: 2 × ${T} = ${2*a}, значит ${T} = ${a}.`)}
+  else{L=[`${T} + ${C} = ${a+b}`,`${C} + ${Q} = ${b+c}`,`${T} + ${Q} = ${a+c}`];ask=`${T} + ${C} + ${Q}`;r=a+b+c;e=tx(`Alle drei Zeilen zusammen ergeben jedes Zeichen zweimal: ${2*r} : 2 = ${r}.`,`Сумма всех трёх строк содержит каждый знак дважды: ${2*r} : 2 = ${r}.`)}
+  const q=`<p>${tx('Jedes Zeichen steht für eine Zahl.','Каждый знак означает число.')}</p><div class="iqlog iqeq">${L.map(l=>`<div>${l}</div>`).join('')}<div class="ask">${ask} = ?</div></div>`;
+  return iqPack('logik',d,q,iqNums(r,[r+1,r-1,r*2,Math.round(r/2),r+2]),r,e)}
+function iqOdd(d){
+  const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+  const T=[[n=>n%2==0,'gerade','чётные'],[n=>n%5==0,'durch 5 teilbar','делятся на 5'],[n=>n%3==0,'durch 3 teilbar','делятся на 3'],[n=>Number.isInteger(Math.sqrt(n)),'Quadratzahlen','квадраты чисел'],[isP,'Primzahlen','простые числа']][d-1];
+  let good;if(d==4)good=shuffle([16,25,36,49,64,81,100,121,144]).slice(0,3);else{good=new Set();while(good.size<3){const v=ri(11,98);if(T[0](v))good.add(v)}good=[...good]}
+  let bad;do{bad=d==4?ri(15,140):d==5?pick([21,27,33,39,49,51,57,63,69,77,81,87,91,93]):ri(11,98)}while(T[0](bad)||good.includes(bad));
+  const PR=[n=>n%2==0,n=>n%3==0,n=>n%5==0,n=>n%10==0,n=>Number.isInteger(Math.sqrt(n)),isP,n=>n>=100,n=>n<20];
+  if(PR.some(f=>{const all=[bad,...good],hit=all.filter(f);return(hit.length==1&&hit[0]!=bad)||(hit.length==3&&all.find(v=>!f(v))!=bad)}))return iqOdd(d);
+  const q=`<p>${tx('Welche Zahl passt nicht dazu?','Какое число лишнее?')}</p>`;
+  return iqPack('logik',d,q,[bad,...good],bad,tx(`Alle anderen sind ${T[1]} – ${bad} nicht.`,`Все остальные — ${T[2]}, а ${bad} нет.`))}
+function iqLogik(d){return pick([iqOrder,iqOrder,iqSym,iqSym,iqOdd])(d)}
+
+/* Sprache: [Stufe, DE, RU] – Analogie: [A,B,C,[richtig,…],Erklärung] */
+const IQANA=[
+ [1,['Hund','bellen','Katze',['miauen','wiehern','krähen','summen'],'Welches Geräusch macht das Tier?'],['собака','лаять','кошка',['мяукать','ржать','кукарекать','жужжать'],'Какой звук издаёт животное?']],
+ [1,['Vogel','Nest','Biene',['Bienenstock','Höhle','Stall','Netz'],'Wo wohnt das Tier?'],['птица','гнездо','пчела',['улей','нора','конюшня','паутина'],'Где живёт животное?']],
+ [1,['heiß','kalt','hell',['dunkel','warm','laut','klein'],'Gegenteile.'],['горячий','холодный','светлый',['тёмный','тёплый','громкий','маленький'],'Противоположности.']],
+ [1,['Fuß','Schuh','Hand',['Handschuh','Ring','Ärmel','Finger'],'Was zieht man darüber an?'],['нога','ботинок','рука',['перчатка','кольцо','рукав','палец'],'Что на это надевают?']],
+ [2,['Auge','sehen','Ohr',['hören','riechen','sprechen','fühlen'],'Wozu dient das Körperteil?'],['глаз','видеть','ухо',['слышать','нюхать','говорить','чувствовать'],'Для чего эта часть тела?']],
+ [2,['Baum','Wald','Haus',['Stadt','Dach','Garten','Straße'],'Viele davon zusammen ergeben das Ganze.'],['дерево','лес','дом',['город','крыша','сад','улица'],'Много таких вместе образуют целое.']],
+ [2,['Maler','Pinsel','Schriftsteller',['Stift','Leinwand','Buch','Papier'],'Das Werkzeug, mit dem die Person arbeitet.'],['художник','кисть','писатель',['ручка','холст','книга','бумага'],'Инструмент, которым работает человек.']],
+ [2,['Wasser','Durst','Essen',['Hunger','Teller','Koch','Löffel'],'Was stillt man damit?'],['вода','жажда','еда',['голод','тарелка','повар','ложка'],'Что этим утоляют?']],
+ [3,['Minute','Stunde','Tag',['Woche','Sekunde','Uhr','Morgen'],'Die nächstgrößere Zeiteinheit.'],['минута','час','день',['неделя','секунда','часы','утро'],'Следующая, более крупная единица времени.']],
+ [3,['Schiff','Kapitän','Flugzeug',['Pilot','Passagier','Flughafen','Flügel'],'Wer steuert es?'],['корабль','капитан','самолёт',['пилот','пассажир','аэропорт','крыло'],'Кто им управляет?']],
+ [3,['Raupe','Schmetterling','Kaulquappe',['Frosch','Fisch','Libelle','Schnecke'],'Was wird aus dem Jungtier?'],['гусеница','бабочка','головастик',['лягушка','рыба','стрекоза','улитка'],'Во что превращается детёныш?']],
+ [3,['Thermometer','Temperatur','Waage',['Gewicht','Länge','Zeit','Druck'],'Was misst das Gerät?'],['термометр','температура','весы',['вес','длина','время','давление'],'Что измеряет прибор?']],
+ [4,['Kapitel','Buch','Strophe',['Gedicht','Seite','Wort','Roman'],'Ein Teil vom Ganzen.'],['глава','книга','строфа',['стихотворение','страница','слово','роман'],'Часть целого.']],
+ [4,['Wolle','Schaf','Seide',['Seidenraupe','Baumwolle','Ziege','Spinne'],'Von welchem Tier kommt der Stoff?'],['шерсть','овца','шёлк',['шелкопряд','хлопок','коза','паук'],'От какого животного этот материал?']],
+ [4,['Architekt','Gebäude','Komponist',['Sinfonie','Orchester','Klavier','Dirigent'],'Was erschafft die Person?'],['архитектор','здание','композитор',['симфония','оркестр','рояль','дирижёр'],'Что создаёт этот человек?']],
+ [4,['Lärm','Stille','Chaos',['Ordnung','Krach','Streit','Energie'],'Gegenteile.'],['шум','тишина','хаос',['порядок','грохот','спор','энергия'],'Противоположности.']],
+ [5,['selten','häufig','flüchtig',['dauerhaft','schnell','heimlich','kurz'],'Gegenteile: flüchtig heißt „nur kurz da“.'],['редкий','частый','мимолётный',['долговечный','быстрый','тайный','краткий'],'Противоположности: мимолётный — «очень недолгий».']],
+ [5,['Prolog','Epilog','Ouvertüre',['Finale','Oper','Pause','Arie'],'Anfang und Ende.'],['пролог','эпилог','увертюра',['финал','опера','антракт','ария'],'Начало и конец.']],
+ [5,['Skeptiker','Zweifel','Optimist',['Zuversicht','Angst','Wissen','Glück'],'Die typische Haltung der Person.'],['скептик','сомнение','оптимист',['надежда','страх','знание','удача'],'Типичный настрой человека.']],
+ [5,['Quelle','Fluss','Samen',['Pflanze','Erde','Regen','Blüte'],'Woraus etwas entsteht.'],['родник','река','семя',['растение','земля','дождь','цветок'],'Из чего что-то вырастает.']]];
+const IQODD=[
+ [1,[['Karotte','Apfel','Birne','Kirsche'],'Gemüse – die anderen sind Obst.'],[['морковь','яблоко','груша','вишня'],'Это овощ, остальные — фрукты.']],
+ [1,[['Rose','Hund','Katze','Pferd'],'Eine Pflanze – die anderen sind Tiere.'],[['роза','собака','кошка','лошадь'],'Это растение, остальные — животные.']],
+ [2,[['Würfel','Kreis','Dreieck','Quadrat'],'Ein Körper (3D) – die anderen sind flache Formen.'],[['куб','круг','треугольник','квадрат'],'Это объёмное тело, остальные — плоские фигуры.']],
+ [2,[['Mittwoch','Januar','März','Oktober'],'Ein Wochentag – die anderen sind Monate.'],[['среда','январь','март','октябрь'],'Это день недели, остальные — месяцы.']],
+ [2,[['Gitarre','Trompete','Flöte','Saxophon'],'Ein Saiteninstrument – die anderen bläst man.'],[['гитара','труба','флейта','саксофон'],'Струнный инструмент, в остальные дуют.']],
+ [3,[['Wal','Hai','Forelle','Karpfen'],'Ein Säugetier – die anderen sind Fische.'],[['кит','акула','форель','карп'],'Это млекопитающее, остальные — рыбы.']],
+ [3,[['Pinguin','Adler','Spatz','Taube'],'Kann nicht fliegen.'],[['пингвин','орёл','воробей','голубь'],'Не умеет летать.']],
+ [3,[['Liter','Meter','Kilometer','Zentimeter'],'Misst Volumen – die anderen messen Längen.'],[['литр','метр','километр','сантиметр'],'Мера объёма, остальные — меры длины.']],
+ [3,[['Mond','Mars','Venus','Jupiter'],'Kein Planet – die anderen sind Planeten.'],[['Луна','Марс','Венера','Юпитер'],'Не планета, остальные — планеты.']],
+ [4,[['Quarz','Eisen','Kupfer','Zink'],'Kein Metall.'],[['кварц','железо','медь','цинк'],'Не металл.']],
+ [4,[['Fledermaus','Schwalbe','Adler','Eule'],'Ein Säugetier – die anderen sind Vögel.'],[['летучая мышь','ласточка','орёл','сова'],'Млекопитающее, остальные — птицы.']],
+ [4,[['flüstern','schreien','rufen','brüllen'],'Leise – die anderen sind laut.'],[['шептать','кричать','вопить','орать'],'Тихо, остальные — громко.']],
+ [4,[['Mars','Sonne','Sirius','Polarstern'],'Ein Planet – die anderen sind Sterne.'],[['Марс','Солнце','Сириус','Полярная звезда'],'Планета, остальные — звёзды.']],
+ [5,[['Spinne','Biene','Ameise','Käfer'],'Kein Insekt: Spinnen haben 8 Beine.'],[['паук','пчела','муравей','жук'],'Не насекомое: у паука 8 ног.']],
+ [5,[['Silber','Kohle','Diamant','Graphit'],'Die anderen bestehen alle aus Kohlenstoff.'],[['серебро','уголь','алмаз','графит'],'Остальные состоят из углерода.']],
+ [5,[['Sand','Eis','Dampf','Schnee'],'Die anderen sind alle Wasser.'],[['песок','лёд','пар','снег'],'Остальные — это вода.']]];
+function iqSprache(d,used){
+  const ana=Math.random()<.55,B=ana?IQANA:IQODD,tag=ana?'a':'o';
+  const free=B.map((x,i)=>[x,i]).filter(([x,i])=>!used.has(tag+i)).sort((x,y)=>Math.abs(x[0][0]-d)-Math.abs(y[0][0]-d)+Math.random()*.1);
+  const[it,ix]=free[0];used.add(tag+ix);const L=it[LANG=='ru'?2:1];
+  if(ana){const[a,b,c,o,e]=L;return iqPack('sprache',d,`<p>${tx('Welches Wort passt?','Какое слово подходит?')}</p><div class="iqana"><b>${a}</b><span>:</span><b>${b}</b><span>=</span><b>${c}</b><span>:</span><b class="qm">?</b></div>`,o,o[0],`${a} : ${b} = ${c} : ${o[0]}. ${e}`)}
+  const[o,e]=L;return iqPack('sprache',d,`<p>${tx('Welches Wort passt nicht dazu?','Какое слово лишнее?')}</p>`,o,o[0],`${o[0]}: ${e}`)}
+function iqMake(c,d,used){return c=='zahl'?iqZahl(d):c=='muster'?iqMuster(d):c=='raum'?iqRaum(d):c=='logik'?iqLogik(d):iqSprache(d,used)}
+
+/* Ablauf */
+function startIQ(){
+  const PR=PRACT,T=1200,used=new Set(),plan=[];
+  if(PR)['zahl','muster','raum','logik','sprache'].forEach(c=>plan.push([c,1]));
+  else for(let d=1;d<=5;d++)shuffle(['zahl','muster','raum','logik','sprache',['muster','zahl','logik','raum','muster'][d-1]]).forEach(c=>plan.push([c,d]));
+  const Q=plan.map(([c,d])=>iqMake(c,d,used)),N=Q.length,ans=Array(N).fill(-1);let qi=0,done=false,dur=0;const t0=performance.now();
+  scoreEl.parentElement.style.visibility='hidden';
+  const hud=()=>{if(done)return;aux.innerHTML=`<span class="pill">${Math.min(qi+1,N)}/${N}</span>${PR?'':`<span class="pill">${mmss(Math.max(0,T-elapsed(t0)))}</span>`}`};
+  timed(T,()=>{if(!done)result()});if(!PR)every(hud,1000);
+  const optCls=q=>q.o[0].startsWith('<svg')?'':/^\d+$/.test(q.o[0])?' n':' w';
+  function ask(){
+    const q=Q[qi];hud();
+    stage.innerHTML=`<div class="wrapq iqw"><div class="iqtag">${tx(...IQCAT[q.cat])} · ${tx('Stufe','Уровень')} ${q.d}</div><div class="iqq">${q.q}</div>
+      <div class="opts iqopts${q.cols==3?' c3':''}">${q.o.map((h,i)=>`<button class="opt iqo${optCls(q)}" data-i="${i}">${h}</button>`).join('')}</div>
+      <div id="iqx"></div><button class="iqskip" id="iqsk">${tx('Weiß nicht – überspringen','Не знаю — пропустить')}</button>
+      <div class="iqdots">${Q.map((_,i)=>`<i class="${i<qi?'on':i==qi?'now':''}"></i>`).join('')}</div></div>`;
+    const box=stage.querySelector('.iqopts');let lock=false;
+    const pickI=i=>{if(lock||done)return;lock=true;ans[qi]=i;const btns=[...box.children];
+      if(!PR){if(i>=0)btns[i].classList.add('pick');sfx.bubble(true);later(nextQ,i>=0?260:80);return}
+      if(i==q.a){btns[i].classList.add('good');const[x,y]=center(btns[i]);burst(x,y,12);sfx.ok()}else{if(i>=0){btns[i].classList.add('bad');shake(btns[i])}btns[q.a].classList.add('good');sfx.bad()}
+      $('#iqsk').remove();$('#iqx').innerHTML=`<div class="iqexp${i==q.a?' ok':''}"><b>${i==q.a?tx('Richtig!','Верно!'):tx('So geht’s:','Вот как:')}</b> ${q.e}</div><button class="btn iqnext" id="iqn">${tx('Weiter','Далее')}</button>`;$('#iqn').onclick=nextQ};
+    box.onclick=e=>{const b=e.target.closest('.iqo');if(b)pickI(+b.dataset.i)};
+    $('#iqsk').onclick=()=>pickI(-1);
+    onKey=e=>{const k=+e.key;if(k>=1&&k<=q.o.length)pickI(k-1);else if(e.key=='Enter'&&$('#iqn'))nextQ()}}
+  function nextQ(){if(done)return;qi++;if(qi>=N)result();else ask()}
+  function result(){
+    done=true;dur=elapsed(t0);stopAll();aux.innerHTML='';
+    if(PR){finish(0);return}
+    let w=0,g=0;const per={};Q.forEach((q,i)=>{const ok=ans[i]==q.a;w+=q.d;if(ok)g+=q.d;const p=per[q.cat]=per[q.cat]||[0,0];p[1]++;if(ok)p[0]++});
+    const right=Q.filter((q,i)=>ans[i]==q.a).length,p=g/w,iq=Math.max(70,Math.min(145,Math.round(100+15*(p-.5)/.17)));
+    const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y};
+    const pct=Math.min(99.9,Math.max(.1,50*(1+erf((iq-100)/15/Math.SQRT2))));
+    const hist=store.get('iqh',[]);hist.unshift({iq,t:Date.now()});store.set('iqh',hist.slice(0,10));
+    const lab=iq<85?tx('Da geht noch mehr!','Есть куда расти!'):iq<115?tx('Durchschnitt','Средний уровень'):iq<130?tx('Überdurchschnittlich','Выше среднего'):tx('Sehr hoch','Очень высокий');
+    const X=v=>(v-55)/90*300,Y=v=>98-Math.exp(-(((v-100)/15)**2)/2)*84;let crv='',fil='';for(let v=55;v<=145;v+=1.5){crv+=`${v==55?'M':'L'}${X(v).toFixed(1)} ${Y(v).toFixed(1)}`}
+    for(let v=55;v<=iq;v+=1.5)fil+=`${v==55?'M':'L'}${X(v).toFixed(1)} ${Y(v).toFixed(1)}`;fil+=`L${X(iq).toFixed(1)} ${Y(iq).toFixed(1)}L${X(iq).toFixed(1)} 98L0 98Z`;
+    const bell=`<svg class="iqbell" viewBox="0 -4 300 118" aria-hidden="true"><path d="${fil}" class="fa"/><path d="${crv}" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M0 98H300" stroke="currentColor" opacity=".3"/>${[70,85,100,115,130,145].map(v=>`<text x="${X(v)}" y="112" text-anchor="middle">${v}</text>`).join('')}<g class="mk"><path d="M${X(iq)} ${Y(iq)-6}V98" stroke="var(--c)" stroke-width="2.5"/><circle cx="${X(iq)}" cy="${Y(iq)-8}" r="6" fill="var(--c)" stroke="#fff" stroke-width="2"/></g></svg>`;
+    const bars=Object.keys(IQCAT).map(c=>{const[a,b]=per[c]||[0,0];return`<div class="iqbar"><span>${tx(...IQCAT[c])}</span><i><b style="--w:${b?a/b*100:0}%"></b></i><small>${a}/${b}</small></div>`}).join('');
+    const prev=hist.slice(1,6);
+    const html=`<div class="wrapq iqres"><div class="iqbig"><small>${tx('Dein geschätzter IQ','Твой примерный IQ')}</small><b id="iqv">0</b><span>${lab}</span></div>${bell}
+      <p class="iqpct">${tx(`Besser als etwa ${Math.round(pct)} % der Menschen`,`Лучше, чем примерно ${Math.round(pct)} % людей`)}</p>
+      <div class="iqst"><div><b>${right}/${N}</b><small>${tx('richtig','верно')}</small></div><div><b>${mmss(dur)}</b><small>${tx('Zeit','Время')}</small></div></div>
+      <div class="iqbars">${bars}</div>
+      ${prev.length?`<div class="iqhist"><small>${tx('Frühere Ergebnisse','Прошлые результаты')}</small>${prev.map(h=>`<span class="pill">${h.iq}</span>`).join('')}</div>`:''}
+      <p class="iqnote">${tx('Nur zum Spaß: Der Wert ist eine grobe Schätzung. Ein echter IQ-Test wird an Tausenden Menschen geeicht und von Fachleuten durchgeführt.','Только для развлечения: это грубая оценка. Настоящий IQ-тест проверяют на тысячах людей и проводят специалисты.')}</p>
+      <button class="btn" id="iqfin">${tx('Fertig','Готово')}</button><button class="btn ghost" id="iqrev">${tx('Lösungen ansehen','Посмотреть решения')}</button></div>`;
+    function showRes(first){stage.innerHTML=html;scrollTo(0,0);const v=$('#iqv');
+      if(first){const t1=performance.now();(function up(t){const k=Math.min(1,(t-t1)/1400);v.textContent=Math.round(iq*(1-(1-k)**3));if(k<1)requestAnimationFrame(up)})(t1);later(()=>{sfx.win();const[x,y]=center(v);burst(x,y,50);if(iq>=115)fireworks()},1400)}else v.textContent=iq;
+      $('#iqfin').onclick=()=>{scoreEl.parentElement.style.visibility='';setScore(iq,true);finish(iq)};
+      $('#iqrev').onclick=()=>{sfx.bubble(true);showRev()}}
+    function showRev(){stage.innerHTML=`<div class="wrapq iqrv"><button class="btn ghost" id="iqbk">‹ ${tx('Zurück zum Ergebnis','Назад к результату')}</button>${Q.map((q,i)=>{const ok=ans[i]==q.a;return`<details class="iqri ${ok?'ok':'no'}"${ok?'':' open'}><summary><b>${i+1}</b>${tx(...IQCAT[q.cat])} · ${tx('Stufe','Уровень')} ${q.d}<span>${ok?'✓':ans[i]<0?'–':'✗'}</span></summary><div class="iqq">${q.q}</div><div class="iqra"><div class="opt iqo good${optCls(q)}">${q.o[q.a]}</div></div><div class="iqexp">${q.e}</div></details>`}).join('')}</div>`;scrollTo(0,0);$('#iqbk').onclick=()=>showRes(false)}
+    showRes(true)}
+  ask()}
+
 /* ---------- Übungsrunden ---------- */
 const TUT={
+iq:[['Es gibt 5 Arten von Aufgaben: Zahlenreihen, Muster, Figuren drehen und spiegeln, Logik und Sprache.','Tippe die Antwort an, die du für richtig hältst. Im echten Test siehst du erst am Ende, was richtig war.','Tipp: Hängst du fest, überspringe die Aufgabe – die Zeit läuft weiter. Hier in der Übung gibt es nach jeder Aufgabe eine Erklärung.'],['Есть 5 видов заданий: числовые ряды, узоры, повороты и отражения фигур, логика и язык.','Нажми на ответ, который считаешь верным. В настоящем тесте ты узнаешь результат только в конце.','Совет: застрял — пропусти задание, время всё равно идёт. В тренировке после каждого задания есть объяснение.']],
 muster:[['Gleich leuchten ein paar Felder kurz auf. Merk dir genau, welche!','Wenn sie aus sind, tippe dieselben Felder an. Die Reihenfolge ist egal.','Jede Runde kommt ein Feld dazu. Ein falsches Feld kostet ein Herz – hier in der Übung kannst du in Ruhe probieren.'],['Сейчас несколько клеток ненадолго загорятся. Запомни, какие именно!','Когда они погаснут, нажми на те же клетки. Порядок не важен.','С каждым раундом клеток больше. Ошибка стоит одного сердечка — в тренировке можно спокойно пробовать.']],
 rechnen:[['Oben steht eine Rechenaufgabe. Rechne sie im Kopf.','Tippe unten auf das richtige Ergebnis. Grün heißt richtig, rot heißt falsch.','Mehrere richtige hintereinander geben Serienbonus. In der Übung läuft keine Zeit ab.'],['Вверху пример. Реши его в уме.','Нажми внизу правильный ответ. Зелёный — верно, красный — ошибка.','Несколько верных ответов подряд дают бонус за серию. В тренировке время не ограничено.']],
 farbe:[['Schau auf die FARBE der Schrift, nicht auf das Wort. Steht „Rot“ in Blau da, ist Blau richtig.','Tippe unten die passende Farbe an.','Achtung: Steht oben „Tippe das Wort“, zählt ausnahmsweise das Wort selbst!'],['Смотри на ЦВЕТ букв, а не на слово. Если «Красный» написан синим, правильно — синий.','Нажми внизу нужный цвет.','Внимание: если вверху написано «Нажми слово», считается само слово!']],
@@ -1670,8 +1970,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.4.1';
+const VERSION='2.5.0';
 const CHANGES=[
+{v:'2.5.0',d:'04.12.2026',de:['Neu: IQ-Test mit 30 Aufgaben aus 5 Bereichen – Zahlen, Muster, Raum, Logik, Sprache','Geschätzter IQ mit Glockenkurve, Auswertung pro Bereich und allen Lösungen','Übungsrunde mit Erklärung zu jeder Aufgabe'],ru:['Новое: IQ-тест — 30 заданий из 5 областей: числа, узоры, пространство, логика, язык','Примерный IQ с кривой распределения, итогами по областям и всеми решениями','Тренировка с объяснением к каждому заданию']},
 {v:'2.4.1',d:'03.12.2026',de:['Wörtersuche: viel größeres Wörterbuch für Bonuswörter – jetzt werden z. B. auch LEIM und ZUM erkannt'],ru:['Поиск слов: намного больше словарь для бонусных слов']},
 {v:'2.4.0',d:'03.12.2026',de:['4 neue Weltall-Spiele','Raketenstart: Rechnen gibt der Rakete Schub – bis zum Neptun','Meteor-Buchstaben: fallende Buchstaben-Meteore zu Wörtern fangen','Planeten-Duell: Welcher ist größer, kleiner, näher oder weiter weg?','Summen-Sterne: Asteroiden zur Zielzahl zusammenrechnen'],ru:['4 новые космические игры','Запуск ракеты: верные ответы дают ракете ускорение — до самого Нептуна','Буквы-метеоры: лови падающие буквы и собирай слова','Дуэль планет: какая больше, меньше, ближе или дальше?','Сумма звёзд: складывай астероиды до целевого числа']},
 {v:'2.3.0',d:'03.12.2026',de:['Neu: Design wählen – oben auf der Startseite (Farbpalette)','Zwei moderne Designs: „Modern Hell“ und „Modern Dunkel“','Tiefsee bleibt als drittes Design erhalten'],ru:['Новое: выбор дизайна — вверху на главном экране (палитра)','Два современных дизайна: «Модерн светлый» и «Модерн тёмный»','«Глубина» осталась третьим дизайном']},
@@ -1718,7 +2019,7 @@ function renderHome(){
   $('#cards').innerHTML=GAMES.filter(g=>tab=='Alle'||g.cat==tab).map((g,i)=>`<button class="card" data-id="${g.id}" style="--c:${g.col};--g:${lum(g.col)>.7?'#06232c':'#fff'};animation-delay:${i*.05}s;--sd:${(i*.7%7).toFixed(1)}s"><span class="ic">${g.icon}</span><b>${g.name}</b><span class="d">${g.desc}</span><span class="rec"><span class="mini">${starRow(starsFor(g,best[g.id]||0))}</span>${tx('Rekord','Рекорд')} ${best[g.id]||0}</span></button>`).join('');
 }
 $('#cards').onclick=e=>{const c=e.target.closest('.card');if(c)sfx.bubble(true);if(c)openGame(GAMES.find(g=>g.id==c.dataset.id))};
-function resetHud(){setScore(0,true);setBar(1);aux.innerHTML='';$('#bar').style.visibility=cur.timed?'visible':'hidden'}
+function resetHud(){scoreEl.parentElement.style.visibility='';setScore(0,true);setBar(1);aux.innerHTML='';$('#bar').style.visibility=cur.timed?'visible':'hidden'}
 function openGame(g){
   stopAll();combo=0;setDuck(g.id=='melodie'?.15:.55);cur=g;$('#gtitle').textContent=g.name;$('#game').style.setProperty('--c',g.col);$('#game').style.setProperty('--g',lum(g.col)>.7?'#06232c':'#fff');resetHud();show('game');
   PRACT=false;coach();const bst=store.get('best',{}),isNew=!(g.id in bst)&&!store.get('pr',[]).includes(g.id);
@@ -1746,6 +2047,7 @@ const home=()=>{stopAll();PRACT=false;coach();setDuck(1);$('#ov').hidden=true;re
 $('#menu').onclick=home;$('#back').onclick=home;
 /* ---------- Русская версия ---------- */
 const RU_G={
+iq:{n:'IQ-тест',d:'Насколько ты умён? С оценкой IQ',h:'30 заданий из 5 областей: числовые ряды, узоры, пространственное мышление, логика и язык. Они становятся всё сложнее. У тебя 20 минут, задания можно пропускать. В конце ты получишь примерную оценку IQ. Только для развлечения, это не настоящий тест.'},
 muster:{n:'Узор-память',d:'Запомни светящиеся клетки',h:'Несколько клеток ненадолго загорятся. Потом нажми ровно на них. С каждым раундом их больше, а поле растёт. У тебя 3 жизни.'},
 rechnen:{n:'Счёт в уме',d:'Спринт на 60 секунд',h:'Реши как можно больше примеров за 60 секунд. Серия правильных ответов приносит бонус. Чем лучше ты играешь, тем сложнее примеры.'},
 farbe:{n:'Цвет или слово',d:'Цвет или слово? Быстро!',h:'Название цвета написано другим цветом. Нажми цвет, которым написано слово. Но внимание: иногда игра просит само слово! 45 секунд.'},

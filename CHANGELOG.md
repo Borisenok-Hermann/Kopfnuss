@@ -3,6 +3,13 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.5.0 – 04.12.2026
+
+- Neu: IQ-Test mit 30 Aufgaben aus 5 Bereichen – Zahlen, Muster, Raum, Logik, Sprache
+- Aufgaben werden immer schwerer und sind bei jedem Test neu gemischt
+- Geschätzter IQ mit Glockenkurve, Auswertung pro Bereich und allen Lösungen mit Erklärung
+- Übungsrunde mit Erklärung zu jeder Aufgabe
+
 ## Version 2.4.1 – 03.12.2026
 
 - Wörtersuche: viel größeres Wörterbuch für Bonuswörter – jetzt werden z. B. auch LEIM und ZUM erkannt
