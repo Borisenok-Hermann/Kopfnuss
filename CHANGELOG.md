@@ -3,11 +3,18 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.6.0 – 10.12.2026
+
+- Neue Kategorie „Kyrillisch“ zum Lernen des russischen Alphabets
+- ABC Kyrillisch: alle 33 Buchstaben mit Laut, Beispielwort und Vorlesen
+- Buchstaben-Quiz: Buchstabe → Laut, Laut → Buchstabe oder Hören → Buchstabe
+- Wörter lesen: einfache russische Wörter entziffern
+- Buchstaben-Memory: Buchstabe und Laut finden
+
 ## Version 2.5.0 – 04.12.2026
 
 - Neu: IQ-Test mit 30 Aufgaben aus 5 Bereichen – Zahlen, Muster, Raum, Logik, Sprache
-- Aufgaben werden immer schwerer und sind bei jedem Test neu gemischt
-- Geschätzter IQ mit Glockenkurve, Auswertung pro Bereich und allen Lösungen mit Erklärung
+- Geschätzter IQ mit Glockenkurve, Auswertung pro Bereich und allen Lösungen
 - Übungsrunde mit Erklärung zu jeder Aufgabe
 
 ## Version 2.4.1 – 03.12.2026

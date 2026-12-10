@@ -1,8 +1,8 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-**Aktuelle Version: 2.5.0** · [Alle Änderungen](CHANGELOG.md)
+**Aktuelle Version: 2.6.0** · [Alle Änderungen](CHANGELOG.md)
 
-Ein Denkspiel im Browser mit 27 Mini-Spielen und einem IQ-Test, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
+Ein Denkspiel im Browser mit 31 Mini-Spielen und einem IQ-Test, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 Drei Designs zur Auswahl: **Tiefsee**, **Modern Hell** und **Modern Dunkel** (Farbpaletten-Knopf oben auf der Startseite).
 
@@ -41,8 +41,12 @@ Jedes Spiel hat eine **Übungsrunde**: ohne Zeitdruck und ohne Wertung, mit Schr
 | Meteor-Buchstaben | Fallende Buchstaben-Meteore zu Weltraum-Wörtern fangen |
 | Planeten-Duell | Welcher Planet ist größer, kleiner, näher oder weiter weg? |
 | Summen-Sterne | Asteroiden zur Zielzahl zusammenrechnen |
+| ABC Kyrillisch | Alle 33 russischen Buchstaben mit Laut, Beispielwort und Vorlesen |
+| Buchstaben-Quiz | Buchstabe → Laut, Laut → Buchstabe oder Hören → Buchstabe |
+| Wörter lesen | Einfache russische Wörter entziffern |
+| Buchstaben-Memory | Kyrillischen Buchstaben und Laut finden |
 
-Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter, Tempo und Weltall.
+Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter, Tempo, Weltall und Kyrillisch.
 
 Für deine Ergebnisse bekommst du Sterne, Rekorde und ein Gehirn-Level. Alles wird lokal im Browser gespeichert.
 
