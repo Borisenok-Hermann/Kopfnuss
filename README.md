@@ -1,6 +1,6 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-**Aktuelle Version: 2.6.0** · [Alle Änderungen](CHANGELOG.md)
+**Aktuelle Version: 2.7.0** · [Alle Änderungen](CHANGELOG.md)
 
 Ein Denkspiel im Browser mit 31 Mini-Spielen und einem IQ-Test, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
@@ -9,6 +9,8 @@ Drei Designs zur Auswahl: **Tiefsee**, **Modern Hell** und **Modern Dunkel** (Fa
 Sprachen: **Deutsch** und **Russisch** (Knopf oben links auf der Startseite). In der russischen Version haben Kreuzworträtsel, Wörtersuche, Buchstabensalat und Wort-Taucher eigene russische Wörter und eine kyrillische Tastatur.
 
 Jedes Spiel hat eine **Übungsrunde**: ohne Zeitdruck und ohne Wertung, mit Schritt-für-Schritt-Tipps.
+
+Die Kyrillisch-Spiele sind für Kinder gemacht: große Knöpfe, Bilder und ein **Sprachhelfer**, der vorliest, lobt und hilft. Er nutzt die beste russische Stimme des Geräts (auf dem iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Russisch → „Erweitert“ laden).
 
 ## Spiele
 
@@ -43,8 +45,8 @@ Jedes Spiel hat eine **Übungsrunde**: ohne Zeitdruck und ohne Wertung, mit Schr
 | Summen-Sterne | Asteroiden zur Zielzahl zusammenrechnen |
 | ABC Kyrillisch | Alle 33 russischen Buchstaben mit Laut, Beispielwort und Vorlesen |
 | Buchstaben-Quiz | Buchstabe → Laut, Laut → Buchstabe oder Hören → Buchstabe |
-| Wörter lesen | Einfache russische Wörter entziffern |
-| Buchstaben-Memory | Kyrillischen Buchstaben und Laut finden |
+| Wörter lesen | Russisches Wort lesen und das passende Bild antippen |
+| Buchstaben-Memory | Buchstabe und Bild (oder Laut) finden |
 
 Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter, Tempo, Weltall und Kyrillisch.
 

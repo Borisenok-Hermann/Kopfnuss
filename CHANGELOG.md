@@ -3,6 +3,14 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.7.0 – 11.12.2026
+
+- Kyrillisch-Spiele kindgerecht: große Knöpfe, Bilder statt Text, kürzere Runden
+- Neuer Sprachhelfer: Die Perle liest vor, lobt und hilft bei Fehlern – auf Russisch und Deutsch
+- Wählt automatisch die beste russische Stimme des Geräts; Stimme und Tempo einstellbar
+- Wörter lesen: Wort lesen und das passende Bild antippen
+- Buchstaben-Memory: Buchstabe und Bild finden (z. B. Б und Banane)
+
 ## Version 2.6.0 – 10.12.2026
 
 - Neue Kategorie „Kyrillisch“ zum Lernen des russischen Alphabets

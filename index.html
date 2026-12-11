@@ -499,6 +499,47 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 .fc.kyrf{font:800 42px/1 Nunito,sans-serif;color:#0b4352;flex-direction:column;gap:2px;display:flex;align-items:center;justify-content:center}
 .fc.kyrf small{font-size:24px;opacity:.6}
 .fc.kyrf.s{color:#c2410c;font-size:30px}
+#helper{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:65;display:flex;align-items:flex-end;gap:8px;pointer-events:none;max-width:min(92vw,420px)}
+#helper>svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+#helper .hb{padding:12px 16px;border-radius:20px 20px 20px 6px;background:#fff;color:#18181b;font:800 18px/1.3 Nunito,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+#helper.show{animation:hpop .45s cubic-bezier(.3,1.6,.5,1)}
+#helper.ok .hb{background:#dcfce7}#helper.bad .hb{background:#fff7ed}
+#helper.ok>svg{animation:hjump .6s .1s}
+@keyframes hpop{from{opacity:0;transform:translateY(40px) scale(.7)}}
+@keyframes hjump{40%{transform:translateY(-16px) rotate(-8deg)}}
+.lword{display:block;width:100%;border:0;color:inherit;cursor:pointer}
+.lem{display:block;font-size:64px;line-height:1.1;animation:pop .5s .1s backwards}
+.ltr span{color:var(--sun)}
+.ib.big{width:64px;height:64px;font-size:34px!important}
+.say{min-width:0;display:inline-flex;align-items:center;gap:8px;font-size:20px}
+.kq{cursor:pointer}
+.kq.hear{width:170px;height:170px;border-radius:50%;animation:pop .35s,hearp 2s 1s ease-in-out infinite}
+@keyframes hearp{50%{box-shadow:0 0 0 14px rgba(255,210,63,.15),0 16px 36px rgba(0,0,0,.25)}}
+.kopts{gap:14px}.kopts .opt{min-height:88px;font-size:36px;border-radius:24px}
+.kreveal{min-height:64px;margin-top:14px;display:flex;align-items:center;gap:12px;justify-content:center}
+.kreveal span{font-size:48px;animation:pop .4s}.kreveal b{font:800 28px Nunito,sans-serif;letter-spacing:2px}.kreveal em{font-style:normal;color:var(--sun)}
+.kw{display:block;border:0;background:none;color:var(--ink);cursor:pointer;font:800 clamp(46px,14vw,64px)/1.1 Nunito,sans-serif;letter-spacing:4px;animation:pop .35s;margin:0 auto 8px}
+.kpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,400px)}
+.kpic{display:grid;justify-items:center;gap:2px;padding:14px 6px 12px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid var(--line);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15),0 8px 18px rgba(0,0,0,.2);animation:pop .35s backwards;transition:transform .15s}
+.kpic:nth-child(2){animation-delay:.06s}.kpic:nth-child(3){animation-delay:.12s}.kpic:nth-child(4){animation-delay:.18s}
+.kpic:active{transform:scale(.94)}
+.kpic span{font-size:66px;line-height:1.15}.kpic small{font-weight:800;font-size:15px;color:var(--mut)}
+.kpic.good{background:rgba(95,224,208,.35);box-shadow:0 0 0 3px var(--aqua),0 0 30px rgba(95,224,208,.5)}
+.kpic.bad{background:rgba(255,122,89,.3);animation:shk .4s}
+.fc.kyrf .ke{font-size:46px}.fc.kyrf .kt{font-size:30px}
+#game.kid .hud{padding:8px 14px}
+/* Sprachhelfer-Einstellungen */
+#vx{position:fixed;inset:0;z-index:57;display:grid;place-items:center;padding:20px;background:rgba(2,16,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s}
+.vxb{text-align:left;margin:12px 0 16px;display:grid;gap:8px}
+.vrow{display:flex;align-items:center;gap:10px}.vrow span{flex:1;font-weight:700;font-size:15px}
+.vrow select{flex:1;min-width:0;min-height:44px;border-radius:12px;padding:0 10px;font:700 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.vrow input[type=range]{flex:1;accent-color:var(--coral)}
+.vlab{font-weight:800;font-size:13px;color:var(--mut);margin-top:6px}
+.vtip{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--mut);font-weight:700}
+.vwarn{margin:0;color:var(--coral);font-weight:800;font-size:14px}
+.sw{flex:none;width:58px;height:34px;border-radius:99px;background:rgba(128,128,128,.4);position:relative;transition:background .2s}
+.sw i{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sw.on{background:#34c759}.sw.on i{transform:translateX(24px)}
 /* ===== Designs: Modern Hell / Modern Dunkel ===== */
 .mesh,.mlogo{display:none}
 html.t-light,html.t-dark{--coral:#ff5b3a;--sun:#f59e0b}
@@ -769,6 +810,8 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
 </div></div>
 <div id="nw" hidden><div class="modal news" role="dialog"><h3 id="nwt"></h3><div class="nl"></div><button class="btn" id="nwc"></button></div></div>
 <div id="ts" hidden><div class="modal news" role="dialog"><h3 id="tst"></h3><div class="tl3"></div><button class="btn ghost" id="tsc"></button></div></div>
+<div id="helper" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="mascg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6ff"/><stop offset="1" stop-color="#b4a3cf"/></radialGradient></defs><circle cx="24" cy="25" r="20" fill="url(#mascg2)"/><ellipse cx="17" cy="15" rx="5" ry="3" fill="#fff" opacity=".9" transform="rotate(-25 17 15)"/><circle cx="18" cy="25" r="2.6" fill="#173a44"/><circle cx="30" cy="25" r="2.6" fill="#173a44"/><path d="M19 31q5 4 10 0" stroke="#173a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/><circle cx="34.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/></svg><div class="hb"></div></div>
+<div id="vx" hidden><div class="modal news" role="dialog"><h3 id="vxt"></h3><div class="vxb"></div><button class="btn" id="vxc"></button></div></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -1103,20 +1146,20 @@ const GAMES=[
 {id:'summe',name:'Summen-Sterne',desc:'Rechne zur Zielzahl',col:'#fde047',stars:[150,350,550],timed:true,
  icon:'<svg viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="6.5"/><path d="M14 2v4M14 22v4M2 14h4M22 14h4M5.5 5.5l2.8 2.8M19.7 19.7l2.8 2.8M5.5 22.5l2.8-2.8M19.7 8.3l2.8-2.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><text x="14" y="17.3" font-size="8.5" font-weight="800" text-anchor="middle" fill="#fde047" font-family="sans-serif">+</text></svg>',
  how:'In der Sonne steht eine Zielzahl. Tippe Asteroiden an, deren Zahlen zusammen genau die Zielzahl ergeben. Zu viel? Dann geht es von vorne los. 60 Sekunden.',start(){startSumme()}},
-{id:'kyr_lern',name:'ABC Kyrillisch',desc:'Alle 33 Buchstaben lernen',col:'#fecdd3',stars:[150,250,330],timed:false,
+{id:'kyr_lern',name:'ABC Kyrillisch',desc:'Alle 33 Buchstaben mit Bildern',col:'#fecdd3',stars:[150,250,330],timed:false,
  icon:'<svg viewBox="0 0 28 28"><rect x="2" y="3" width="24" height="22" rx="6" fill="currentColor"/><text x="14" y="19.5" font-size="14.3" font-weight="800" text-anchor="middle" fill="#fecdd3" font-family="sans-serif">Б</text></svg>',
- how:'Lerne alle 33 russischen Buchstaben: Wie sieht er groß und klein aus, wie klingt er, und ein Beispielwort dazu – auf Wunsch auch vorgelesen. Wische oder tippe dich durch das Alphabet.',start(){startKyrLern()}},
-{id:'kyr_quiz',name:'Buchstaben-Quiz',desc:'Wie klingt der Buchstabe?',col:'#bbf7d0',stars:[350,600,800],timed:false,
+ how:'Lerne alle 33 russischen Buchstaben: groß und klein, wie sie klingen, und ein Bild-Wort dazu. Die Perle liest alles vor! Wische oder tippe dich durch das Alphabet.',start(){startKyrLern()}},
+{id:'kyr_quiz',name:'Buchstaben-Quiz',desc:'Hören, sehen, antippen',col:'#bbf7d0',stars:[350,600,800],timed:false,
  icon:'<svg viewBox="0 0 28 28"><rect x="2" y="3" width="24" height="22" rx="6" fill="currentColor"/><text x="14" y="19.5" font-size="11.7" font-weight="800" text-anchor="middle" fill="#bbf7d0" font-family="sans-serif">Ж?</text></svg>',
- how:'Teste dein kyrillisches Alphabet: Erkenne den Laut eines Buchstabens, finde den Buchstaben zu einem Laut oder hör zu und tippe den richtigen an. 15 Fragen.',
- modes:[{label:'Buchstabe → Laut',v:0},{label:'Laut → Buchstabe',v:1},{label:'Hören → Buchstabe',v:2}],start(m){startKyrQuiz(m)}},
-{id:'kyr_wort',name:'Wörter lesen',desc:'Russische Wörter entziffern',col:'#bae6fd',stars:[300,500,700],timed:false,
+ how:'Die Perle fragt, du antwortest: Wie klingt der Buchstabe? Wo ist der Buchstabe? Oder hör zu und finde ihn! 10 Fragen mit großen Knöpfen.',
+ modes:[{label:'Hören → Buchstabe',v:2},{label:'Laut → Buchstabe',v:1},{label:'Buchstabe → Laut',v:0}],start(m){startKyrQuiz(m)}},
+{id:'kyr_wort',name:'Wörter lesen',desc:'Wort lesen, Bild finden',col:'#bae6fd',stars:[300,500,700],timed:false,
  icon:'<svg viewBox="0 0 28 28"><rect x="2" y="3" width="24" height="22" rx="6" fill="currentColor"/><text x="14" y="18" font-size="9.8" font-weight="800" text-anchor="middle" fill="#bae6fd" font-family="sans-serif">ДОМ</text></svg>',
- how:'Lies einfache russische Wörter wie МАМА, КОТ oder ДОМ und tippe die deutsche Bedeutung an. Danach siehst und hörst du, wie das Wort klingt. 12 Wörter.',start(){startKyrWort()}},
-{id:'kyr_memo',name:'Buchstaben-Memory',desc:'Buchstabe und Laut finden',col:'#ddd6fe',stars:[300,450,600],timed:false,
+ how:'Lies ein russisches Wort wie КОТ oder ДОМ und tippe auf das passende Bild. Die Perle liest dir das Wort vor, wenn du draufdrückst. 10 Wörter.',start(){startKyrWort()}},
+{id:'kyr_memo',name:'Buchstaben-Memory',desc:'Buchstabe und Bild finden',col:'#ddd6fe',stars:[300,450,600],timed:false,
  icon:'<svg viewBox="0 0 28 28"><rect x="2" y="3" width="24" height="22" rx="6" fill="currentColor"/><text x="14" y="19.5" font-size="14.3" font-weight="800" text-anchor="middle" fill="#ddd6fe" font-family="sans-serif">Я</text></svg>',
- how:'Memory mit dem kyrillischen Alphabet: Finde immer den Buchstaben und seinen Laut, zum Beispiel Я und „ja“.',
- modes:[{label:'12 Karten · leicht',v:6},{label:'20 Karten · schwer',v:10}],start(m){startKyrMemo(m)}}
+ how:'Memory mit dem kyrillischen Alphabet: Finde den Buchstaben und das Bild, das damit anfängt – zum Beispiel Б und die Banane. Jede Karte wird vorgelesen.',
+ modes:[{label:'6 Paare · Buchstabe & Bild',v:6},{label:'10 Paare · Buchstabe & Bild',v:10},{label:'8 Paare · Buchstabe & Laut',v:108}],start(m){startKyrMemo(m)}}
 ];
 const CAT={iq:'Logik',muster:'Gedächtnis',rechnen:'Tempo',farbe:'Tempo',schiebe:'Logik',folge:'Logik',zaehlen:'Tempo',anders:'Tempo',melodie:'Gedächtnis',licht:'Logik',kreuz:'Wörter',suche:'Wörter',sudoku:'Logik',p2048:'Logik',nono:'Logik',memo:'Gedächtnis',code:'Logik',hanoi:'Logik',salat:'Wörter',taucher:'Wörter',ttt:'Logik',sterne:'Weltall',planeten:'Weltall',rakete:'Weltall',meteor:'Weltall',duell:'Weltall',summe:'Weltall',kyr_lern:'Kyrillisch',kyr_quiz:'Kyrillisch',kyr_wort:'Kyrillisch',kyr_memo:'Kyrillisch'};
 GAMES.forEach(g=>g.cat=CAT[g.id]||'Logik');
@@ -1445,62 +1488,95 @@ function startSumme(){
     else if(s>target){streak=0;sfx.bad();buzz(60);shake(sg);sel=[];upd();hud()}
     else upd()};
 }
-/* ---------- Kyrillisch lernen ---------- */
+/* ---------- Kyrillisch lernen (kindgerecht) ---------- */
 const ALPHA=[
-['А','а','a','wie „a“ in Mama','а','АРБУЗ','Wassermelone'],
-['Б','б','b','wie „b“ in Ball','бэ','БАНАН','Banane'],
-['В','в','w','wie „w“ in Wasser','вэ','ВОДА','Wasser'],
-['Г','г','g','wie „g“ in Gans','гэ','ГРИБ','Pilz'],
-['Д','д','d','wie „d“ in Dach','дэ','ДОМ','Haus'],
-['Е','е','je','wie „je“ in jemand','е','ЕЛЬ','Tanne'],
-['Ё','ё','jo','wie „jo“ in Joghurt','ё','ЁЖ','Igel'],
-['Ж','ж','zh','wie „g“ in Garage','жэ','ЖУК','Käfer'],
-['З','з','s','weiches „s“ wie in Sonne','зэ','ЗУБ','Zahn'],
-['И','и','i','wie „i“ in Igel','и','ИГРА','Spiel'],
-['Й','й','j','kurzes „j“ wie in Mai','и краткое','ЙОГУРТ','Joghurt'],
-['К','к','k','wie „k“ in Katze','ка','КОТ','Kater'],
-['Л','л','l','wie „l“ in Lampe','эль','ЛУНА','Mond'],
-['М','м','m','wie „m“ in Maus','эм','МАМА','Mama'],
-['Н','н','n','wie „n“ in Nase','эн','НОС','Nase'],
-['О','о','o','wie „o“ in Ofen','о','ОКНО','Fenster'],
-['П','п','p','wie „p“ in Papa','пэ','ПАПА','Papa'],
-['Р','р','r','gerolltes „r“','эр','РЫБА','Fisch'],
-['С','с','ss','scharfes „s“ wie in Fluss','эс','СОК','Saft'],
-['Т','т','t','wie „t“ in Tisch','тэ','ТОРТ','Torte'],
-['У','у','u','wie „u“ in Uhr','у','УТКА','Ente'],
-['Ф','ф','f','wie „f“ in Fisch','эф','ФЛАГ','Flagge'],
-['Х','х','ch','wie „ch“ in Bach','ха','ХЛЕБ','Brot'],
-['Ц','ц','z','wie „z“ in Zahn','цэ','ЦВЕТОК','Blume'],
-['Ч','ч','tsch','wie „tsch“ in Matsch','че','ЧАЙ','Tee'],
-['Ш','ш','sch','wie „sch“ in Schule','ша','ШАР','Kugel'],
-['Щ','щ','schtsch','langes, weiches „sch“','ща','ЩУКА','Hecht'],
-['Ъ','ъ','(hart)','Härtezeichen – stumm, trennt Silben','твёрдый знак','ПОДЪЕЗД','Hauseingang'],
-['Ы','ы','y','dumpfes „i“, Zunge weit hinten','ы','СЫР','Käse'],
-['Ь','ь','(weich)','Weichheitszeichen – stumm, macht den Laut davor weich','мягкий знак','ЛОСЬ','Elch'],
-['Э','э','e','offenes „e“ wie in Ende','э','ЭХО','Echo'],
-['Ю','ю','ju','wie „ju“ in Jubel','ю','ЮБКА','Rock'],
-['Я','я','ja','wie „ja“','я','ЯБЛОКО','Apfel']];
-const RWORDS=[['МАМА','Mama'],['ПАПА','Papa'],['КОТ','Kater'],['ДОМ','Haus'],['СОК','Saft'],['НОС','Nase'],['ЛУНА','Mond'],['РЫБА','Fisch'],['ХЛЕБ','Brot'],['ВОДА','Wasser'],['ЧАЙ','Tee'],['СЫР','Käse'],['СУП','Suppe'],['МЯЧ','Ball'],['ЛЕС','Wald'],['МОРЕ','Meer'],['СОЛНЦЕ','Sonne'],['ЗВЕЗДА','Stern'],['КНИГА','Buch'],['ШКОЛА','Schule'],['МАШИНА','Auto'],['ЯБЛОКО','Apfel'],['БАНАН','Banane'],['ЖУК','Käfer'],['ЁЖ','Igel'],['УТКА','Ente'],['СОБАКА','Hund'],['ПТИЦА','Vogel'],['ДРУГ','Freund'],['РУКА','Hand'],['НОГА','Bein'],['ГЛАЗ','Auge'],['ДЕРЕВО','Baum'],['ЦВЕТОК','Blume'],['ОКНО','Fenster'],['ДВЕРЬ','Tür'],['СТОЛ','Tisch'],['СТУЛ','Stuhl'],['ЧАСЫ','Uhr'],['ДОЖДЬ','Regen'],['СНЕГ','Schnee'],['ЗИМА','Winter'],['ЛЕТО','Sommer'],['МОЛОКО','Milch'],['ЮБКА','Rock'],['ГРИБ','Pilz'],['ИГРА','Spiel'],['ТОРТ','Torte'],['АРБУЗ','Wassermelone'],['КОНФЕТА','Bonbon']];
+['А','а','a','wie „a“ in Mama','а','АРБУЗ','Wassermelone','🍉'],
+['Б','б','b','wie „b“ in Ball','бэ','БАНАН','Banane','🍌'],
+['В','в','w','wie „w“ in Wasser','вэ','ВОДА','Wasser','💧'],
+['Г','г','g','wie „g“ in Gans','гэ','ГРИБ','Pilz','🍄'],
+['Д','д','d','wie „d“ in Dach','дэ','ДОМ','Haus','🏠'],
+['Е','е','je','wie „je“ in jemand','е','ЕЛЬ','Tanne','🎄'],
+['Ё','ё','jo','wie „jo“ in Joghurt','ё','ЁЖ','Igel','🦔'],
+['Ж','ж','zh','wie „g“ in Garage','жэ','ЖУК','Käfer','🪲'],
+['З','з','s','weiches „s“ wie in Sonne','зэ','ЗУБ','Zahn','🦷'],
+['И','и','i','wie „i“ in Igel','и','ИГРА','Spiel','🎲'],
+['Й','й','j','kurzes „j“ wie in Mai','и краткое','ЙОГУРТ','Joghurt','🥛'],
+['К','к','k','wie „k“ in Katze','ка','КОТ','Kater','🐈'],
+['Л','л','l','wie „l“ in Lampe','эль','ЛУНА','Mond','🌙'],
+['М','м','m','wie „m“ in Maus','эм','МАМА','Mama','👩'],
+['Н','н','n','wie „n“ in Nase','эн','НОС','Nase','👃'],
+['О','о','o','wie „o“ in Ofen','о','ОКНО','Fenster','🪟'],
+['П','п','p','wie „p“ in Papa','пэ','ПАПА','Papa','👨'],
+['Р','р','r','gerolltes „r“','эр','РЫБА','Fisch','🐟'],
+['С','с','ss','scharfes „s“ wie in Fluss','эс','СОК','Saft','🧃'],
+['Т','т','t','wie „t“ in Tisch','тэ','ТОРТ','Torte','🎂'],
+['У','у','u','wie „u“ in Uhr','у','УТКА','Ente','🦆'],
+['Ф','ф','f','wie „f“ in Fisch','эф','ФЛАГ','Flagge','🚩'],
+['Х','х','ch','wie „ch“ in Bach','ха','ХЛЕБ','Brot','🍞'],
+['Ц','ц','z','wie „z“ in Zahn','цэ','ЦВЕТОК','Blume','🌸'],
+['Ч','ч','tsch','wie „tsch“ in Matsch','че','ЧАЙ','Tee','🍵'],
+['Ш','ш','sch','wie „sch“ in Schule','ша','ШАР','Ballon','🎈'],
+['Щ','щ','schtsch','langes, weiches „sch“','ща','ЩУКА','Hecht','🐊'],
+['Ъ','ъ','(hart)','Härtezeichen – stumm, trennt Silben','твёрдый знак','ПОДЪЕЗД','Hauseingang','🚪'],
+['Ы','ы','y','dumpfes „i“, Zunge weit hinten','ы','СЫР','Käse','🧀'],
+['Ь','ь','(weich)','Weichheitszeichen – stumm, macht den Laut davor weich','мягкий знак','ЛОСЬ','Elch','🫎'],
+['Э','э','e','offenes „e“ wie in Ende','э','ЭХО','Echo','🏔️'],
+['Ю','ю','ju','wie „ju“ in Jubel','ю','ЮБКА','Rock','👗'],
+['Я','я','ja','wie „ja“','я','ЯБЛОКО','Apfel','🍎']];
+ALPHA[26][7]='🐟';
+const RWORDS=[['МАМА','Mama','👩'],['ПАПА','Papa','👨'],['КОТ','Kater','🐈'],['ДОМ','Haus','🏠'],['СОК','Saft','🧃'],['НОС','Nase','👃'],['ЛУНА','Mond','🌙'],['РЫБА','Fisch','🐟'],['ХЛЕБ','Brot','🍞'],['ВОДА','Wasser','💧'],['ЧАЙ','Tee','🍵'],['СЫР','Käse','🧀'],['СУП','Suppe','🍲'],['МЯЧ','Ball','⚽'],['ЛЕС','Wald','🌲'],['МОРЕ','Meer','🌊'],['СОЛНЦЕ','Sonne','☀️'],['ЗВЕЗДА','Stern','⭐'],['КНИГА','Buch','📖'],['ШКОЛА','Schule','🏫'],['МАШИНА','Auto','🚗'],['ЯБЛОКО','Apfel','🍎'],['БАНАН','Banane','🍌'],['ЖУК','Käfer','🪲'],['ЁЖ','Igel','🦔'],['УТКА','Ente','🦆'],['СОБАКА','Hund','🐕'],['ПТИЦА','Vogel','🐦'],['РУКА','Hand','✋'],['НОГА','Bein','🦵'],['ГЛАЗ','Auge','👁️'],['ДЕРЕВО','Baum','🌳'],['ЦВЕТОК','Blume','🌸'],['ОКНО','Fenster','🪟'],['ДВЕРЬ','Tür','🚪'],['СТУЛ','Stuhl','🪑'],['ЧАСЫ','Uhr','⌚'],['ДОЖДЬ','Regen','🌧️'],['СНЕГ','Schnee','❄️'],['ЗИМА','Winter','⛄'],['МОЛОКО','Milch','🥛'],['ЮБКА','Rock','👗'],['ГРИБ','Pilz','🍄'],['ИГРА','Spiel','🎲'],['ТОРТ','Torte','🎂'],['АРБУЗ','Wassermelone','🍉'],['КОНФЕТА','Bonbon','🍬'],['ЛОДКА','Boot','⛵'],['САМОЛЁТ','Flugzeug','✈️'],['ЛЕВ','Löwe','🦁']];
 const TRL={А:'a',Б:'b',В:'w',Г:'g',Д:'d',Е:'je',Ё:'jo',Ж:'zh',З:'s',И:'i',Й:'j',К:'k',Л:'l',М:'m',Н:'n',О:'o',П:'p',Р:'r',С:'s',Т:'t',У:'u',Ф:'f',Х:'ch',Ц:'z',Ч:'tsch',Ш:'sch',Щ:'schtsch',Ъ:'',Ы:'y',Ь:'',Э:'e',Ю:'ju',Я:'ja'};
 const translit=w=>[...w].map((c,i)=>{let t=TRL[c]??c;if(c=='Е'&&i>0&&!'АЕЁИОУЫЭЮЯЬЪ'.includes(w[i-1]))t='e';return t}).join('');
-const SPK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-function sayRu(t){try{if(!('speechSynthesis' in window))return false;const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='ru-RU';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/^ru/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
-const hasRuVoice=()=>{try{return speechSynthesis.getVoices().some(v=>/^ru/i.test(v.lang))}catch(e){return false}};
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const markW=(w,L)=>{const i=w.indexOf(L);return i<0?w:w.slice(0,i)+`<em>${L}</em>`+w.slice(i+1)};
+
+/* ---------- Sprachhelfer ---------- */
+const VOX={on:store.get('vox',true),rate:store.get('voxRate',.85),ru:store.get('voxRu',''),de:store.get('voxDe','')};
+const hasTTS=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!='undefined'}catch(e){return false}};
+const voicesFor=l=>{try{return speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(l))}catch(e){return[]}};
+const vScore=v=>(/premium/i.test(v.name)?30:0)+(/enhanced|erweitert|улучш|neural|natural/i.test(v.name)?20:0)+(/siri/i.test(v.name)?15:0)+(/google/i.test(v.name)?8:0)+(/milena|yuri|katya|irina|anna|helena|markus|petra|yannick/i.test(v.name)?4:0)+(v.localService?1:0);
+function bestVoice(l){const vs=voicesFor(l),pref=l=='ru'?VOX.ru:VOX.de;return vs.find(v=>v.name==pref)||vs.sort((a,b)=>vScore(b)-vScore(a))[0]||null}
+function speak(text,l,o={}){if(!hasTTS()||(!VOX.on&&!o.force))return false;try{if(o.cancel)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=l=='ru'?'ru-RU':'de-DE';const v=bestVoice(l);if(v)u.voice=v;u.rate=VOX.rate*(o.slow?.85:1);u.pitch=o.pitch||1.05;speechSynthesis.speak(u);return true}catch(e){return false}}
+const sayRu=(t,o={})=>speak(t.toLowerCase(),'ru',{force:true,cancel:true,...o});
+const uiSay=(de,ru,o={})=>speak(LANG=='ru'?ru:de,LANG=='ru'?'ru':'de',o);
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#vx').hidden)showVox()})}catch(e){}
+const PRAISE={de:['Super!','Toll gemacht!','Richtig!','Klasse!','Prima!','Spitze!','Wow, sehr gut!'],ru:['Молодец!','Отлично!','Правильно!','Умница!','Здорово!','Супер!','Вот это да!']};
+const OOPS={de:['Fast!','Nicht schlimm!','Knapp daneben!','Versuch es weiter!'],ru:['Почти!','Ничего страшного!','Чуть-чуть мимо!','Не сдавайся!']};
+let helpT=0;
+function helper(txt,mood){const h=$('#helper');h.querySelector('.hb').textContent=txt;h.className='show '+(mood||'');h.hidden=false;clearTimeout(helpT);helpT=setTimeout(()=>{h.className='';h.hidden=true},2300)}
+function cheer(){const t=pick(PRAISE[LANG=='ru'?'ru':'de']);helper(t,'ok');uiSay(t,t,{cancel:true});return t}
+function oops(extraDe,extraRu,ruWord){const t=pick(OOPS[LANG=='ru'?'ru':'de']);helper(t+' '+(LANG=='ru'?extraRu:extraDe),'bad');uiSay(t+' '+extraDe,t+' '+extraRu,{cancel:true});if(ruWord&&LANG!='ru')later(()=>speak(ruWord.toLowerCase(),'ru',{slow:true}),900)}
+function showVox(){
+  const ru=voicesFor('ru').sort((a,b)=>vScore(b)-vScore(a)),de=voicesFor('de').sort((a,b)=>vScore(b)-vScore(a)),bR=bestVoice('ru'),bD=bestVoice('de');
+  const opt=(vs,b)=>vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${b&&v.name==b.name?' selected':''}>${v.name.replace(/</g,'&lt;')}${vScore(v)>=20?' ★':''}</option>`).join('');
+  $('#vxt').textContent=tx('Sprachhelfer','Голосовой помощник');$('#vxc').textContent=tx('Fertig','Готово');
+  $('#vx').querySelector('.vxb').innerHTML=`<div class="vrow"><span>${tx('Spricht automatisch mit (vorlesen, loben, helfen)','Говорит сам (читает, хвалит, помогает)')}</span><button class="sw${VOX.on?' on':''}" id="vxon" aria-label="an/aus"><i></i></button></div>
+   <label class="vlab">${tx('Russische Stimme','Русский голос')}</label>${ru.length?`<div class="vrow"><select id="vru">${opt(ru,bR)}</select><button class="cb" id="tru">${tx('Probe','Тест')}</button></div>`:`<p class="vwarn">${tx('Auf diesem Gerät ist keine russische Stimme installiert.','На этом устройстве нет русского голоса.')}</p>`}
+   ${LANG=='ru'?'':`<label class="vlab">Deutsche Stimme</label>${de.length?`<div class="vrow"><select id="vde">${opt(de,bD)}</select><button class="cb" id="tde">Probe</button></div>`:''}`}
+   <label class="vlab">${tx('Sprechtempo','Скорость речи')}</label><div class="vrow"><span>🐢</span><input type="range" id="vrate" min="0.55" max="1.15" step="0.05" value="${VOX.rate}"><span>🐇</span></div>
+   <p class="vtip">${tx('Tipp fürs iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Russisch. Lade dort eine Stimme mit „Erweitert“ oder „Premium“ – sie klingt viel natürlicher. Danach erscheint sie hier mit ★.','Совет для iPhone: Настройки › Универсальный доступ › Устное содержимое › Голоса › Русский. Загрузи голос с пометкой «Улучшенный» — он звучит намного естественнее. Потом он появится здесь со ★.')}</p>`;
+  const sv=()=>{store.set('vox',VOX.on);store.set('voxRate',VOX.rate);store.set('voxRu',VOX.ru);store.set('voxDe',VOX.de)};
+  $('#vxon').onclick=()=>{VOX.on=!VOX.on;sv();$('#vxon').classList.toggle('on',VOX.on);if(VOX.on)uiSay('Ich bin wieder da!','Я снова с тобой!',{cancel:true})};
+  const r=$('#vru');if(r)r.onchange=()=>{VOX.ru=r.value;sv();sayRu('Привет! Давай учить буквы вместе.')};
+  const d=$('#vde');if(d)d.onchange=()=>{VOX.de=d.value;sv();speak('Hallo! Lass uns zusammen Buchstaben lernen.','de',{force:true,cancel:true})};
+  const tr=$('#tru');if(tr)tr.onclick=()=>sayRu('Привет! Давай учить буквы вместе. А, Бэ, Вэ!');
+  const td=$('#tde');if(td)td.onclick=()=>speak('Hallo! Lass uns zusammen Buchstaben lernen.','de',{force:true,cancel:true});
+  $('#vrate').oninput=e=>{VOX.rate=+e.target.value;sv()};$('#vrate').onchange=()=>sayRu('Скорость речи',{});
+  $('#vx').hidden=false}
+$('#vx').onclick=e=>{if(e.target.id=='vx'||e.target.id=='vxc')$('#vx').hidden=true};
 
 function startKyrLern(){
   let i=0,done=false;const seen=new Set();
-  stage.innerHTML=`<div class="wrapq"><div class="lcard" id="lc"></div><div class="lnav"><button class="ib" id="lp" aria-label="${tx('Zurück','Назад')}">‹</button><span id="ln"></span><button class="ib" id="lx" aria-label="${tx('Weiter','Далее')}">›</button></div><div class="lgrid">${ALPHA.map((a,k)=>`<button data-k="${k}">${a[0]}</button>`).join('')}</div></div>`;
+  stage.innerHTML=`<div class="wrapq"><div class="lcard" id="lc"></div><div class="lnav"><button class="ib big" id="lp" aria-label="${tx('Zurück','Назад')}">‹</button><span id="ln"></span><button class="ib big" id="lx" aria-label="${tx('Weiter','Далее')}">›</button></div><div class="lgrid">${ALPHA.map((a,k)=>`<button data-k="${k}">${a[0]}</button>`).join('')}</div></div>`;
   const lc=$('#lc'),grid=[...stage.querySelectorAll('.lgrid button')];
-  function show(k,dir){i=(k+33)%33;const[U,l,tr,h,nm,w,de]=ALPHA[i];seen.add(i);
-    lc.innerHTML=`<div class="lbig"><span>${U}</span><span class="lo">${l}</span></div><div class="ltr">${tx('Laut','Звук')}: <b>${tr}</b></div><p class="lhint">${LANG=='ru'?'Название: <b>'+nm+'</b>':h}</p><div class="lword"><b>${markW(w,U)}</b><small>${translit(w)} · ${tx('heißt','по-немецки')}: ${de}</small></div><button class="btn ghost say" id="say">${SPK} ${tx('Anhören','Послушать')}</button>`;
+  function read(){const[U,,,,nm,w]=ALPHA[i];sayRu(`${nm}. ${w}`,{slow:true})}
+  function show(k,dir){i=(k+33)%33;const[U,l,tr,h,nm,w,de,em]=ALPHA[i];seen.add(i);
+    lc.innerHTML=`<div class="lbig"><span>${U}</span><span class="lo">${l}</span></div><div class="ltr">${tx('Laut','Звук')}: <b>${tr}</b> · <span>${nm}</span></div>${LANG=='ru'?'':`<p class="lhint">${h}</p>`}<button class="lword" id="lw"><span class="lem">${em}</span><b>${markW(w,U)}</b><small>${translit(w)} · ${tx('heißt','по-немецки')}: ${de}</small></button><button class="btn say" id="say">${SPK} ${tx('Anhören','Послушать')}</button>`;
     lc.classList.remove('fl','fr');void lc.offsetWidth;lc.classList.add(dir<0?'fr':'fl');
     $('#ln').textContent=`${i+1} / 33`;grid.forEach((b,k)=>{b.classList.toggle('seen',seen.has(k));b.classList.toggle('cur',k==i)});
-    aux.innerHTML=`<span class="pill">${seen.size}/33 ${tx('gelernt','изучено')}</span>`;setScore(seen.size*10,true);
-    $('#say').onclick=()=>{if(!sayRu(nm+'. '+w))floatText(tx('Keine Sprachausgabe','Нет озвучки'),innerWidth/2,innerHeight/2,'#ff7a59');sfx.bubble(true)};
-    sfx.slide();
-    if(seen.size==33&&!done){done=true;const[x,y]=center(lc);burst(x,y,60);sfx.win();later(()=>{const b=document.createElement('button');b.className='btn';b.textContent=tx('Alle 33 gelernt – Fertig!','Все 33 изучены — готово!');b.onclick=()=>finish(330);stage.querySelector('.wrapq').appendChild(b)},600)}}
+    aux.innerHTML=`<span class="pill">⭐ ${seen.size}/33</span>`;setScore(seen.size*10,true);
+    $('#say').onclick=read;$('#lw').onclick=read;sfx.slide();if(VOX.on)later(read,250);
+    if(seen.size==33&&!done){done=true;const[x,y]=center(lc);burst(x,y,60);sfx.win();later(()=>{helper(tx('Du kennst jetzt alle 33 Buchstaben!','Ты знаешь все 33 буквы!'),'ok');uiSay('Wow! Du kennst jetzt alle 33 Buchstaben!','Ура! Ты знаешь все 33 буквы!',{cancel:true});const b=document.createElement('button');b.className='btn';b.textContent=tx('Alle 33 gelernt – Fertig!','Все 33 изучены — готово!');b.onclick=()=>finish(330);stage.querySelector('.wrapq').appendChild(b)},800)}}
   $('#lp').onclick=()=>show(i-1,-1);$('#lx').onclick=()=>show(i+1,1);
   stage.querySelector('.lgrid').onclick=e=>{const b=e.target.closest('[data-k]');if(b)show(+b.dataset.k,+b.dataset.k<i?-1:1)};
   let sx=null;lc.onpointerdown=e=>sx=e.clientX;lc.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)show(i+(dx<0?1:-1),dx<0?1:-1)};
@@ -1508,46 +1584,51 @@ function startKyrLern(){
   show(0,1)}
 
 const CONF={Ш:'ЩЖЧ',Щ:'ШЧЦ',Е:'ЭЁИ',Э:'ЕЮ',И:'ЙЫ',Й:'ИЫ',Ь:'ЪЫ',Ъ:'ЬЫ',Ж:'ШЗ',З:'СЖ',С:'ЗЦ',Ц:'ЧС',Ч:'ЦШ',Ю:'ЯУ',Я:'ЮА',Ё:'ЕЮ',Р:'ПЯ',П:'РН',Н:'ИП',В:'БФ',Б:'ВП',Г:'КХ',Х:'КГ',Ы:'ИЬ',У:'ЮО',О:'УА'};
-function kyrOpts(k){const L=ALPHA[k][0],c=[...(CONF[L]||'')].map(x=>ALPHA.findIndex(a=>a[0]==x)).filter(x=>x>=0);const o=new Set([k,...shuffle(c).slice(0,2)]);while(o.size<4)o.add(ri(0,32));return shuffle([...o])}
+function kyrOpts(k,n=4){const L=ALPHA[k][0],c=[...(CONF[L]||'')].map(x=>ALPHA.findIndex(a=>a[0]==x)).filter(x=>x>=0);const o=new Set([k,...shuffle(c).slice(0,Math.min(2,n-1))]);while(o.size<n)o.add(ri(0,32));return shuffle([...o])}
 function startKyrQuiz(m){
-  cur.lastMode=m;const N=15,Q=shuffle([...Array(33).keys()]).slice(0,N);let qi=0,streak=0;const voice=m==2&&('speechSynthesis' in window);
-  function next(){if(qi>=N){finish(score);return}const k=Q[qi],[U,l,tr,h,nm]=ALPHA[k],opts=kyrOpts(k);
-    aux.innerHTML=`<span class="pill">${qi+1}/${N}</span><span class="pill">${tx('Serie','Серия')} ${streak}</span>`;
-    let card;if(m==0)card=`<div class="kq big">${U}<span>${l}</span></div><p class="qlabel">${tx('Wie klingt dieser Buchstabe?','Как звучит эта буква?')}</p>`;
-    else if(m==1)card=`<div class="kq snd">${tr}</div><p class="qlabel">${LANG=='ru'?'Название: '+nm:h} – ${tx('welcher Buchstabe?','какая буква?')}</p>`;
-    else card=`<button class="kq hear" id="hear">${SPK.replace(/20/g,'54')}</button><p class="qlabel">${tx('Hör zu – welcher Buchstabe ist das?','Послушай — какая это буква?')}${voice?'':' ('+tr+')'}</p>`;
-    stage.innerHTML=`<div class="wrapq">${card}<div class="opts kopts">${opts.map(o=>`<button class="opt" data-k="${o}">${m==0?ALPHA[o][2]:ALPHA[o][0]+' '+ALPHA[o][1]}</button>`).join('')}</div></div>`;
-    if(m==2){const s=()=>sayRu(nm);$('#hear').onclick=s;later(s,350)}
+  cur.lastMode=m;const N=10,Q=shuffle([...Array(33).keys()].filter(k=>m!=2||ALPHA[k][2][0]!='(')).slice(0,N);let qi=0,streak=0;
+  function ask(k){const[,,tr,,nm]=ALPHA[k];if(m==0)uiSay('Wie klingt dieser Buchstabe?','Как звучит эта буква?',{cancel:true});else if(m==1)uiSay('Welcher Buchstabe klingt wie '+tr+'?','Где буква '+nm+'?',{cancel:true});else{if(LANG!='ru')uiSay('Hör gut zu!','',{cancel:true});later(()=>sayRu(nm,{slow:true,cancel:LANG=='ru'}),LANG=='ru'?0:700)}}
+  function next(){if(qi>=N){finish(score);return}const k=Q[qi],[U,l,tr,h,nm,w,de,em]=ALPHA[k],opts=kyrOpts(k);
+    aux.innerHTML=`<span class="pill">${qi+1}/${N}</span><span class="pill">⭐ ${streak}</span>`;
+    let card;if(m==0)card=`<button class="kq big" id="kqr">${U}<span>${l}</span></button><p class="qlabel">${tx('Wie klingt dieser Buchstabe?','Как звучит эта буква?')}</p>`;
+    else if(m==1)card=`<button class="kq snd" id="kqr">${tr}</button><p class="qlabel">${LANG=='ru'?'Где буква «'+nm+'»?':h+' – welcher Buchstabe?'}</p>`;
+    else card=`<button class="kq hear" id="kqr">${SPK.replace(/22/g,'64')}</button><p class="qlabel">${tx('Hör zu – welcher Buchstabe ist das? Tippe auf den Lautsprecher zum Wiederholen.','Послушай — какая это буква? Нажми на динамик, чтобы повторить.')}</p>`;
+    stage.innerHTML=`<div class="wrapq">${card}<div class="opts kopts">${opts.map(o=>`<button class="opt" data-k="${o}">${m==0?ALPHA[o][2]:ALPHA[o][0]+' '+ALPHA[o][1]}</button>`).join('')}</div><div class="kreveal" id="krv"></div></div>`;
+    $('#kqr').onclick=()=>{if(m==2)sayRu(nm,{slow:true});else sayRu(nm)};ask(k);
     let lock=false;stage.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||lock)return;lock=true;const ok=+b.dataset.k==k;
-      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);floatText('+'+pts,x,y,'#ffd23f');burst(x,y,12);sfx.ok()}
-      else{streak=0;b.classList.add('bad');stage.querySelector(`.opts [data-k="${k}"]`).classList.add('good');sfx.bad();buzz(60);const[x,y]=center(stage.querySelector('.kq'));floatText(`${U} = ${tr}`,x,y,'#ff7a59')}
-      qi++;later(next,ok?700:1700)}}
+      $('#krv').innerHTML=`<span>${em}</span><b>${markW(w,U)}</b>`;
+      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);burst(x,y,18);sfx.ok();cheer();later(()=>sayRu(w),900)}
+      else{streak=0;b.classList.add('bad');stage.querySelector(`.opts [data-k="${k}"]`).classList.add('good');sfx.bad();buzz(60);oops(`Das ist der Buchstabe ${U}.`,`Это буква ${nm}.`,nm)}
+      qi++;later(next,ok?1900:2900)}}
   next()}
 
 function startKyrWort(){
-  const N=12,Q=shuffle(RWORDS.slice()).slice(0,N),ru=LANG=='ru';let qi=0,streak=0;
-  function next(){if(qi>=N){finish(score);return}const q=Q[qi],opts=shuffle([q,...shuffle(RWORDS.filter(w=>w!=q)).slice(0,3)]);
-    aux.innerHTML=`<span class="pill">${qi+1}/${N}</span><span class="pill">${tx('Serie','Серия')} ${streak}</span>`;
-    stage.innerHTML=`<div class="wrapq"><div class="kw">${ru?q[1]:q[0]}</div><p class="qlabel" id="kwh">${ru?'Как это по-русски?':'Lies das Wort – was heißt es auf Deutsch?'}</p><div class="opts kopts">${opts.map((o,i)=>`<button class="opt" data-i="${RWORDS.indexOf(o)}">${ru?o[0]:o[1]}</button>`).join('')}</div><button class="skip" id="kws">${SPK} ${tx('Anhören','Послушать')}</button></div>`;
-    $('#kws').onclick=()=>sayRu(q[0]);
-    let lock=false;stage.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||lock)return;lock=true;const ok=RWORDS[+b.dataset.i]==q;
-      $('#kwh').innerHTML=`<b>${q[0]}</b> = ${translit(q[0])} = ${q[1]}`;sayRu(q[0]);
-      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);floatText('+'+pts,x,y,'#ffd23f');burst(x,y,12);sfx.ok()}
-      else{streak=0;b.classList.add('bad');stage.querySelector(`.opts [data-i="${RWORDS.indexOf(q)}"]`).classList.add('good');sfx.bad();buzz(60)}
-      qi++;later(next,ok?1100:2000)}}
+  const N=10,Q=shuffle(RWORDS.slice()).slice(0,N);let qi=0,streak=0;
+  function next(){if(qi>=N){finish(score);return}const q=Q[qi],opts=shuffle([q,...shuffle(RWORDS.filter(w=>w!=q&&w[2]!=q[2])).slice(0,3)]);
+    aux.innerHTML=`<span class="pill">${qi+1}/${N}</span><span class="pill">⭐ ${streak}</span>`;
+    stage.innerHTML=`<div class="wrapq"><button class="kw" id="kwr">${q[0]}</button><p class="qlabel" id="kwh">${tx('Lies das Wort – welches Bild passt?','Прочитай слово — какая картинка подходит?')}</p><div class="kpics">${opts.map(o=>`<button class="kpic" data-i="${RWORDS.indexOf(o)}"><span>${o[2]}</span>${LANG=='ru'?'':`<small>${o[1]}</small>`}</button>`).join('')}</div><button class="skip" id="kws">${SPK} ${tx('Vorlesen','Прочитать вслух')}</button></div>`;
+    const rd=()=>sayRu(q[0],{slow:true});$('#kws').onclick=rd;$('#kwr').onclick=rd;
+    uiSay('Lies das Wort. Welches Bild passt?','Прочитай слово. Какая картинка подходит?',{cancel:true});
+    let lock=false;stage.querySelector('.kpics').onclick=e=>{const b=e.target.closest('.kpic');if(!b||lock)return;lock=true;const ok=RWORDS[+b.dataset.i]==q;
+      $('#kwh').innerHTML=`<b>${q[0]}</b> = ${translit(q[0])} = ${q[1]}`;
+      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);burst(x,y,18);sfx.ok();cheer();later(()=>sayRu(q[0]),900)}
+      else{streak=0;b.classList.add('bad');stage.querySelector(`.kpics [data-i="${RWORDS.indexOf(q)}"]`).classList.add('good');sfx.bad();buzz(60);oops(`Das Wort heißt ${q[1]}.`,`Это ${q[0].toLowerCase()}.`,q[0])}
+      qi++;later(next,ok?2000:3000)}}
   next()}
 
-function startKyrMemo(pairs){
-  cur.lastMode=pairs;const ks=shuffle([...Array(33).keys()].filter(k=>ALPHA[k][2][0]!='(')).slice(0,pairs);
+function startKyrMemo(v){
+  cur.lastMode=v;const snd=v>100,pairs=snd?8:v;const ks=shuffle([...Array(33).keys()].filter(k=>ALPHA[k][2][0]!='('&&k!=28)).slice(0,pairs);
   const deck=shuffle([...ks.map(k=>({k,t:0})),...ks.map(k=>({k,t:1}))]),cols=pairs==6?3:4;let open=[],moves=0,found=0,lock=false;const t0=performance.now();
   const hud=()=>aux.innerHTML=`<span class="pill">${tx('Paare','Пары')} ${found}/${pairs}</span><span class="pill">${tx('Züge','Ходы')} ${moves}</span>`;
-  stage.innerHTML=`<div class="wrapq"><div class="mm" style="--cols:${cols};--w:${pairs==6?'330px':'400px'}">${deck.map((d,i)=>`<button class="mc" data-i="${i}" aria-label="${tx('Karte','Карта')}" style="animation-delay:${i*.03}s"><div class="in"><div class="bk"></div><div class="fc kyrf ${d.t?'s':'l'}">${d.t?ALPHA[d.k][2]:ALPHA[d.k][0]+'<small>'+ALPHA[d.k][1]+'</small>'}</div></div></button>`).join('')}</div><p class="hint">${tx('Finde Buchstabe und Laut, die zusammengehören.','Найди букву и её звук.')}</p></div>`;
+  const face=d=>d.t?(snd?`<span class="kt">${ALPHA[d.k][2]}</span>`:`<span class="ke">${ALPHA[d.k][7]}</span>`):`${ALPHA[d.k][0]}<small>${ALPHA[d.k][1]}</small>`;
+  stage.innerHTML=`<div class="wrapq"><div class="mm" style="--cols:${cols};--w:${pairs==6?'340px':'400px'}">${deck.map((d,i)=>`<button class="mc" data-i="${i}" aria-label="${tx('Karte','Карта')}" style="animation-delay:${i*.03}s"><div class="in"><div class="bk"></div><div class="fc kyrf ${d.t?'s':'l'}">${face(d)}</div></div></button>`).join('')}</div><p class="hint">${snd?tx('Finde Buchstabe und Laut.','Найди букву и её звук.'):tx('Finde den Buchstaben und das Bild, das damit anfängt.','Найди букву и картинку, которая начинается с неё.')}</p></div>`;
   const cards=[...stage.querySelectorAll('.mc')];
-  stage.querySelector('.mm').onclick=e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open'))return;b.classList.add('open');sfx.bubble(true);const d=deck[+b.dataset.i];if(!d.t)sayRu(ALPHA[d.k][4]);open.push(+b.dataset.i);
+  uiSay(snd?'Finde Buchstabe und Laut!':'Finde den Buchstaben und das passende Bild!',snd?'Найди букву и её звук!':'Найди букву и подходящую картинку!',{cancel:true});
+  stage.querySelector('.mm').onclick=e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open'))return;b.classList.add('open');sfx.bubble(true);const d=deck[+b.dataset.i];sayRu(d.t&&!snd?ALPHA[d.k][5]:ALPHA[d.k][4]);open.push(+b.dataset.i);
     if(open.length<2)return;moves++;const[a,c]=open;open=[];
-    if(deck[a].k==deck[c].k&&deck[a].t!=deck[c].t){found++;later(()=>{[a,c].forEach(j=>cards[j].classList.add('m'));const[x,y]=center(cards[c]);burst(x,y,16);sfx.ok()},350);
-      if(found==pairs){const s=Math.max(60,pairs*40+Math.max(0,(pairs*3-moves)*15)+Math.max(0,(pairs*12-elapsed(t0))*2));setScore(s);later(()=>sfx.win(),700);later(()=>finish(s),1900)}}
-    else{lock=true;combo=0;later(()=>{cards[a].classList.remove('open');cards[c].classList.remove('open');lock=false},1000)}
+    if(deck[a].k==deck[c].k&&deck[a].t!=deck[c].t){found++;later(()=>{[a,c].forEach(j=>cards[j].classList.add('m'));const[x,y]=center(cards[c]);burst(x,y,18);sfx.ok();if(found<pairs)cheer()},600);
+      if(found==pairs){const s=Math.max(60,pairs*40+Math.max(0,(pairs*3-moves)*15)+Math.max(0,(pairs*12-elapsed(t0))*2));setScore(s);later(()=>{sfx.win();uiSay('Geschafft! Alle Paare gefunden!','Ура! Все пары найдены!',{cancel:true})},900);later(()=>finish(s),2400)}}
+    else{lock=true;combo=0;later(()=>{cards[a].classList.remove('open');cards[c].classList.remove('open');lock=false},1300)}
     hud()};
   hud()}
 /* ---------- Tic-Tac-Toe ---------- */
@@ -2105,9 +2186,9 @@ meteor:[['Oben siehst du das Wort, das du bauen sollst. Der nächste Buchstabe l
 duell:[['Oben steht die Frage, darunter zwei Planeten.','Tippe den passenden Planeten an. Achtung: Beide sind gleich groß gezeichnet – du musst es wissen!','Merkhilfe Größe: Jupiter > Saturn > Uranus > Neptun > Erde > Venus > Mars > Merkur.'],['Вверху вопрос, под ним две планеты.','Нажми подходящую планету. Внимание: обе нарисованы одинаковыми — нужно знать!','Подсказка по размеру: Юпитер > Сатурн > Уран > Нептун > Земля > Венера > Марс > Меркурий.']],
 summe:[['In der Sonne steht die Zielzahl, zum Beispiel 12.','Tippe Asteroiden an: 5 + 7 = 12. Unter der Zielzahl siehst du deine aktuelle Summe.','Nochmal tippen hebt die Auswahl auf. Mehr Asteroiden in einer Summe geben mehr Punkte.'],['В Солнце — целевое число, например 12.','Нажимай астероиды: 5 + 7 = 12. Под целевым числом видна твоя текущая сумма.','Повторное нажатие снимает выбор. Чем больше астероидов в сумме, тем больше очков.']],
 kyr_lern:[['Oben siehst du den Buchstaben groß und klein, darunter, wie er klingt.','Das Beispielwort zeigt den Buchstaben in Gelb. Mit „Anhören“ wird es vorgelesen.','Wische nach links oder rechts oder tippe unten auf einen Buchstaben. Schaffst du alle 33?'],['Вверху буква — большая и маленькая, под ней её звук.','В слове-примере буква выделена жёлтым. Кнопка «Послушать» прочитает его.','Листай пальцем влево-вправо или нажми букву внизу. Пройдёшь все 33?']],
-kyr_quiz:[['Oben steht ein Buchstabe, ein Laut oder ein Lautsprecher.','Tippe die passende Antwort. Achtung bei Zwillingen wie Ш und Щ oder Е und Э!','Bei einem Fehler siehst du die richtige Lösung – so lernst du mit.'],['Вверху буква, звук или динамик.','Нажми правильный ответ. Осторожно с похожими: Ш и Щ, Е и Э!','При ошибке ты увидишь правильный ответ — так и учишься.']],
-kyr_wort:[['Lies das russische Wort Buchstabe für Buchstabe.','Tippe die deutsche Bedeutung. Tipp: МАМА und ПАПА klingen wie auf Deutsch!','Danach siehst du die Umschrift und hörst das Wort.'],['Прочитай немецкое слово.','Выбери русское слово с тем же значением.','Потом ты увидишь и услышишь правильный ответ.']],
-kyr_memo:[['Decke zwei Karten auf: Eine zeigt einen Buchstaben, die andere einen Laut.','Gehören Buchstabe und Laut zusammen, bleiben beide offen.','Buchstaben-Karten werden beim Aufdecken vorgelesen.'],['Открой две карты: на одной буква, на другой звук.','Если буква и звук подходят друг другу, карты остаются открытыми.','Карты с буквами озвучиваются при открытии.']]};
+kyr_quiz:[['Die Perle sagt dir, was du suchen sollst. Tippe auf den Lautsprecher, um es nochmal zu hören.','Tippe auf die richtige Antwort – die Knöpfe sind schön groß.','Bei einem Fehler hilft dir die Perle und zeigt die richtige Lösung mit Bild.'],['Жемчужинка говорит, что искать. Нажми на динамик, чтобы послушать ещё раз.','Нажми правильный ответ — кнопки большие.','Если ошибёшься, жемчужинка поможет и покажет ответ с картинкой.']],
+kyr_wort:[['Oben steht ein russisches Wort. Tippe darauf, dann liest die Perle es vor.','Tippe auf das Bild, das zum Wort passt.','Danach siehst du, wie man das Wort spricht und was es heißt.'],['Вверху русское слово. Нажми на него — жемчужинка прочитает.','Нажми на картинку, которая подходит к слову.','Потом увидишь, как оно читается и что значит по-немецки.']],
+kyr_memo:[['Decke zwei Karten auf: einen Buchstaben und ein Bild.','Fängt das Wort zum Bild mit dem Buchstaben an, bleiben beide offen. Б passt zur Banane!','Jede Karte wird vorgelesen – so lernst du nebenbei.'],['Открой две карты: букву и картинку.','Если слово на картинке начинается с этой буквы, карты останутся открытыми. Б — банан!','Каждая карта озвучивается — так учишься играя.']]};
 const MASCOT='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="mascg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6ff"/><stop offset="1" stop-color="#b4a3cf"/></radialGradient></defs><circle cx="24" cy="25" r="20" fill="url(#mascg)"/><ellipse cx="17" cy="15" rx="5" ry="3" fill="#fff" opacity=".9" transform="rotate(-25 17 15)"/><circle cx="18" cy="25" r="2.6" fill="#173a44"/><circle cx="30" cy="25" r="2.6" fill="#173a44"/><path d="M19 31q5 4 10 0" stroke="#173a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/><circle cx="34.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/></svg>';
 let PRACT=false,tk=0;
 function coach(){const c=$('#coach');if(!PRACT||!cur){c.hidden=true;return}c.hidden=false;const st=TUT[cur.id][LANG=='ru'?1:0];
@@ -2121,8 +2202,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall','Kyrillisch'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.6.0';
+const VERSION='2.7.0';
 const CHANGES=[
+{v:'2.7.0',d:'11.12.2026',de:['Kyrillisch-Spiele kindgerecht: große Knöpfe, Bilder statt Text, kürzere Runden','Neuer Sprachhelfer: Die Perle liest vor, lobt und hilft bei Fehlern – auf Russisch und Deutsch','Wählt automatisch die beste russische Stimme des Geräts; Stimme und Tempo einstellbar','Wörter lesen: Wort lesen und das passende Bild antippen','Buchstaben-Memory: Buchstabe und Bild finden (z. B. Б und Banane)'],ru:['Игры «Азбука» для детей: большие кнопки, картинки вместо текста, короче раунды','Новый голосовой помощник: жемчужинка читает вслух, хвалит и помогает при ошибках','Сам выбирает лучший русский голос устройства; голос и скорость можно настроить','Читаем слова: прочитай слово и нажми на картинку','Мемори букв: найди букву и картинку (например, Б и банан)']},
 {v:'2.6.0',d:'10.12.2026',de:['Neue Kategorie „Kyrillisch“ zum Lernen des russischen Alphabets','ABC Kyrillisch: alle 33 Buchstaben mit Laut, Beispielwort und Vorlesen','Buchstaben-Quiz: Buchstabe → Laut, Laut → Buchstabe oder Hören → Buchstabe','Wörter lesen: einfache russische Wörter entziffern','Buchstaben-Memory: Buchstabe und Laut finden'],ru:['Новая категория «Азбука» для изучения русского алфавита','Азбука: все 33 буквы со звуком, словом-примером и озвучкой','Викторина букв: буква → звук, звук → буква или по слуху','Читаем слова: немецкие и русские слова','Мемори букв: найди букву и её звук']},
 {v:'2.5.0',d:'04.12.2026',de:['Neu: IQ-Test mit 30 Aufgaben aus 5 Bereichen – Zahlen, Muster, Raum, Logik, Sprache','Geschätzter IQ mit Glockenkurve, Auswertung pro Bereich und allen Lösungen','Übungsrunde mit Erklärung zu jeder Aufgabe'],ru:['Новое: IQ-тест — 30 заданий из 5 областей: числа, узоры, пространство, логика, язык','Примерный IQ с кривой распределения, итогами по областям и всеми решениями','Тренировка с объяснением к каждому заданию']},
 {v:'2.4.1',d:'03.12.2026',de:['Wörtersuche: viel größeres Wörterbuch für Bonuswörter – jetzt werden z. B. auch LEIM und ZUM erkannt'],ru:['Поиск слов: намного больше словарь для бонусных слов']},
@@ -2173,10 +2255,10 @@ function renderHome(){
 $('#cards').onclick=e=>{const c=e.target.closest('.card');if(c)sfx.bubble(true);if(c)openGame(GAMES.find(g=>g.id==c.dataset.id))};
 function resetHud(){scoreEl.parentElement.style.visibility='';setScore(0,true);setBar(1);aux.innerHTML='';$('#bar').style.visibility=cur.timed?'visible':'hidden'}
 function openGame(g){
-  stopAll();combo=0;setDuck(g.id=='melodie'?.15:.55);cur=g;$('#gtitle').textContent=g.name;$('#game').style.setProperty('--c',g.col);$('#game').style.setProperty('--g',lum(g.col)>.7?'#06232c':'#fff');resetHud();show('game');
+  stopAll();combo=0;setDuck(g.id=='melodie'?.15:.55);cur=g;$('#gtitle').textContent=g.name;$('#game').style.setProperty('--c',g.col);$('#game').classList.toggle('kid',g.cat=='Kyrillisch');$('#game').style.setProperty('--g',lum(g.col)>.7?'#06232c':'#fff');resetHud();show('game');
   PRACT=false;coach();const bst=store.get('best',{}),isNew=!(g.id in bst)&&!store.get('pr',[]).includes(g.id);
-  stage.innerHTML=`<div class="intro"><span class="ic big">${g.icon}</span><p>${g.how}</p>${(g.modes||[{label:tx('Los geht’s','Поехали!'),v:0}]).map(m=>`<button class="btn" data-m="${m.v}">${m.label}</button>`).join('')}<button class="btn ghost prac" id="prac">${tx('Übungsrunde','Тренировка')}</button>${isNew?`<p class="newhint">${tx('Neu hier? Starte am besten mit der Übungsrunde!','Впервые? Лучше начни с тренировки!')}</p>`:''}</div>`;
-  $('#prac').onclick=()=>startPractice(g);
+  stage.innerHTML=`<div class="intro"><span class="ic big">${g.icon}</span><p>${g.how}</p>${(g.modes||[{label:tx('Los geht’s','Поехали!'),v:0}]).map(m=>`<button class="btn" data-m="${m.v}">${m.label}</button>`).join('')}<button class="btn ghost prac" id="prac">${tx('Übungsrunde','Тренировка')}</button>${g.cat=='Kyrillisch'?`<button class="btn ghost" id="vxb">${tx('Sprachhelfer einstellen','Голосовой помощник')}</button>`:''}${isNew?`<p class="newhint">${tx('Neu hier? Starte am besten mit der Übungsrunde!','Впервые? Лучше начни с тренировки!')}</p>`:''}</div>`;
+  $('#prac').onclick=()=>startPractice(g);const vb=$('#vxb');if(vb)vb.onclick=showVox;
   stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>countdown(()=>g.start(+b.dataset.m)));
 }
 function countdown(fn){let k=3;const tick=()=>{if(k==0){stage.innerHTML='';sfx.go();fn();return}stage.innerHTML=`<div class="cd">${k}</div>`;sfx.tick(k);k--;later(tick,650)};tick()}
@@ -2226,10 +2308,10 @@ rakete:{n:'Запуск ракеты',d:'Считай до самого Непт
 meteor:{n:'Буквы-метеоры',d:'Лови нужные буквы',h:'Вверху — космическое слово. С неба падают метеоры с буквами — нажимай их в правильном порядке. Неверный метеор или пропущенная буква стоят одного щита. У тебя их 3.'},
 duell:{n:'Дуэль планет',d:'Кто больше, кто ближе?',h:'Две планеты соревнуются. Какая больше, меньше, ближе к Солнцу или дальше? Быстро нажми правильную! 45 секунд.'},
 summe:{n:'Сумма звёзд',d:'Собери нужное число',h:'В Солнце — целевое число. Нажимай астероиды, чтобы их числа вместе дали ровно это число. Перебор — начинай заново. 60 секунд.'},
-kyr_lern:{n:'Азбука',d:'Учим все 33 буквы',h:'Выучи все 33 буквы русского алфавита: как буква выглядит большой и маленькой, как звучит, и слово-пример — его можно послушать. Листай алфавит пальцем или кнопками.'},
-kyr_quiz:{n:'Викторина букв',d:'Как звучит буква?',h:'Проверь, как ты знаешь алфавит: узнай звук буквы, найди букву по звуку или послушай и выбери правильную. 15 вопросов.',m:['Буква → звук','Звук → буква','Слушай → буква']},
-kyr_wort:{n:'Читаем слова',d:'Русские и немецкие слова',h:'Видишь немецкое слово — выбери правильное русское. После ответа ты увидишь и услышишь, как оно звучит. 12 слов.'},
-kyr_memo:{n:'Мемори букв',d:'Найди букву и звук',h:'Мемори с алфавитом: найди букву и её звук — например, Я и «ja».',m:['12 карт · легко','20 карт · сложно']}};
+kyr_lern:{n:'Азбука',d:'Все 33 буквы с картинками',h:'Выучи все 33 буквы: большие и маленькие, как они звучат, и слово с картинкой. Жемчужинка всё прочитает вслух! Листай алфавит пальцем или кнопками.'},
+kyr_quiz:{n:'Викторина букв',d:'Слушай, смотри, нажимай',h:'Жемчужинка спрашивает — ты отвечаешь: как звучит буква? Где эта буква? Или послушай и найди её! 10 вопросов с большими кнопками.',m:['Слушай → буква','Звук → буква','Буква → звук']},
+kyr_wort:{n:'Читаем слова',d:'Прочитай слово — найди картинку',h:'Прочитай слово, например КОТ или ДОМ, и нажми на подходящую картинку. Нажми на слово — жемчужинка прочитает его вслух. 10 слов.'},
+kyr_memo:{n:'Мемори букв',d:'Найди букву и картинку',h:'Мемори с алфавитом: найди букву и картинку, которая с неё начинается — например, Б и банан. Каждая карта озвучивается.',m:['6 пар · буква и картинка','10 пар · буква и картинка','8 пар · буква и звук']}};
 function applyGameLang(){GAMES.forEach(g=>{g.de=g.de||{n:g.name,d:g.desc,h:g.how,m:(g.modes||[]).map(m=>m.label)};const s=LANG=='ru'?RU_G[g.id]:g.de;g.name=s.n;g.desc=s.d;g.how=s.h;(g.modes||[]).forEach((m,i)=>m.label=(s.m||g.de.m)[i])})}
 const THEMES_RU={
 'Море':[['КИТ','Самое большое животное океана'],['АКУЛА','Хищная рыба с острыми зубами'],['МЕДУЗА','Прозрачная и жгучая'],['КРАБ','Ходит боком'],['РАКУШКА','Домик моллюска на берегу'],['ЖЕМЧУГ','Сокровище из раковины'],['КОРАЛЛ','Строит рифы'],['ДЕЛЬФИН','Умное морское млекопитающее'],['ВОЛНА','Набегает на берег'],['ПЛЯЖ','Песок у моря'],['ОСТРОВ','Суша, окружённая водой'],['ЯКОРЬ','Держит корабль на месте'],['ПАРУС','Ловит ветер'],['ТЮЛЕНЬ','Отдыхает на льдинах'],['ЧАЙКА','Крикливая морская птица'],['ОСЬМИНОГ','У него восемь щупалец'],['ПОРТ','Здесь швартуются корабли'],['РИФ','Подводная гряда'],['МАЯК','Светит кораблям ночью'],['ПРИЛИВ','Вода поднимается у берега'],['КАЛЬМАР','У него десять щупалец']],
