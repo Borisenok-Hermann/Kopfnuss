@@ -540,6 +540,13 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 .sw{flex:none;width:58px;height:34px;border-radius:99px;background:rgba(128,128,128,.4);position:relative;transition:background .2s}
 .sw i{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .sw.on{background:#34c759}.sw.on i{transform:translateX(24px)}
+#up{position:fixed;inset:0;z-index:58;display:grid;place-items:center;padding:20px;background:rgba(2,16,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s}
+.upic{width:84px;height:84px;margin:0 auto 6px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(150deg,#ffd23f,#ff7a59);box-shadow:0 12px 30px rgba(255,122,89,.45);animation:bob 2.4s ease-in-out infinite}
+.upic svg{width:46px;height:46px;animation:orb 3s linear infinite}
+.ups{text-align:left;margin:10px 0 16px}.upv{text-align:center;margin:0 0 10px;font-size:17px;color:var(--ink)}.upv small{color:var(--mut);font-weight:700}
+.ups ul{margin:0;padding:12px 14px 12px 30px;border-radius:16px;background:rgba(0,0,0,.18);font-size:14px;line-height:1.45;max-height:34vh;overflow:auto;color:var(--ink)}
+#uplater{margin-top:8px}
+.ver.has{color:#fff;background:var(--coral);border-radius:99px;text-decoration:none;padding:0 18px;box-shadow:0 6px 16px rgba(255,122,89,.35);animation:bob 2s ease-in-out infinite}
 /* ===== Designs: Modern Hell / Modern Dunkel ===== */
 .mesh,.mlogo{display:none}
 html.t-light,html.t-dark{--coral:#ff5b3a;--sun:#f59e0b}
@@ -789,7 +796,7 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
   <div class="tabs" id="tabs"></div>
   <div id="cards"></div>
   <p class="foot" data-t="ft">Rekorde bleiben in diesem Browser gespeichert.</p>
-  <p class="foot" style="margin-top:4px"><button class="ver" id="ver"></button></p>
+  <p class="foot" style="margin-top:4px"><button class="ver" id="ver"></button><br><button class="ver" id="upchk">Nach Updates suchen</button></p>
 </section>
 
 <section id="game" hidden>
@@ -812,6 +819,7 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
 <div id="ts" hidden><div class="modal news" role="dialog"><h3 id="tst"></h3><div class="tl3"></div><button class="btn ghost" id="tsc"></button></div></div>
 <div id="helper" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="mascg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6ff"/><stop offset="1" stop-color="#b4a3cf"/></radialGradient></defs><circle cx="24" cy="25" r="20" fill="url(#mascg2)"/><ellipse cx="17" cy="15" rx="5" ry="3" fill="#fff" opacity=".9" transform="rotate(-25 17 15)"/><circle cx="18" cy="25" r="2.6" fill="#173a44"/><circle cx="30" cy="25" r="2.6" fill="#173a44"/><path d="M19 31q5 4 10 0" stroke="#173a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/><circle cx="34.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/></svg><div class="hb"></div></div>
 <div id="vx" hidden><div class="modal news" role="dialog"><h3 id="vxt"></h3><div class="vxb"></div><button class="btn" id="vxc"></button></div></div>
+<div id="up" hidden><div class="modal news" role="dialog"><div class="upic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div><h3 id="upt"></h3><div class="ups"></div><button class="btn" id="upgo"></button><button class="btn ghost" id="uplater"></button></div></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -2209,8 +2217,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall','Kyrillisch'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.7.2';
+const VERSION='2.8.0';
 const CHANGES=[
+{v:'2.8.0',d:'11.12.2026',de:['Update-Fenster: Gibt es eine neue Version, erscheint ein Hinweis mit „Jetzt aktualisieren“','Neuer Knopf „Nach Updates suchen“ unten auf der Startseite'],ru:['Окно обновления: когда выходит новая версия, появляется кнопка «Обновить сейчас»','Новая кнопка «Проверить обновления» внизу главного экрана']},
 {v:'2.7.2',d:'11.12.2026',de:['Sprachhelfer: richtige russische Betonung (z. B. арбу́з) für alle Wörter im Spiel','Neuer Schalter „Russische Betonung verbessern“ in den Sprachhelfer-Einstellungen'],ru:['Голосовой помощник: правильные ударения во всех словах игры (например, арбу́з)','Новый переключатель «Правильные ударения» в настройках помощника']},
 {v:'2.7.1',d:'11.12.2026',de:['Sprachhelfer: Russisches spricht jetzt immer die russische Stimme, Deutsches die deutsche – keine falsch ausgesprochenen Buchstaben mehr'],ru:['Голосовой помощник: русское всегда читает русский голос, немецкое — немецкий']},
 {v:'2.7.0',d:'11.12.2026',de:['Kyrillisch-Spiele kindgerecht: große Knöpfe, Bilder statt Text, kürzere Runden','Neuer Sprachhelfer: Die Perle liest vor, lobt und hilft bei Fehlern – auf Russisch und Deutsch','Wählt automatisch die beste russische Stimme des Geräts; Stimme und Tempo einstellbar','Wörter lesen: Wort lesen und das passende Bild antippen','Buchstaben-Memory: Buchstabe und Bild finden (z. B. Б und Banane)'],ru:['Игры «Азбука» для детей: большие кнопки, картинки вместо текста, короче раунды','Новый голосовой помощник: жемчужинка читает вслух, хвалит и помогает при ошибках','Сам выбирает лучший русский голос устройства; голос и скорость можно настроить','Читаем слова: прочитай слово и нажми на картинку','Мемори букв: найди букву и картинку (например, Б и банан)']},
@@ -2256,7 +2265,7 @@ function renderHome(){
   const lvl=Math.floor(Math.sqrt(total/150))+1,lo=150*(lvl-1)**2,hi=150*lvl**2;
   $('#lvl').textContent=lvl;$('#lvlnext').textContent=tx(`Noch ${(hi-total).toLocaleString('de-DE')} Punkte bis Level ${lvl+1}`,`Ещё ${(hi-total).toLocaleString('ru-RU')} ${plural(hi-total,['очко','очка','очков'])} до уровня ${lvl+1}`);
   requestAnimationFrame(()=>$('#lvlbar').style.width=(total-lo)/(hi-lo)*100+'%');
-  $('#ver').textContent=`Version ${VERSION} · ${tx('Was ist neu?','Что нового?')}`;
+  $('#ver').textContent=`Version ${VERSION} · ${tx('Was ist neu?','Что нового?')}`;if(typeof renderUpBtn=='function')renderUpBtn();
   $('#st-total').textContent=total.toLocaleString(tx('de-DE','ru-RU'));$('#st-played').textContent=played;$('#st-stars').textContent=`${stars}/${GAMES.length*3}`;
   $('#tabs').innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c==tab?'on':''}">${tx(c,CATN[c])} <small>${c=='Alle'?GAMES.length:GAMES.filter(g=>g.cat==c).length}</small></button>`).join('');
   $('#cards').innerHTML=GAMES.filter(g=>tab=='Alle'||g.cat==tab).map((g,i)=>`<button class="card" data-id="${g.id}" style="--c:${g.col};--g:${lum(g.col)>.7?'#06232c':'#fff'};animation-delay:${i*.05}s;--sd:${(i*.7%7).toFixed(1)}s"><span class="ic">${g.icon}</span><b>${g.name}</b><span class="d">${g.desc}</span><span class="rec"><span class="mini">${starRow(starsFor(g,best[g.id]||0))}</span>${tx('Rekord','Рекорд')} ${best[g.id]||0}</span></button>`).join('');
@@ -2337,6 +2346,30 @@ const STAT={sub:['Gehirnjogging am Meeresgrund','Тренировка мозга
 function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(el=>STAT[el.dataset.t]&&(el.textContent=el.dataset.t=='sub'&&THEME!='meer'?tx('Gehirnjogging für jeden Tag','Тренировка мозга на каждый день'):tx(...STAT[el.dataset.t])));document.querySelectorAll('.lang').forEach(b=>b.textContent=LANG=='ru'?'RU':'DE')}
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{LANG=LANG=='ru'?'de':'ru';store.set('lang',LANG);applyGameLang();applyStatic();renderHome();sfx.bubble(true)});
 applyGameLang();applyStatic();renderHome();
+/* ---------- Update-Prüfung ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vcmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+var lastChk=0,upInfo=null;
+async function checkUpdate(manual){lastChk=Date.now();
+  if(manual){$('#upchk').textContent=tx('Suche nach Updates …','Ищу обновления …')}
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+    if(j&&j.version&&vcmp(j.version,VERSION)>0){const isNew=!upInfo||upInfo.version!=j.version;upInfo=j;renderUpBtn();if(manual||isNew)showUpdate()}
+    else if(manual){helper(tx(`Alles aktuell – du hast Version ${VERSION}.`,`Всё актуально — у тебя версия ${VERSION}.`),'ok');sfx.ok()}}
+  catch(e){if(manual)helper(tx('Update-Prüfung gerade nicht möglich – bist du online?','Сейчас не получилось проверить. Есть интернет?'),'bad')}
+  renderUpBtn()}
+function renderUpBtn(){const b=$('#upchk');if(!b)return;b.classList.toggle('has',!!upInfo);b.textContent=upInfo?tx(`Update auf ${upInfo.version} installieren`,`Установить обновление ${upInfo.version}`):tx('Nach Updates suchen','Проверить обновления')}
+function showUpdate(){if(!upInfo)return;const j=upInfo,list=j[LANG=='ru'?'ru':'de']||[];
+  $('#upt').textContent=tx('Update verfügbar!','Доступно обновление!');
+  $('#up').querySelector('.ups').innerHTML=`<p class="upv">${tx('Version','Версия')} <b>${esc(j.version)}</b> ${tx('ist da','уже здесь')}<br><small>${tx('Du hast','У тебя')} ${VERSION}</small></p>${list.length?`<ul>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
+  $('#upgo').textContent=tx('Jetzt aktualisieren','Обновить сейчас');$('#uplater').textContent=tx('Später','Позже');$('#up').hidden=false;sfx.shimmer()}
+$('#upgo').onclick=()=>{$('#upgo').textContent=tx('Wird geladen …','Загрузка …');$('#upgo').disabled=true;location.replace(location.pathname+'?u='+Date.now()+location.hash)};
+$('#uplater').onclick=()=>{$('#up').hidden=true};
+$('#up').onclick=e=>{if(e.target.id=='up')$('#up').hidden=true};
+$('#upchk').onclick=()=>{if(upInfo)showUpdate();else checkUpdate(true)};
+setTimeout(()=>checkUpdate(false),2500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastChk>5*60e3)checkUpdate(false)});
+setInterval(()=>{if(!document.hidden)checkUpdate(false)},30*60e3);
+
 {const seen=store.get('ver',null);if(seen&&seen!=VERSION)setTimeout(showNews,1000);store.set('ver',VERSION)}
 }
 </script>

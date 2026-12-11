@@ -3,6 +3,11 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.8.0 – 11.12.2026
+
+- Update-Fenster: Gibt es eine neue Version, erscheint ein Hinweis mit „Jetzt aktualisieren“
+- Neuer Knopf „Nach Updates suchen“ unten auf der Startseite
+
 ## Version 2.7.2 – 11.12.2026
 
 - Sprachhelfer: richtige russische Betonung (z. B. арбу́з) für alle Wörter im Spiel
