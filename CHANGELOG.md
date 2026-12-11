@@ -3,6 +3,11 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.7.2 – 11.12.2026
+
+- Sprachhelfer: richtige russische Betonung (z. B. арбу́з) für alle Wörter im Spiel
+- Neuer Schalter „Russische Betonung verbessern“ in den Sprachhelfer-Einstellungen
+
 ## Version 2.7.1 – 11.12.2026
 
 - Sprachhelfer: Russisches spricht jetzt immer die russische Stimme, Deutsches die deutsche – keine falsch ausgesprochenen Buchstaben mehr
