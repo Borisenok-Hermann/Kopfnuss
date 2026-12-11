@@ -531,6 +531,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 /* Sprachhelfer-Einstellungen */
 #vx{position:fixed;inset:0;z-index:57;display:grid;place-items:center;padding:20px;background:rgba(2,16,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s}
 .vxb{text-align:left;margin:12px 0 16px;display:grid;gap:8px}
+.vsm{margin:2px 0 4px}.vsm button{flex:1;padding:0 8px;font-size:14px}
 .vrow{display:flex;align-items:center;gap:10px}.vrow span{flex:1;font-weight:700;font-size:15px}
 .vrow select{flex:1;min-width:0;min-height:44px;border-radius:12px;padding:0 10px;font:700 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .vrow input[type=range]{flex:1;accent-color:var(--coral)}
@@ -1539,13 +1540,13 @@ const SPK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="c
 const markW=(w,L)=>{const i=w.indexOf(L);return i<0?w:w.slice(0,i)+`<em>${L}</em>`+w.slice(i+1)};
 
 /* ---------- Sprachhelfer ---------- */
-const VOX={acc:store.get('voxAcc',true),on:store.get('vox',true),rate:store.get('voxRate',.85),ru:store.get('voxRu',''),de:store.get('voxDe','')};
+const VOX={sm:store.get('voxSm',store.get('voxAcc',true)?'acc':'off'),on:store.get('vox',true),rate:store.get('voxRate',.85),ru:store.get('voxRu',''),de:store.get('voxDe','')};
 const hasTTS=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!='undefined'}catch(e){return false}};
 const voicesFor=l=>{try{return speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(l))}catch(e){return[]}};
 const vScore=v=>(/premium/i.test(v.name)?30:0)+(/enhanced|erweitert|улучш|neural|natural/i.test(v.name)?20:0)+(/siri/i.test(v.name)?15:0)+(/google/i.test(v.name)?8:0)+(/milena|yuri|katya|irina|anna|helena|markus|petra|yannick/i.test(v.name)?4:0)+(v.localService?1:0);
 function bestVoice(l){const vs=voicesFor(l),pref=l=='ru'?VOX.ru:VOX.de;return vs.find(v=>v.name==pref)||vs.sort((a,b)=>vScore(b)-vScore(a))[0]||null}
 const STRESS={"арбуз": "арбу́з", "банан": "бана́н", "вода": "вода́", "игра": "игра́", "йогурт": "йо́гурт", "луна": "луна́", "мама": "ма́ма", "окно": "окно́", "папа": "па́па", "рыба": "ры́ба", "утка": "у́тка", "цветок": "цвето́к", "щука": "щу́ка", "подъезд": "подъе́зд", "эхо": "э́хо", "юбка": "ю́бка", "яблоко": "я́блоко", "море": "мо́ре", "солнце": "со́лнце", "звезда": "звезда́", "книга": "кни́га", "школа": "шко́ла", "машина": "маши́на", "собака": "соба́ка", "птица": "пти́ца", "рука": "рука́", "нога": "нога́", "дерево": "де́рево", "часы": "часы́", "зима": "зима́", "молоко": "моло́ко", "конфета": "конфе́та", "лодка": "ло́дка", "самолёт": "самолё́т", "краткое": "кра́ткое", "твёрдый": "твё́рдый", "мягкий": "мя́гкий", "молодец": "молоде́ц", "отлично": "отли́чно", "правильно": "пра́вильно", "умница": "умни́ца", "здорово": "здо́рово", "супер": "су́пер", "это": "э́то", "почти": "почти́", "ничего": "ничего́", "страшного": "стра́шного", "мимо": "ми́мо", "сдавайся": "сдава́йся", "буква": "бу́ква", "букву": "бу́кву", "буквы": "бу́квы", "звучит": "звучи́т", "эта": "э́та", "прочитай": "прочита́й", "слово": "сло́во", "какая": "кака́я", "картинка": "карти́нка", "картинку": "карти́нку", "подходит": "подхо́дит", "подходящую": "подходя́щую", "найди": "найди́", "её": "её", "звук": "зву́к", "ура": "ура́", "все": "все́", "пары": "па́ры", "найдены": "на́йдены", "привет": "приве́т", "давай": "дава́й", "учить": "учи́ть", "вместе": "вме́сте", "скорость": "ско́рость", "речи": "ре́чи", "послушай": "послу́шай", "знаешь": "зна́ешь", "снова": "сно́ва", "тобой": "тобо́й", "изучены": "изу́чены", "готово": "гото́во", "сорок": "со́рок"};
-const stressRu=t=>VOX.acc?t.replace(/[а-яё]+/gi,w=>{const r=STRESS[w.toLowerCase()];return r?(w[0]==w[0].toUpperCase()&&w[0]!=w[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r):w}):t;
+const stressRu=t=>{const sm=VOX.sm;if(sm=='off')return t;return t.replace(/[а-яё]+/gi,w=>{const r=STRESS[w.toLowerCase()];if(!r)return w;if(sm=='caps')return r.replace(/(.)́/,(m,c)=>c.toUpperCase());return r})};
 function speak(text,l,o={}){if(!hasTTS()||(!VOX.on&&!o.force))return false;try{if(o.cancel)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(l=='ru'?stressRu(text):text);u.lang=l=='ru'?'ru-RU':'de-DE';const v=bestVoice(l);if(v)u.voice=v;u.rate=VOX.rate*(o.slow?.85:1);u.pitch=o.pitch||1.05;speechSynthesis.speak(u);return true}catch(e){return false}}
 const sayRu=(t,o={})=>speak(t.toLowerCase(),'ru',{force:true,cancel:true,...o});
 const uiSay=(de,ru,o={})=>speak(LANG=='ru'?ru:de,LANG=='ru'?'ru':'de',o);
@@ -1562,15 +1563,16 @@ function oops(de,ru,ruWord,deAfter){const t=pick(OOPS[LANG=='ru'?'ru':'de']);
 function showVox(){
   const ru=voicesFor('ru').sort((a,b)=>vScore(b)-vScore(a)),de=voicesFor('de').sort((a,b)=>vScore(b)-vScore(a)),bR=bestVoice('ru'),bD=bestVoice('de');
   const opt=(vs,b)=>vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${b&&v.name==b.name?' selected':''}>${v.name.replace(/</g,'&lt;')}${vScore(v)>=20?' ★':''}</option>`).join('');
-  $('#vxt').textContent=tx('Sprachhelfer','Голосовой помощник');$('#vxc').textContent=tx('Fertig','Готово');
+  $('#vxt').textContent=tx('Sprachhelfer','Голосовой помощник')+' · v'+VERSION;$('#vxc').textContent=tx('Fertig','Готово');
   $('#vx').querySelector('.vxb').innerHTML=`<div class="vrow"><span>${tx('Spricht automatisch mit (vorlesen, loben, helfen)','Говорит сам (читает, хвалит, помогает)')}</span><button class="sw${VOX.on?' on':''}" id="vxon" aria-label="an/aus"><i></i></button></div>
    <label class="vlab">${tx('Russische Stimme','Русский голос')}</label>${ru.length?`<div class="vrow"><select id="vru">${opt(ru,bR)}</select><button class="cb" id="tru">${tx('Probe','Тест')}</button></div>`:`<p class="vwarn">${tx('Auf diesem Gerät ist keine russische Stimme installiert.','На этом устройстве нет русского голоса.')}</p>`}
    ${LANG=='ru'?'':`<label class="vlab">Deutsche Stimme</label>${de.length?`<div class="vrow"><select id="vde">${opt(de,bD)}</select><button class="cb" id="tde">Probe</button></div>`:''}`}
-   <div class="vrow"><span>${tx('Russische Betonung verbessern (z. B. арбу́з)','Правильные ударения (например, арбу́з)')}</span><button class="sw${VOX.acc?' on':''}" id="vxacc" aria-label="an/aus"><i></i></button></div>
+   <label class="vlab">${tx('Betonung (hör dir „арбуз“ an und wähle, was richtig klingt: ar-BUS)','Ударение (послушай «арбуз» и выбери, где звучит правильно: арбУз)')}</label><div class="seg vsm">${[['acc',tx('Zeichen','Знак')],['caps',tx('Großer Vokal','Большая буква')],['off',tx('Aus','Выкл.')]].map(([k,l])=>`<button data-sm="${k}" class="${VOX.sm==k?'on':''}">${l} ▶</button>`).join('')}</div>
+   
    <label class="vlab">${tx('Sprechtempo','Скорость речи')}</label><div class="vrow"><span>🐢</span><input type="range" id="vrate" min="0.55" max="1.15" step="0.05" value="${VOX.rate}"><span>🐇</span></div>
    <p class="vtip">${tx('Tipp fürs iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Russisch. Lade dort eine Stimme mit „Erweitert“ oder „Premium“ – sie klingt viel natürlicher. Danach erscheint sie hier mit ★.','Совет для iPhone: Настройки › Универсальный доступ › Устное содержимое › Голоса › Русский. Загрузи голос с пометкой «Улучшенный» — он звучит намного естественнее. Потом он появится здесь со ★.')}</p>`;
   const sv=()=>{store.set('vox',VOX.on);store.set('voxRate',VOX.rate);store.set('voxRu',VOX.ru);store.set('voxDe',VOX.de)};
-  $('#vxacc').onclick=()=>{VOX.acc=!VOX.acc;store.set('voxAcc',VOX.acc);$('#vxacc').classList.toggle('on',VOX.acc);sayRu('арбуз, банан, вода')};
+  $('#vx').querySelector('.vsm').onclick=e=>{const b=e.target.closest('[data-sm]');if(!b)return;VOX.sm=b.dataset.sm;store.set('voxSm',VOX.sm);$('#vx').querySelectorAll('.vsm button').forEach(x=>x.classList.toggle('on',x==b));sayRu('арбуз');setTimeout(()=>speak('арбуз, банан, вода, ры́ба'.replace('ры́ба','рыба'),'ru',{force:true}),60)};
   $('#vxon').onclick=()=>{VOX.on=!VOX.on;sv();$('#vxon').classList.toggle('on',VOX.on);if(VOX.on)uiSay('Ich bin wieder da!','Я снова с тобой!',{cancel:true})};
   const r=$('#vru');if(r)r.onchange=()=>{VOX.ru=r.value;sv();sayRu('Привет! Давай учить буквы вместе.')};
   const d=$('#vde');if(d)d.onchange=()=>{VOX.de=d.value;sv();speak('Hallo! Lass uns zusammen Buchstaben lernen.','de',{force:true,cancel:true})};
@@ -1584,7 +1586,7 @@ function startKyrLern(){
   let i=0,done=false;const seen=new Set();
   stage.innerHTML=`<div class="wrapq"><div class="lcard" id="lc"></div><div class="lnav"><button class="ib big" id="lp" aria-label="${tx('Zurück','Назад')}">‹</button><span id="ln"></span><button class="ib big" id="lx" aria-label="${tx('Weiter','Далее')}">›</button></div><div class="lgrid">${ALPHA.map((a,k)=>`<button data-k="${k}">${a[0]}</button>`).join('')}</div></div>`;
   const lc=$('#lc'),grid=[...stage.querySelectorAll('.lgrid button')];
-  function read(){const[U,,,,nm,w]=ALPHA[i];sayRu(`${nm}. ${w}`,{slow:true})}
+  function read(){const[U,,,,nm,w]=ALPHA[i];sayRu(nm,{slow:true});setTimeout(()=>speak(w.toLowerCase(),'ru',{force:true,slow:true}),60)}
   function show(k,dir){i=(k+33)%33;const[U,l,tr,h,nm,w,de,em]=ALPHA[i];seen.add(i);
     lc.innerHTML=`<div class="lbig"><span>${U}</span><span class="lo">${l}</span></div><div class="ltr">${tx('Laut','Звук')}: <b>${tr}</b> · <span>${nm}</span></div>${LANG=='ru'?'':`<p class="lhint">${h}</p>`}<button class="lword" id="lw"><span class="lem">${em}</span><b>${markW(w,U)}</b><small>${translit(w)} · ${tx('heißt','по-немецки')}: ${de}</small></button><button class="btn say" id="say">${SPK} ${tx('Anhören','Послушать')}</button>`;
     lc.classList.remove('fl','fr');void lc.offsetWidth;lc.classList.add(dir<0?'fr':'fl');
@@ -2217,8 +2219,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall','Kyrillisch'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.8.0';
+const VERSION='2.8.1';
 const CHANGES=[
+{v:'2.8.1',d:'11.12.2026',de:['Sprachhelfer: Buchstabe und Wort werden getrennt gesprochen (z. B. „а“ … „арбуз“)','Betonungs-Test in den Sprachhelfer-Einstellungen: drei Varianten zum Anhören und Auswählen'],ru:['Помощник: буква и слово звучат раздельно (например, «а» … «арбуз»)','Проверка ударения в настройках помощника: три варианта — послушай и выбери']},
 {v:'2.8.0',d:'11.12.2026',de:['Update-Fenster: Gibt es eine neue Version, erscheint ein Hinweis mit „Jetzt aktualisieren“','Neuer Knopf „Nach Updates suchen“ unten auf der Startseite'],ru:['Окно обновления: когда выходит новая версия, появляется кнопка «Обновить сейчас»','Новая кнопка «Проверить обновления» внизу главного экрана']},
 {v:'2.7.2',d:'11.12.2026',de:['Sprachhelfer: richtige russische Betonung (z. B. арбу́з) für alle Wörter im Spiel','Neuer Schalter „Russische Betonung verbessern“ in den Sprachhelfer-Einstellungen'],ru:['Голосовой помощник: правильные ударения во всех словах игры (например, арбу́з)','Новый переключатель «Правильные ударения» в настройках помощника']},
 {v:'2.7.1',d:'11.12.2026',de:['Sprachhelfer: Russisches spricht jetzt immer die russische Stimme, Deutsches die deutsche – keine falsch ausgesprochenen Buchstaben mehr'],ru:['Голосовой помощник: русское всегда читает русский голос, немецкое — немецкий']},

@@ -3,6 +3,11 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.8.1 – 11.12.2026
+
+- Sprachhelfer: Buchstabe und Wort werden getrennt gesprochen (z. B. „а“ … „арбуз“)
+- Betonungs-Test in den Sprachhelfer-Einstellungen: drei Varianten zum Anhören und Auswählen
+
 ## Version 2.8.0 – 11.12.2026
 
 - Update-Fenster: Gibt es eine neue Version, erscheint ein Hinweis mit „Jetzt aktualisieren“

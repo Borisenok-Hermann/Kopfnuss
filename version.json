@@ -1,12 +1,12 @@
 {
- "version": "2.8.0",
+ "version": "2.8.1",
  "date": "11.12.2026",
  "de": [
-  "Update-Fenster: Gibt es eine neue Version, erscheint ein Hinweis mit „Jetzt aktualisieren“",
-  "Neuer Knopf „Nach Updates suchen“ unten auf der Startseite"
+  "Sprachhelfer: Buchstabe und Wort werden getrennt gesprochen (z. B. „а“ … „арбуз“)",
+  "Betonungs-Test in den Sprachhelfer-Einstellungen: drei Varianten zum Anhören und Auswählen"
  ],
  "ru": [
-  "Окно обновления: когда выходит новая версия, появляется кнопка «Обновить сейчас»",
-  "Новая кнопка «Проверить обновления» внизу главного экрана"
+  "Помощник: буква и слово звучат раздельно (например, «а» … «арбуз»)",
+  "Проверка ударения в настройках помощника: три варианта — послушай и выбери"
  ]
 }
