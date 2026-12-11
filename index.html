@@ -1545,7 +1545,10 @@ const OOPS={de:['Fast!','Nicht schlimm!','Knapp daneben!','Versuch es weiter!'],
 let helpT=0;
 function helper(txt,mood){const h=$('#helper');h.querySelector('.hb').textContent=txt;h.className='show '+(mood||'');h.hidden=false;clearTimeout(helpT);helpT=setTimeout(()=>{h.className='';h.hidden=true},2300)}
 function cheer(){const t=pick(PRAISE[LANG=='ru'?'ru':'de']);helper(t,'ok');uiSay(t,t,{cancel:true});return t}
-function oops(extraDe,extraRu,ruWord){const t=pick(OOPS[LANG=='ru'?'ru':'de']);helper(t+' '+(LANG=='ru'?extraRu:extraDe),'bad');uiSay(t+' '+extraDe,t+' '+extraRu,{cancel:true});if(ruWord&&LANG!='ru')later(()=>speak(ruWord.toLowerCase(),'ru',{slow:true}),900)}
+const sayParts=(parts,o={})=>{parts.filter(x=>x&&x[0]).forEach(([t,l],k)=>speak(l=='ru'?t.toLowerCase():t,l,{...o,cancel:k==0&&o.cancel!==false,slow:l=='ru'&&o.slow}))};
+function oops(de,ru,ruWord,deAfter){const t=pick(OOPS[LANG=='ru'?'ru':'de']);
+  if(LANG=='ru'){helper(t+' '+ru,'bad');speak(t+' '+ru,'ru',{cancel:true})}
+  else{helper(`${t} ${de} ${ruWord||''}${deAfter?' – '+deAfter:''}`,'bad');sayParts([[t+' '+de,'de'],[ruWord,'ru'],[deAfter,'de']],{cancel:true})}}
 function showVox(){
   const ru=voicesFor('ru').sort((a,b)=>vScore(b)-vScore(a)),de=voicesFor('de').sort((a,b)=>vScore(b)-vScore(a)),bR=bestVoice('ru'),bD=bestVoice('de');
   const opt=(vs,b)=>vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${b&&v.name==b.name?' selected':''}>${v.name.replace(/</g,'&lt;')}${vScore(v)>=20?' ★':''}</option>`).join('');
@@ -1587,7 +1590,7 @@ const CONF={Ш:'ЩЖЧ',Щ:'ШЧЦ',Е:'ЭЁИ',Э:'ЕЮ',И:'ЙЫ',Й:'ИЫ',Ь
 function kyrOpts(k,n=4){const L=ALPHA[k][0],c=[...(CONF[L]||'')].map(x=>ALPHA.findIndex(a=>a[0]==x)).filter(x=>x>=0);const o=new Set([k,...shuffle(c).slice(0,Math.min(2,n-1))]);while(o.size<n)o.add(ri(0,32));return shuffle([...o])}
 function startKyrQuiz(m){
   cur.lastMode=m;const N=10,Q=shuffle([...Array(33).keys()].filter(k=>m!=2||ALPHA[k][2][0]!='(')).slice(0,N);let qi=0,streak=0;
-  function ask(k){const[,,tr,,nm]=ALPHA[k];if(m==0)uiSay('Wie klingt dieser Buchstabe?','Как звучит эта буква?',{cancel:true});else if(m==1)uiSay('Welcher Buchstabe klingt wie '+tr+'?','Где буква '+nm+'?',{cancel:true});else{if(LANG!='ru')uiSay('Hör gut zu!','',{cancel:true});later(()=>sayRu(nm,{slow:true,cancel:LANG=='ru'}),LANG=='ru'?0:700)}}
+  function ask(k){const[,,tr,,nm]=ALPHA[k];if(m==0)uiSay('Wie klingt dieser Buchstabe?','Как звучит эта буква?',{cancel:true});else if(m==1){if(LANG=='ru')speak('Где буква '+nm+'?','ru',{cancel:true});else sayParts([['Welcher Buchstabe klingt so?','de'],[nm,'ru']],{cancel:true})}else{if(LANG=='ru')sayRu(nm,{slow:true});else sayParts([['Hör gut zu!','de'],[nm,'ru']],{cancel:true,slow:true})}}
   function next(){if(qi>=N){finish(score);return}const k=Q[qi],[U,l,tr,h,nm,w,de,em]=ALPHA[k],opts=kyrOpts(k);
     aux.innerHTML=`<span class="pill">${qi+1}/${N}</span><span class="pill">⭐ ${streak}</span>`;
     let card;if(m==0)card=`<button class="kq big" id="kqr">${U}<span>${l}</span></button><p class="qlabel">${tx('Wie klingt dieser Buchstabe?','Как звучит эта буква?')}</p>`;
@@ -1597,8 +1600,8 @@ function startKyrQuiz(m){
     $('#kqr').onclick=()=>{if(m==2)sayRu(nm,{slow:true});else sayRu(nm)};ask(k);
     let lock=false;stage.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||lock)return;lock=true;const ok=+b.dataset.k==k;
       $('#krv').innerHTML=`<span>${em}</span><b>${markW(w,U)}</b>`;
-      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);burst(x,y,18);sfx.ok();cheer();later(()=>sayRu(w),900)}
-      else{streak=0;b.classList.add('bad');stage.querySelector(`.opts [data-k="${k}"]`).classList.add('good');sfx.bad();buzz(60);oops(`Das ist der Buchstabe ${U}.`,`Это буква ${nm}.`,nm)}
+      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);burst(x,y,18);sfx.ok();cheer();sayRu(w,{cancel:false})}
+      else{streak=0;b.classList.add('bad');stage.querySelector(`.opts [data-k="${k}"]`).classList.add('good');sfx.bad();buzz(60);oops('Das ist der Buchstabe',`Это буква ${nm}.`,nm)}
       qi++;later(next,ok?1900:2900)}}
   next()}
 
@@ -1611,8 +1614,8 @@ function startKyrWort(){
     uiSay('Lies das Wort. Welches Bild passt?','Прочитай слово. Какая картинка подходит?',{cancel:true});
     let lock=false;stage.querySelector('.kpics').onclick=e=>{const b=e.target.closest('.kpic');if(!b||lock)return;lock=true;const ok=RWORDS[+b.dataset.i]==q;
       $('#kwh').innerHTML=`<b>${q[0]}</b> = ${translit(q[0])} = ${q[1]}`;
-      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);burst(x,y,18);sfx.ok();cheer();later(()=>sayRu(q[0]),900)}
-      else{streak=0;b.classList.add('bad');stage.querySelector(`.kpics [data-i="${RWORDS.indexOf(q)}"]`).classList.add('good');sfx.bad();buzz(60);oops(`Das Wort heißt ${q[1]}.`,`Это ${q[0].toLowerCase()}.`,q[0])}
+      if(ok){streak++;const pts=50+Math.min(streak,10)*5;setScore(score+pts);b.classList.add('good');const[x,y]=center(b);burst(x,y,18);sfx.ok();cheer();sayRu(q[0],{cancel:false})}
+      else{streak=0;b.classList.add('bad');stage.querySelector(`.kpics [data-i="${RWORDS.indexOf(q)}"]`).classList.add('good');sfx.bad();buzz(60);oops('Richtig ist:',`Это ${q[0].toLowerCase()}.`,q[0],`Das heißt ${q[1]}.`)}
       qi++;later(next,ok?2000:3000)}}
   next()}
 
@@ -2202,8 +2205,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall','Kyrillisch'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.7.0';
+const VERSION='2.7.1';
 const CHANGES=[
+{v:'2.7.1',d:'11.12.2026',de:['Sprachhelfer: Russisches spricht jetzt immer die russische Stimme, Deutsches die deutsche – keine falsch ausgesprochenen Buchstaben mehr'],ru:['Голосовой помощник: русское всегда читает русский голос, немецкое — немецкий']},
 {v:'2.7.0',d:'11.12.2026',de:['Kyrillisch-Spiele kindgerecht: große Knöpfe, Bilder statt Text, kürzere Runden','Neuer Sprachhelfer: Die Perle liest vor, lobt und hilft bei Fehlern – auf Russisch und Deutsch','Wählt automatisch die beste russische Stimme des Geräts; Stimme und Tempo einstellbar','Wörter lesen: Wort lesen und das passende Bild antippen','Buchstaben-Memory: Buchstabe und Bild finden (z. B. Б und Banane)'],ru:['Игры «Азбука» для детей: большие кнопки, картинки вместо текста, короче раунды','Новый голосовой помощник: жемчужинка читает вслух, хвалит и помогает при ошибках','Сам выбирает лучший русский голос устройства; голос и скорость можно настроить','Читаем слова: прочитай слово и нажми на картинку','Мемори букв: найди букву и картинку (например, Б и банан)']},
 {v:'2.6.0',d:'10.12.2026',de:['Neue Kategorie „Kyrillisch“ zum Lernen des russischen Alphabets','ABC Kyrillisch: alle 33 Buchstaben mit Laut, Beispielwort und Vorlesen','Buchstaben-Quiz: Buchstabe → Laut, Laut → Buchstabe oder Hören → Buchstabe','Wörter lesen: einfache russische Wörter entziffern','Buchstaben-Memory: Buchstabe und Laut finden'],ru:['Новая категория «Азбука» для изучения русского алфавита','Азбука: все 33 буквы со звуком, словом-примером и озвучкой','Викторина букв: буква → звук, звук → буква или по слуху','Читаем слова: немецкие и русские слова','Мемори букв: найди букву и её звук']},
 {v:'2.5.0',d:'04.12.2026',de:['Neu: IQ-Test mit 30 Aufgaben aus 5 Bereichen – Zahlen, Muster, Raum, Logik, Sprache','Geschätzter IQ mit Glockenkurve, Auswertung pro Bereich und allen Lösungen','Übungsrunde mit Erklärung zu jeder Aufgabe'],ru:['Новое: IQ-тест — 30 заданий из 5 областей: числа, узоры, пространство, логика, язык','Примерный IQ с кривой распределения, итогами по областям и всеми решениями','Тренировка с объяснением к каждому заданию']},

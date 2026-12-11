@@ -3,6 +3,10 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.7.1 – 11.12.2026
+
+- Sprachhelfer: Russisches spricht jetzt immer die russische Stimme, Deutsches die deutsche – keine falsch ausgesprochenen Buchstaben mehr
+
 ## Version 2.7.0 – 11.12.2026
 
 - Kyrillisch-Spiele kindgerecht: große Knöpfe, Bilder statt Text, kürzere Runden
