@@ -3,6 +3,10 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.8.2 – 24.12.2026
+
+- Neuer Knopf „Kaffee spendieren“ unten auf der Startseite
+
 ## Version 2.8.1 – 11.12.2026
 
 - Sprachhelfer: Buchstabe und Wort werden getrennt gesprochen (z. B. „а“ … „арбуз“)

@@ -797,7 +797,7 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
   <div class="tabs" id="tabs"></div>
   <div id="cards"></div>
   <p class="foot" data-t="ft">Rekorde bleiben in diesem Browser gespeichert.</p>
-  <p class="foot" style="margin-top:4px"><button class="ver" id="ver"></button><br><button class="ver" id="upchk">Nach Updates suchen</button></p>
+  <p class="foot" style="margin-top:4px"><button class="ver" id="ver"></button><br><button class="ver" id="upchk">Nach Updates suchen</button><br><a class="ver" id="coffee" href="https://buymeacoffee.com/borisenok" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">☕ Kaffee spendieren</a></p>
 </section>
 
 <section id="game" hidden>
@@ -2219,8 +2219,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall','Kyrillisch'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.8.1';
+const VERSION='2.8.2';
 const CHANGES=[
+{v:'2.8.2',d:'24.12.2026',de:['Neuer Knopf „Kaffee spendieren“ unten auf der Startseite'],ru:['Новая кнопка «Угостить кофе» внизу главного экрана']},
 {v:'2.8.1',d:'11.12.2026',de:['Sprachhelfer: Buchstabe und Wort werden getrennt gesprochen (z. B. „а“ … „арбуз“)','Betonungs-Test in den Sprachhelfer-Einstellungen: drei Varianten zum Anhören und Auswählen'],ru:['Помощник: буква и слово звучат раздельно (например, «а» … «арбуз»)','Проверка ударения в настройках помощника: три варианта — послушай и выбери']},
 {v:'2.8.0',d:'11.12.2026',de:['Update-Fenster: Gibt es eine neue Version, erscheint ein Hinweis mit „Jetzt aktualisieren“','Neuer Knopf „Nach Updates suchen“ unten auf der Startseite'],ru:['Окно обновления: когда выходит новая версия, появляется кнопка «Обновить сейчас»','Новая кнопка «Проверить обновления» внизу главного экрана']},
 {v:'2.7.2',d:'11.12.2026',de:['Sprachhelfer: richtige russische Betonung (z. B. арбу́з) für alle Wörter im Spiel','Neuer Schalter „Russische Betonung verbessern“ in den Sprachhelfer-Einstellungen'],ru:['Голосовой помощник: правильные ударения во всех словах игры (например, арбу́з)','Новый переключатель «Правильные ударения» в настройках помощника']},
@@ -2268,7 +2269,7 @@ function renderHome(){
   const lvl=Math.floor(Math.sqrt(total/150))+1,lo=150*(lvl-1)**2,hi=150*lvl**2;
   $('#lvl').textContent=lvl;$('#lvlnext').textContent=tx(`Noch ${(hi-total).toLocaleString('de-DE')} Punkte bis Level ${lvl+1}`,`Ещё ${(hi-total).toLocaleString('ru-RU')} ${plural(hi-total,['очко','очка','очков'])} до уровня ${lvl+1}`);
   requestAnimationFrame(()=>$('#lvlbar').style.width=(total-lo)/(hi-lo)*100+'%');
-  $('#ver').textContent=`Version ${VERSION} · ${tx('Was ist neu?','Что нового?')}`;if(typeof renderUpBtn=='function')renderUpBtn();
+  $('#coffee').textContent=tx('☕ Kaffee spendieren','☕ Угостить кофе');$('#ver').textContent=`Version ${VERSION} · ${tx('Was ist neu?','Что нового?')}`;if(typeof renderUpBtn=='function')renderUpBtn();
   $('#st-total').textContent=total.toLocaleString(tx('de-DE','ru-RU'));$('#st-played').textContent=played;$('#st-stars').textContent=`${stars}/${GAMES.length*3}`;
   $('#tabs').innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c==tab?'on':''}">${tx(c,CATN[c])} <small>${c=='Alle'?GAMES.length:GAMES.filter(g=>g.cat==c).length}</small></button>`).join('');
   $('#cards').innerHTML=GAMES.filter(g=>tab=='Alle'||g.cat==tab).map((g,i)=>`<button class="card" data-id="${g.id}" style="--c:${g.col};--g:${lum(g.col)>.7?'#06232c':'#fff'};animation-delay:${i*.05}s;--sd:${(i*.7%7).toFixed(1)}s"><span class="ic">${g.icon}</span><b>${g.name}</b><span class="d">${g.desc}</span><span class="rec"><span class="mini">${starRow(starsFor(g,best[g.id]||0))}</span>${tx('Rekord','Рекорд')} ${best[g.id]||0}</span></button>`).join('');

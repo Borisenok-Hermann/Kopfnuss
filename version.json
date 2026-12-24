@@ -1,12 +1,10 @@
 {
- "version": "2.8.1",
- "date": "11.12.2026",
+ "version": "2.8.2",
+ "date": "24.12.2026",
  "de": [
-  "Sprachhelfer: Buchstabe und Wort werden getrennt gesprochen (z. B. „а“ … „арбуз“)",
-  "Betonungs-Test in den Sprachhelfer-Einstellungen: drei Varianten zum Anhören und Auswählen"
+  "Neuer Knopf „Kaffee spendieren“ unten auf der Startseite"
  ],
  "ru": [
-  "Помощник: буква и слово звучат раздельно (например, «а» … «арбуз»)",
-  "Проверка ударения в настройках помощника: три варианта — послушай и выбери"
+  "Новая кнопка «Угостить кофе» внизу главного экрана"
  ]
 }
