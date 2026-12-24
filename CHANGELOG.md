@@ -3,6 +3,10 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.8.3 – 24.12.2026
+
+- „Kaffee spendieren“ zeigt jetzt, wer hinter Kopfnuss steckt
+
 ## Version 2.8.2 – 24.12.2026
 
 - Neuer Knopf „Kaffee spendieren“ unten auf der Startseite

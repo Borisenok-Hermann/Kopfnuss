@@ -424,7 +424,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 .qcard span{position:relative}
 .qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,420px)}
 .qopts .pb{font-size:15px;padding:16px 6px 12px}
-#nw{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:20px;background:rgba(2,16,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s}
+#nw,#ab{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:20px;background:rgba(2,16,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s}
 .modal.news::before{display:none}
 .nl{max-height:58vh;overflow:auto;text-align:left;margin:12px 0 16px;display:grid;gap:10px;overscroll-behavior:contain}
 .nv{padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
@@ -433,6 +433,7 @@ h1{background:linear-gradient(100deg,#f6e7c8 0%,#f6e7c8 35%,#fff 45%,#ffd9a0 52%
 .nh small{margin-left:auto;color:var(--mut);font-weight:700;font-size:13px}
 .nb{font-size:11px;font-weight:800;background:var(--sun);color:#3a2a05;padding:2px 8px;border-radius:99px}
 .nv ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.45;color:var(--ink)}
+#ab[hidden]{display:none}#abp{text-align:left;max-height:56vh;overflow-y:auto;margin:10px 0 16px}#abp p{margin:0 0 10px;font-size:15.5px;line-height:1.5}#coffee{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}#abc{display:block;margin:6px auto 0}
 .ver{background:none;color:var(--mut);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 10px}
 .rq{width:100%;display:grid;justify-items:center;margin-top:10px}
 .launch{position:relative;width:min(100%,400px);height:clamp(220px,34vh,300px);border-radius:24px;overflow:hidden;animation:rise .35s both}
@@ -594,7 +595,7 @@ html:is(.t-light,.t-dark) :is(.card,.lvl,.opt,.tc3,.pb,.cell,.lamp,.kb button,.p
 :where(html.t-light) .pg.e{background:rgba(24,24,27,.07)}
 :where(html.t-light) .air i{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#7dd3fc 45%,#0ea5e9)}
 :where(html.t-light) :is(.intro p,.card b,.word){text-shadow:none}
-:where(html.t-light) #ov,:where(html.t-light) #nw,:where(html.t-light) #ts{background:rgba(24,24,27,.3)}
+:where(html.t-light) #ov,:where(html.t-light) #nw,:where(html.t-light) #ab,:where(html.t-light) #ts{background:rgba(24,24,27,.3)}
 html.t-light .hud b#score{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 :where(html.t-light) .modal::before{opacity:.5}
 :where(html.t-light) .coach{background:#fffbeb;border-color:#fcd34d}
@@ -797,7 +798,7 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
   <div class="tabs" id="tabs"></div>
   <div id="cards"></div>
   <p class="foot" data-t="ft">Rekorde bleiben in diesem Browser gespeichert.</p>
-  <p class="foot" style="margin-top:4px"><button class="ver" id="ver"></button><br><button class="ver" id="upchk">Nach Updates suchen</button><br><a class="ver" id="coffee" href="https://buymeacoffee.com/borisenok" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">☕ Kaffee spendieren</a></p>
+  <p class="foot" style="margin-top:4px"><button class="ver" id="ver"></button><br><button class="ver" id="upchk">Nach Updates suchen</button><br><button class="ver" id="aboutBtn">☕ Kaffee spendieren</button></p>
 </section>
 
 <section id="game" hidden>
@@ -816,6 +817,7 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
   <p id="rec"></p>
   <div class="row"><button class="btn" id="again" data-t="ag">Nochmal spielen</button><button class="btn ghost" id="menu" data-t="mn">Zum Menü</button></div>
 </div></div>
+<div id="ab" hidden><div class="modal" role="dialog"><h3 id="abt"></h3><div id="abp"></div><a class="btn" id="coffee" href="https://buymeacoffee.com/borisenok" target="_blank" rel="noopener"></a><button class="ver" id="abc"></button></div></div>
 <div id="nw" hidden><div class="modal news" role="dialog"><h3 id="nwt"></h3><div class="nl"></div><button class="btn" id="nwc"></button></div></div>
 <div id="ts" hidden><div class="modal news" role="dialog"><h3 id="tst"></h3><div class="tl3"></div><button class="btn ghost" id="tsc"></button></div></div>
 <div id="helper" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="mascg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6ff"/><stop offset="1" stop-color="#b4a3cf"/></radialGradient></defs><circle cx="24" cy="25" r="20" fill="url(#mascg2)"/><ellipse cx="17" cy="15" rx="5" ry="3" fill="#fff" opacity=".9" transform="rotate(-25 17 15)"/><circle cx="18" cy="25" r="2.6" fill="#173a44"/><circle cx="30" cy="25" r="2.6" fill="#173a44"/><path d="M19 31q5 4 10 0" stroke="#173a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/><circle cx="34.5" cy="30" r="2.4" fill="#ff9ecb" opacity=".6"/></svg><div class="hb"></div></div>
@@ -2219,8 +2221,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall','Kyrillisch'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.8.2';
+const VERSION='2.8.3';
 const CHANGES=[
+{v:'2.8.3',d:'24.12.2026',de:['„Kaffee spendieren“ zeigt jetzt, wer hinter Kopfnuss steckt'],ru:['«Угостить кофе» теперь рассказывает, кто создал игру']},
 {v:'2.8.2',d:'24.12.2026',de:['Neuer Knopf „Kaffee spendieren“ unten auf der Startseite'],ru:['Новая кнопка «Угостить кофе» внизу главного экрана']},
 {v:'2.8.1',d:'11.12.2026',de:['Sprachhelfer: Buchstabe und Wort werden getrennt gesprochen (z. B. „а“ … „арбуз“)','Betonungs-Test in den Sprachhelfer-Einstellungen: drei Varianten zum Anhören und Auswählen'],ru:['Помощник: буква и слово звучат раздельно (например, «а» … «арбуз»)','Проверка ударения в настройках помощника: три варианта — послушай и выбери']},
 {v:'2.8.0',d:'11.12.2026',de:['Update-Fenster: Gibt es eine neue Version, erscheint ein Hinweis mit „Jetzt aktualisieren“','Neuer Knopf „Nach Updates suchen“ unten auf der Startseite'],ru:['Окно обновления: когда выходит новая версия, появляется кнопка «Обновить сейчас»','Новая кнопка «Проверить обновления» внизу главного экрана']},
@@ -2249,6 +2252,10 @@ function showNews(){const nw=$('#nw');$('#nwt').textContent=tx('Was ist neu?','�
   nw.querySelector('.nl').innerHTML=CHANGES.map((c,i)=>`<div class="nv${i==0?' cur':''}"><div class="nh"><b>Version ${c.v}</b>${i==0?`<span class="nb">${tx('NEU','НОВОЕ')}</span>`:''}<small>${c.d}</small></div><ul>${c[LANG=='ru'?'ru':'de'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   nw.hidden=false;nw.querySelector('.nl').scrollTop=0;sfx.shimmer()}
 $('#ver').onclick=showNews;$('#nwc').onclick=()=>{$('#nw').hidden=true;sfx.bubble(true)};$('#nw').onclick=e=>{if(e.target.id=='nw')$('#nw').hidden=true};
+/* ---------- Über mich ---------- */
+const ABOUT={de:["Inhaber von Hermann'S Repair in Bremen. Tagsüber repariere ich Handys, Tablets und Co., damit eure Geräte länger leben statt im Müll zu landen.", "Abends baue ich eigene Apps und kleine Spiele – alles allein, aus Spaß und Leidenschaft fürs Tüfteln.", "Mit einem Kaffee unterstützt du genau das: neue Werkzeuge und Ersatzteile für die Werkstatt und mehr Zeit für meine Projekte. Danke, dass du dabei bist!"],ru:["Владелец мастерской Hermann'S Repair в Бремене. Днём я ремонтирую телефоны, планшеты и другую технику, чтобы ваши устройства служили дольше, а не оказывались на свалке.", "По вечерам я создаю собственные приложения и небольшие игры — всё сам, ради удовольствия и из любви к мастерству.", "Чашкой кофе ты поддерживаешь именно это: новые инструменты и запчасти для мастерской и больше времени для моих проектов. Спасибо, что ты с нами!"]};
+$('#aboutBtn').onclick=()=>{const a=ABOUT[LANG=='ru'?'ru':'de'];$('#abt').textContent=tx('Hi, ich bin Dennis','Привет, я Деннис');$('#abp').innerHTML=a.map(x=>`<p>${x}</p>`).join('');$('#coffee').textContent=tx('☕ Kaffee spendieren','☕ Угостить кофе');$('#abc').textContent=tx('Schließen','Закрыть');$('#ab').hidden=false;$('#abp').scrollTop=0;sfx.bubble(true)};
+$('#abc').onclick=()=>{$('#ab').hidden=true;sfx.bubble(true)};$('#ab').onclick=e=>{if(e.target.id=='ab')$('#ab').hidden=true};
 /* ---------- Design-Auswahl ---------- */
 const DESIGNS=[
  {id:'meer',de:'Tiefsee',ru:'Глубина',dd:'Fische, Quallen und Wasserlicht',dr:'Рыбки, медузы и свет в воде',bg:'linear-gradient(170deg,#178093,#04202a)',k:'rgba(255,255,255,.18)',a:'#5fe0d0',b:'#ff7a59',t:'#f6e7c8'},
@@ -2269,7 +2276,7 @@ function renderHome(){
   const lvl=Math.floor(Math.sqrt(total/150))+1,lo=150*(lvl-1)**2,hi=150*lvl**2;
   $('#lvl').textContent=lvl;$('#lvlnext').textContent=tx(`Noch ${(hi-total).toLocaleString('de-DE')} Punkte bis Level ${lvl+1}`,`Ещё ${(hi-total).toLocaleString('ru-RU')} ${plural(hi-total,['очко','очка','очков'])} до уровня ${lvl+1}`);
   requestAnimationFrame(()=>$('#lvlbar').style.width=(total-lo)/(hi-lo)*100+'%');
-  $('#coffee').textContent=tx('☕ Kaffee spendieren','☕ Угостить кофе');$('#ver').textContent=`Version ${VERSION} · ${tx('Was ist neu?','Что нового?')}`;if(typeof renderUpBtn=='function')renderUpBtn();
+  $('#aboutBtn').textContent=tx('☕ Kaffee spendieren','☕ Угостить кофе');$('#ver').textContent=`Version ${VERSION} · ${tx('Was ist neu?','Что нового?')}`;if(typeof renderUpBtn=='function')renderUpBtn();
   $('#st-total').textContent=total.toLocaleString(tx('de-DE','ru-RU'));$('#st-played').textContent=played;$('#st-stars').textContent=`${stars}/${GAMES.length*3}`;
   $('#tabs').innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c==tab?'on':''}">${tx(c,CATN[c])} <small>${c=='Alle'?GAMES.length:GAMES.filter(g=>g.cat==c).length}</small></button>`).join('');
   $('#cards').innerHTML=GAMES.filter(g=>tab=='Alle'||g.cat==tab).map((g,i)=>`<button class="card" data-id="${g.id}" style="--c:${g.col};--g:${lum(g.col)>.7?'#06232c':'#fff'};animation-delay:${i*.05}s;--sd:${(i*.7%7).toFixed(1)}s"><span class="ic">${g.icon}</span><b>${g.name}</b><span class="d">${g.desc}</span><span class="rec"><span class="mini">${starRow(starsFor(g,best[g.id]||0))}</span>${tx('Rekord','Рекорд')} ${best[g.id]||0}</span></button>`).join('');
