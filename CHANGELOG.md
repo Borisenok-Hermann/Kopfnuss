@@ -3,6 +3,10 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.8.4 – 25.12.2026
+
+- Neuer Knopf „Weiterempfehlen“: Kopfnuss direkt per WhatsApp, Nachricht oder Mail teilen
+
 ## Version 2.8.3 – 24.12.2026
 
 - „Kaffee spendieren“ zeigt jetzt, wer hinter Kopfnuss steckt
