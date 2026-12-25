@@ -1,16 +1,20 @@
 {
- "version": "2.9.0",
+ "version": "2.10.0",
  "date": "25.12.2026",
  "de": [
-  "Neues Querformat für iPad und Computer: Spielfelder viel größer, Punkte links, Spielfeld rechts",
-  "Startseite im Querformat: Level links, alle Spiele rechts nebeneinander",
-  "Kreuzworträtsel, Sudoku, Wörtersuche und mehr passen quer ganz auf den Bildschirm",
-  "Modern Hell: leere Sterne und der gewählte Knopf im Nonogramm sind wieder gut zu sehen"
+  "Neue Kategorie „Schule“ für Klasse 1 bis 5 mit 6 Lernspielen",
+  "Mathe lernen: Aufgaben passend zur Klasse, von Plus und Minus bis zu Brüchen und Potenzen",
+  "Einmaleins mit Rechentricks und Uhr lesen",
+  "Deutsch lernen: Artikel, Rechtschreibung, Wortarten, Zeitformen, Fälle, Kommas",
+  "Hör-Diktat: Wörter hören und schreiben – und Satzbau: Wörter in die richtige Reihenfolge bringen",
+  "Fehler werden erklärt, und die Aufgabe kommt später nochmal"
  ],
  "ru": [
-  "Новый горизонтальный режим для iPad и компьютера: игровые поля намного крупнее, очки слева, игра справа",
-  "Главный экран в горизонтальном режиме: уровень слева, все игры справа",
-  "Кроссворд, судоку, поиск слов и другие игры целиком помещаются на экран",
-  "Светлый дизайн: пустые звёзды и выбранная кнопка в японском кроссворде снова хорошо видны"
+  "Новая категория «Школа» для 1–5 класса: 6 обучающих игр",
+  "Математика: задания для каждого класса, от сложения до дробей и степеней",
+  "Таблица умножения с подсказками и часы",
+  "Немецкий: артикли, правописание, части речи, времена, падежи, запятые",
+  "Немецкий диктант и «Собери предложение»",
+  "Ошибки объясняются, а задание позже повторяется"
  ]
 }

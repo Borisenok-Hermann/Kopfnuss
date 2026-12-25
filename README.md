@@ -1,8 +1,8 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-**Aktuelle Version: 2.9.0** · [Alle Änderungen](CHANGELOG.md)
+**Aktuelle Version: 2.10.0** · [Alle Änderungen](CHANGELOG.md)
 
-Ein Denkspiel im Browser mit 31 Mini-Spielen und einem IQ-Test, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
+Ein Denkspiel im Browser mit 37 Mini-Spielen und einem IQ-Test, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
 Eigenes **Querformat für iPad und Computer**: Punkte und Tipps links, großes Spielfeld rechts.
 
@@ -49,8 +49,14 @@ Die Kyrillisch-Spiele sind für Kinder gemacht: große Knöpfe, Bilder und ein *
 | Buchstaben-Quiz | Buchstabe → Laut, Laut → Buchstabe oder Hören → Buchstabe |
 | Wörter lesen | Russisches Wort lesen und das passende Bild antippen |
 | Buchstaben-Memory | Buchstabe und Bild (oder Laut) finden |
+| Mathe lernen | Klasse 1–5: 10 Aufgaben passend zur Klasse, mit Erklärung bei Fehlern |
+| Einmaleins | Alle Reihen, Mal und Geteilt, mit Rechentricks |
+| Uhr lesen | Volle und halbe Stunden, Viertelstunden, 5 Minuten, Zeit berechnen |
+| Deutsch lernen | Klasse 1–5: Artikel, Rechtschreibung, Wortarten, Zeitformen, Fälle, Kommas |
+| Hör-Diktat | Klasse 1–5: Wort hören und schreiben |
+| Satzbau | Klasse 1–5: Wörter in die richtige Reihenfolge bringen |
 
-Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter, Tempo, Weltall und Kyrillisch.
+Auf der Startseite lassen sich die Spiele nach Kategorien filtern: Logik, Gedächtnis, Wörter, Tempo, Weltall, Kyrillisch und Schule.
 
 Für deine Ergebnisse bekommst du Sterne, Rekorde und ein Gehirn-Level. Alles wird lokal im Browser gespeichert.
 

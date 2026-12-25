@@ -3,6 +3,15 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.10.0 – 25.12.2026
+
+- Neue Kategorie „Schule“ für Klasse 1 bis 5 mit 6 Lernspielen
+- Mathe lernen: Aufgaben passend zur Klasse, von Plus und Minus bis zu Brüchen und Potenzen
+- Einmaleins mit Rechentricks und Uhr lesen
+- Deutsch lernen: Artikel, Rechtschreibung, Wortarten, Zeitformen, Fälle, Kommas
+- Hör-Diktat: Wörter hören und schreiben – und Satzbau: Wörter in die richtige Reihenfolge bringen
+- Fehler werden erklärt, und die Aufgabe kommt später nochmal
+
 ## Version 2.9.0 – 25.12.2026
 
 - Neues Querformat für iPad und Computer: Spielfelder viel größer, Punkte links, Spielfeld rechts
