@@ -1,6 +1,6 @@
 # Kopfnuss – Gehirnjogging am Meeresgrund
 
-**Aktuelle Version: 2.8.4** · [Alle Änderungen](CHANGELOG.md)
+**Aktuelle Version: 2.8.5** · [Alle Änderungen](CHANGELOG.md)
 
 Ein Denkspiel im Browser mit 31 Mini-Spielen und einem IQ-Test, Tiefsee-Grafik, Animationen, Glocken-Soundeffekten und ruhiger Unterwasser-Musik (live im Browser erzeugt). Es läuft auf dem Handy und am PC, ohne Installation.
 
@@ -62,3 +62,7 @@ Online spielen über GitHub Pages: **Settings → Pages → Branch `main`, Ordne
 ## Technik
 
 Eine einzige HTML-Datei mit reinem HTML, CSS und JavaScript, ohne Abhängigkeiten. Nur die Schriften Fredoka und Nunito werden von Google Fonts geladen.
+
+## Rechte
+
+© 2026 Dennis Hermann. **Alle Rechte vorbehalten** – siehe [LICENSE](LICENSE). Der Code darf ohne schriftliche Erlaubnis nicht kopiert, verändert, weitergegeben oder verkauft werden.
