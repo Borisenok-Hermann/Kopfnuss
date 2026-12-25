@@ -697,6 +697,96 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
 .iqra{display:flex;justify-content:center;margin-top:12px}
 .iqra .opt{min-width:120px;max-width:160px;animation:none}
 .iqri .iqexp{margin:12px 0 10px;animation:none;width:100%}
+html.t-light .seg button.on{color:#fff}html.t-light :is(.st,.mini span):not(.on) svg{fill:rgba(24,24,27,.16)}
+/* ===== iPad / Computer im Querformat ===== */
+.side{display:contents}.bed .b2{display:none}
+@media (min-width:900px) and (min-height:560px) and (orientation:landscape){
+:root{--vh:100vh}
+#app{max-width:1280px;padding:18px 28px 28px}
+.bed{display:flex;height:11.7vw}.bed svg,.bed .b2{display:block;flex:none;width:33.4%;height:100%}.bed svg:nth-child(2){transform:scaleX(-1)}
+/* Startseite: links Muschel + Level, rechts Spiele */
+#home{display:grid;grid-template-columns:clamp(280px,29vw,360px) minmax(0,1fr);column-gap:32px;align-items:start}
+#home .side{display:block;position:sticky;top:18px;grid-column:1;grid-row:1/20}
+#home>:not(.side){grid-column:2}
+#home .shell{width:min(100%,calc(var(--vh) - 470px),300px);min-width:170px}
+#home .lvl{margin-bottom:0}
+.tabs{margin:0 0 16px;padding:4px 0;flex-wrap:wrap;overflow:visible}
+#cards{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+#home .foot{margin-top:12px}#home .foot br{display:none}#home .foot .ver{margin:0 6px}
+/* Spiel: links Anzeige, rechts Spielfeld */
+#game{--B:min(calc(var(--vh) - 130px),680px);display:grid;grid-template-columns:clamp(230px,25vw,310px) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:28px;min-height:calc(var(--vh) - 46px)}
+#game>*{grid-column:1}
+#game>#stage{grid-column:2;grid-row:1/5;min-height:0;padding:0}
+#game .top{flex-wrap:wrap}#game .top #back{margin-right:auto}
+#game .top h2{order:9;flex:1 0 100%;text-align:left;font-size:30px;margin:14px 0 2px;overflow-wrap:anywhere}
+#game .hud{flex-direction:column;align-items:stretch;gap:12px;margin:12px 0}
+#score{font-size:52px}#aux{justify-content:flex-start}
+#game .coach{align-self:start}.coach.mini{flex-wrap:wrap}.coach.mini .ct{flex:1 0 60%}.coach.mini .cb{flex:1}
+.wrapq{align-content:center}
+.intro{max-width:520px}.intro p{font-size:19px}.intro .btn{min-width:300px}
+.ic.big{width:112px;height:112px}
+.hint{font-size:20px}.qlabel{font-size:22px}
+.grid,.t48,.simon,.board{width:min(100%,var(--B))}
+.wrapq:has(>.skip) :is(.grid,.t48){width:min(100%,calc(var(--B) - 70px))}
+.simon .core{font-size:44px}
+.ttt{width:min(100%,calc(var(--B) - 80px))}.score3{width:min(100%,calc(var(--B) - 80px))}
+.eq{font-size:96px}.eqq{font-size:32px}.word{font-size:118px}.rule{font-size:21px}.rule b{font-size:25px}
+.opts{width:min(100%,600px);gap:16px}.opt{min-height:96px;font-size:36px}.opt.col{font-size:28px}
+.chips{max-width:640px;gap:12px}.chip{min-width:88px;padding:16px 18px;font-size:38px}
+.pond{width:min(100%,calc((var(--vh) - 240px)*1.333),680px)}
+.pond+.opts{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,680px);margin-top:18px}
+/* zwei Spalten: Spielfeld | Bedienung */
+.wrapq:has(>:is(.ws,.sd,.nn,.cm,.launch,.sumsun,.lcard)){grid-template-columns:max-content minmax(0,260px);column-gap:28px;justify-content:center;align-items:center;align-content:center}
+.wrapq>:is(.ws,.sd,.nn,.cm,.launch,.sumsun,.lcard){grid-column:1;grid-row:1/9}
+.wrapq:has(>:is(.ws,.sd,.nn,.cm,.launch,.sumsun,.lcard))>:not(.ws,.sd,.nn,.cm,.launch,.sumsun,.lcard){grid-column:2}
+.ws,.sd{width:min(calc(var(--vh) - 60px),700px,calc(75vw - 390px))}
+.ws~.wl{align-self:end;margin:0}.ws~.bonhint{align-self:start}.ws~.wl.bon{align-self:start}
+.ws .g span{font-size:clamp(20px,3.1vw,34px)}.sc{font-size:clamp(20px,2.6vw,32px)}
+.sd~.pad{--k:3!important;margin:0;gap:10px}.sd~.pad button{height:64px;font-size:28px}
+.nn{width:min(calc(var(--vh) - 60px),680px,calc(75vw - 360px))}
+.nn .cc,.nn .rc{font-size:15px}
+.nn~.seg{display:grid;gap:8px;margin:0;width:100%}.nn~.seg button{min-height:60px;font-size:18px}
+.cm{width:min(400px,calc(75vw - 360px))}.crow{padding:5px 14px;gap:12px}
+.cm~.pal{display:grid;grid-template-columns:repeat(3,60px);gap:16px;align-self:end;margin:0}.pal button{width:60px;height:60px}
+.cm~.row2{flex-direction:column-reverse;align-items:stretch;align-self:start;margin-top:22px;width:100%}
+.wrapq:has(>.launch){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.launch{width:100%;height:min(calc(var(--vh) - 80px),640px)}.rk{width:92px;margin-left:-46px}.rq .eq{font-size:64px!important}
+.wrapq:has(>.sumsun){grid-template-columns:auto minmax(0,460px);column-gap:48px}
+.sumsun{width:220px;height:220px;margin:0}.sumsun b{font-size:80px}.sumsun small,.sumsun span{font-size:18px}
+.sgrid{width:100%;gap:16px}.ast{font-size:36px}
+.wrapq:has(>.lcard){grid-template-columns:minmax(0,400px) minmax(0,340px);grid-template-rows:auto auto}
+.lcard~.lnav{align-self:end;margin:0 0 16px}.lcard~.lgrid{align-self:start}.lgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.lgrid button{font-size:20px;border-radius:11px}
+:is(.sd~.pad,.nn~.seg,.launch~.rq){grid-row:1/9;align-self:center}
+.cm~.pal{grid-row:1/5}.cm~.row2{grid-row:5/9}.ws~.wl{grid-row:1/4}.ws~.bonhint{grid-row:4;margin:14px 0}.ws~.wl.bon{grid-row:5/9}
+.lcard~.lnav{grid-row:1}.lcard~.lgrid{grid-row:2}.wrapq>.lcard{grid-row:1/3}.lcard~.btn{grid-column:1/-1!important;margin-top:16px}
+/* Kreuzworträtsel: Gitter + Hinweise oben, Tastatur unten über die ganze Breite */
+.wrapq:has(>.cw){grid-template-columns:max-content minmax(0,340px);column-gap:26px;justify-content:center}
+.cw{--z:min(46px,calc((var(--vh) - 320px)/10),calc((75vw - 370px)/10));width:calc(var(--cols)*var(--z));grid-column:1;grid-row:1;align-self:center}
+.cw .k{font-size:clamp(17px,2vw,23px)}
+.clues{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);margin:0;max-height:calc(var(--vh) - 300px);overflow-y:auto;align-self:center;gap:6px;overscroll-behavior:contain}
+.clue,.cw~.kb{grid-column:1/-1;width:0;min-width:min(100%,680px);max-width:none}
+.helpbox{grid-column:2;grid-row:1;align-self:center;margin:0;gap:12px}.helpbox button{min-height:84px;font-size:17px}.helpbox:not([hidden])~.clues{visibility:hidden}
+.clue{margin:12px 0 10px}
+.kb{max-width:680px}.kb button{max-width:56px;height:50px;font-size:21px}.kb button.wide{max-width:90px}
+.air i{width:36px;height:36px}.hw span{width:52px;height:64px;font-size:42px}.air~.kb button{height:60px}
+.mm{width:min(100%,var(--B))}
+.mm:has(>.mc:nth-child(12)):not(:has(>.mc:nth-child(13))){--cols:4!important}
+.mm:has(>.mc:nth-child(16)):not(:has(>.mc:nth-child(17))){width:min(100%,calc(var(--B)*.74))}
+.mm:has(>.mc:nth-child(20)){--cols:5!important;width:min(100%,calc(var(--B)*.92))}
+.hn{width:min(100%,760px);height:min(calc(var(--vh) - 200px),400px)}.hn .dk{height:34px;border-radius:17px}.hn .dk.up{transform:translateY(-46px)}
+.slots,.tiles{max-width:720px;gap:12px}.sl{width:62px;height:72px;font-size:34px}.tc{width:70px;height:70px;font-size:34px}
+.space{aspect-ratio:4/3;width:min(100%,calc((var(--vh) - 110px)*1.333))}.met{width:min(100%,calc((var(--vh) - 130px)*1.333))}
+.sn{width:50px;height:50px;margin:-25px 0 0 -25px;font-size:19px}.mt{width:62px;height:62px;margin-left:-31px;font-size:28px}.mt::before{bottom:62%}
+.ostrip{width:min(100%,760px);height:150px}.ostrip .pl{scale:1.5}.fact{max-width:680px;font-size:20px;margin:20px 0}
+.tray{width:min(100%,680px);gap:14px}.tray .pb{font-size:16px;padding:18px 6px 14px}
+.qcard{width:min(100%,680px);font-size:28px;padding:36px 28px}.qopts,.duel{width:min(100%,680px);gap:16px}.qopts .pb,.duel .pb{font-size:20px;padding:24px 8px 18px}
+.kq{width:190px;height:190px}.kopts .opt{min-height:104px;font-size:44px}
+.kpics{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,600px)}.kpic span{font-size:clamp(76px,13vh,108px)}.kpic small{font-size:18px}.kw{font-size:84px}
+.kyrf{font-size:clamp(34px,4.4vw,56px)!important}
+.iqq,.iqexp,.iqrv>.btn,.iqri{width:min(100%,640px)}.iqopts{width:min(100%,600px)}.iqq .chips{max-width:600px}.iqdots{max-width:560px}
+.modal{width:min(100%,460px)}
+}
+@supports (height:100dvh){@media (min-width:900px) and (min-height:560px) and (orientation:landscape){:root{--vh:100dvh}}}
 </style>
 </head>
 <body>
@@ -714,6 +804,7 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
 
 <main id="app">
 <section id="home">
+  <div class="side">
   <div class="top"><button class="ib lang" aria-label="Sprache / Язык">DE</button><button class="ib thm" aria-label="Design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.6-1.8-1.6-3.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.3" fill="currentColor"/></svg></button><span style="flex:1"></span><button class="ib mus" aria-label="Musik an oder aus"></button><button class="ib snd" aria-label="Ton an oder aus"></button></div>
   <div class="hero">
     <svg class="shell" viewBox="52 70 408 380" aria-hidden="true"><defs>
@@ -797,6 +888,7 @@ html.t-dark .tabs button.on{background:#fafafa;color:#09090b}
       <div><span id="st-played">0</span><small data-t="sp">Spiele</small></div>
       <div><span id="st-stars">0</span><small data-t="st">Sterne</small></div>
     </div>
+  </div>
   </div>
   <div class="tabs" id="tabs"></div>
   <div id="cards"></div>
@@ -2227,8 +2319,9 @@ function show(v){const el=$('#'+v);$('#home').hidden=v!='home';$('#game').hidden
 const CATS=['Alle','Logik','Gedächtnis','Wörter','Tempo','Weltall','Kyrillisch'];let tab=store.get('tab','Alle');if(!CATS.includes(tab))tab='Alle';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;tab=b.dataset.c;store.set('tab',tab);sfx.bubble(true);renderHome()};
 /* ---------- Version & Neuigkeiten ---------- */
-const VERSION='2.8.5';
+const VERSION='2.9.0';
 const CHANGES=[
+{v:'2.9.0',d:'25.12.2026',de:['Neues Querformat für iPad und Computer: Spielfelder viel größer, Punkte links, Spielfeld rechts','Startseite im Querformat: Level links, alle Spiele rechts nebeneinander','Kreuzworträtsel, Sudoku, Wörtersuche und mehr passen quer ganz auf den Bildschirm','Modern Hell: leere Sterne und der gewählte Knopf im Nonogramm sind wieder gut zu sehen'],ru:['Новый горизонтальный режим для iPad и компьютера: игровые поля намного крупнее, очки слева, игра справа','Главный экран в горизонтальном режиме: уровень слева, все игры справа','Кроссворд, судоку, поиск слов и другие игры целиком помещаются на экран','Светлый дизайн: пустые звёзды и выбранная кнопка в японском кроссворде снова хорошо видны']},
 {v:'2.8.5',d:'25.12.2026',de:['Rechte-Hinweis unten auf der Startseite'],ru:['Уведомление об авторских правах внизу главного экрана']},
 {v:'2.8.4',d:'25.12.2026',de:['Neuer Knopf „Weiterempfehlen“: Kopfnuss direkt per WhatsApp, Nachricht oder Mail teilen'],ru:['Новая кнопка «Рассказать друзьям»: поделись игрой через WhatsApp, сообщение или почту']},
 {v:'2.8.3',d:'24.12.2026',de:['„Kaffee spendieren“ zeigt jetzt, wer hinter Kopfnuss steckt'],ru:['«Угостить кофе» теперь рассказывает, кто создал игру']},
@@ -2401,5 +2494,6 @@ setInterval(()=>{if(!document.hidden)checkUpdate(false)},30*60e3);
 {const seen=store.get('ver',null);if(seen&&seen!=VERSION)setTimeout(showNews,1000);store.set('ver',VERSION)}
 }
 </script>
+<script>{const b=document.querySelector(".bed"),v=b&&b.querySelector("svg");if(v)for(let i=0;i<2;i++){const c=v.cloneNode(true);c.classList.add("b2");b.appendChild(c)}}</script>
 </body>
 </html>

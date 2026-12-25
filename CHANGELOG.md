@@ -3,6 +3,13 @@
 Alle Versionen von Kopfnuss. Die aktuelle Version steht im Spiel unten auf der Startseite („Was ist neu?“).
 
 
+## Version 2.9.0 – 25.12.2026
+
+- Neues Querformat für iPad und Computer: Spielfelder viel größer, Punkte links, Spielfeld rechts
+- Startseite im Querformat: Level links, alle Spiele rechts nebeneinander
+- Kreuzworträtsel, Sudoku, Wörtersuche und mehr passen quer ganz auf den Bildschirm
+- Modern Hell: leere Sterne und der gewählte Knopf im Nonogramm sind wieder gut zu sehen
+
 ## Version 2.8.5 – 25.12.2026
 
 - Rechte-Hinweis unten auf der Startseite

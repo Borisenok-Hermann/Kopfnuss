@@ -1,10 +1,16 @@
 {
- "version": "2.8.5",
+ "version": "2.9.0",
  "date": "25.12.2026",
  "de": [
-  "Rechte-Hinweis unten auf der Startseite"
+  "Neues Querformat für iPad und Computer: Spielfelder viel größer, Punkte links, Spielfeld rechts",
+  "Startseite im Querformat: Level links, alle Spiele rechts nebeneinander",
+  "Kreuzworträtsel, Sudoku, Wörtersuche und mehr passen quer ganz auf den Bildschirm",
+  "Modern Hell: leere Sterne und der gewählte Knopf im Nonogramm sind wieder gut zu sehen"
  ],
  "ru": [
-  "Уведомление об авторских правах внизу главного экрана"
+  "Новый горизонтальный режим для iPad и компьютера: игровые поля намного крупнее, очки слева, игра справа",
+  "Главный экран в горизонтальном режиме: уровень слева, все игры справа",
+  "Кроссворд, судоку, поиск слов и другие игры целиком помещаются на экран",
+  "Светлый дизайн: пустые звёзды и выбранная кнопка в японском кроссворде снова хорошо видны"
  ]
 }
